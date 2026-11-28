@@ -1,8 +1,8 @@
-# syntax=docker/dockerfile-upstream:1.4.3
+# syntax=docker/dockerfile-upstream:1.29.0
 
 # base system image (intermediate)
 # When updating this tag, first mirror it with .github/workflows/mirror.yml.
-ARG DISTRO=ghcr.io/mailu/alpine:3.24.3
+ARG DISTRO=ghcr.io/mailu/alpine:3.24.4
 FROM $DISTRO AS system
 
 ENV TZ=Etc/UTC LANG=C.UTF-8

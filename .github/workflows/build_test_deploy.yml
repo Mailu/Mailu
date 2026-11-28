@@ -560,6 +560,9 @@ jobs:
     permissions:
       contents: read
       packages: write
+      id-token: write
+      attestations: write
+      artifact-metadata: write
     needs:
       - build
       - build-arm
@@ -629,6 +632,85 @@ jobs:
             --tag "$DOCKER_ORG/$TARGET:$pinned_mailu_version" \
             --tag "$DOCKER_ORG/$TARGET:latest" \
             "ghcr.io/$SOURCE_ORG/$TARGET:$MAILU_VERSION-build-arm"
+      - name: Get published image digest
+        if: inputs.release == 'true' || inputs.branch == 'master'
+        id: image
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          manifest=$(docker buildx imagetools inspect \
+            "$DOCKER_ORG/$TARGET:$MAILU_VERSION" --format '{{json .Manifest}}')
+          digest=$(jq -er '.digest | select(startswith("sha256:"))' <<< "$manifest")
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+      - name: Attest published image provenance
+        if: inputs.release == 'true' || inputs.branch == 'master'
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.DOCKER_ORG }}/${{ matrix.target }}
+          subject-digest: ${{ steps.image.outputs.digest }}
+          push-to-registry: true
+          create-storage-record: true
+
+# Each platform has its own SPDX document. Publish a signed SBOM attestation for each one.
+  attest-sboms:
+    name: Attest SBOM - ${{ matrix.target }} - ${{ matrix.platform }}
+    if: inputs.release == 'true' || inputs.branch == 'master'
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+      attestations: write
+    needs:
+      - deploy
+    strategy:
+      fail-fast: false
+      matrix:
+        target: ["setup", "docs", "fetchmail", "webmail", "admin", "radicale", "rspamd", "oletools", "postfix", "dovecot", "unbound", "nginx"]
+        platform: ["linux/amd64", "linux/arm64", "linux/arm/v7"]
+    steps:
+      - name: Set up Docker Buildx
+        if: contains(inputs.architecture, matrix.platform)
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Login to GitHub Container Registry
+        if: contains(inputs.architecture, matrix.platform)
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Get image digest and extract SPDX document
+        if: contains(inputs.architecture, matrix.platform)
+        id: sbom
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+          PLATFORM: ${{ matrix.platform }}
+        run: |
+          set -euo pipefail
+          image="$DOCKER_ORG/$TARGET:$MAILU_VERSION"
+          manifest=$(docker buildx imagetools inspect "$image" --format '{{json .Manifest}}')
+          digest=$(jq -er '.digest | select(startswith("sha256:"))' <<< "$manifest")
+          sboms=$(docker buildx imagetools inspect "$image" --format '{{json .SBOM}}')
+          sbom_file="$RUNNER_TEMP/mailu-$TARGET-${PLATFORM//\//-}.spdx.json"
+          jq --arg platform "$PLATFORM" '.[$platform].SPDX' <<< "$sboms" > "$sbom_file"
+          jq -e '
+            (.spdxVersion | startswith("SPDX-")) and
+            (.SPDXID == "SPDXRef-DOCUMENT") and
+            (.packages | type == "array" and length > 0)
+          ' "$sbom_file" > /dev/null
+          printf 'digest=%s\n' "$digest" >> "$GITHUB_OUTPUT"
+          printf 'path=%s\n' "$sbom_file" >> "$GITHUB_OUTPUT"
+      - name: Attest platform SBOM
+        if: contains(inputs.architecture, matrix.platform)
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.DOCKER_ORG }}/${{ matrix.target }}
+          subject-digest: ${{ steps.sbom.outputs.digest }}
+          sbom-path: ${{ steps.sbom.outputs.path }}
+          push-to-registry: true
+          create-storage-record: false
 
 #This job creates a tagged release. A tag is created for the pinned version x.y.z. The GH release refers to this tag.
   tag-release:
@@ -638,6 +720,7 @@ jobs:
       contents: write
     needs:
       - deploy
+      - attest-sboms
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -697,12 +780,36 @@ jobs:
           The main version X.Y (e.g. 1.9) will always reflect the latest version of the branch. To update your Mailu installation simply pull the latest images `docker compose pull && docker compose up -d`.
 
           The pinned version X.Y.Z (e.g. 1.9.1) is not updated. It is pinned to the commit that was used for creating this release. You can use a pinned version to make sure your Mailu installation is not suddenly updated when recreating containers. The pinned version allows the user to manually update. It also allows to go back to a previous pinned version.
+
+          SPDX software bills of materials for each published image and platform are attached to this release.
           EOF
           } >> release_note.md
       - name: Show release note
         shell: bash
         run: |
             cat release_note.md
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - name: Export SPDX SBOMs for release images
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release-sboms
+          for target in setup docs fetchmail webmail admin radicale rspamd oletools postfix dovecot unbound nginx; do
+            image="$DOCKER_ORG/$target:$PINNED_MAILU_VERSION"
+            sboms=$(docker buildx imagetools inspect "$image" --format '{{json .SBOM}}')
+            jq -e 'type == "object" and length > 0' <<< "$sboms" > /dev/null
+            while IFS= read -r platform; do
+              platform_slug=${platform//\//-}
+              sbom_file="release-sboms/mailu-$target-$PINNED_MAILU_VERSION-$platform_slug.spdx.json"
+              jq --arg platform "$platform" '.[$platform].SPDX' <<< "$sboms" > "$sbom_file"
+              jq -e '
+                (.spdxVersion | startswith("SPDX-")) and
+                (.SPDXID == "SPDXRef-DOCUMENT") and
+                (.packages | type == "array" and length > 0)
+              ' "$sbom_file" > /dev/null
+            done < <(jq -r 'keys[]' <<< "$sboms")
+          done
       - name: Create release for tag x.y.z.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -711,3 +818,8 @@ jobs:
             --title "$PINNED_MAILU_VERSION" \
             --notes-file release_note.md \
             --verify-tag
+      - name: Attach SPDX SBOMs to release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release upload "$PINNED_MAILU_VERSION" release-sboms/*.spdx.json --clobber

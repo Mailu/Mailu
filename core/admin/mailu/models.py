@@ -142,6 +142,13 @@ class JSONEncoded(db.TypeDecorator):
         """ decode json to data """
         return json.loads(value) if value else None
 
+class JSONEncodedText(JSONEncoded):
+    """ A json-encoded value without a length limit.
+    """
+
+    impl = db.Text
+    cache_ok = True
+
 class Base(db.Model):
     """ Base class for all models
     """
@@ -198,7 +205,9 @@ class Config(Base):
     """
 
     name = db.Column(db.String(255), primary_key=True, nullable=False)
-    value = db.Column(JSONEncoded)
+    # Some values grow with the number of mailboxes, such as the quarantine
+    # summary state, so they must not be limited to 255 characters.
+    value = db.Column(JSONEncodedText)
 
 
 def _get_managers():

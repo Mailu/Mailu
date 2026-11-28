@@ -31,8 +31,10 @@ def app(env_setup):
         models.Base.metadata.create_all(bind=models.db.engine)
         yield app
         models.db.session.remove()
-        models.db.drop_all()
+        # Drop dependent tables first: PostgreSQL refuses to drop "user"
+        # while other tables still reference it.
         models.Base.metadata.drop_all(bind=models.db.engine)
+        models.db.drop_all()
 
 
 @pytest.fixture
@@ -43,7 +45,11 @@ def client(app):
 @pytest.fixture
 def create_user_and_token(app):
     def _create(email='test1@example.com', token_str=None):
-        user = models.User(localpart=email.split('@', 1)[0], domain_name=email.split('@',1)[1])
+        domain_name = email.split('@', 1)[1]
+        if models.db.session.get(models.Domain, domain_name) is None:
+            # PostgreSQL enforces foreign keys, so the domain must exist.
+            models.db.session.add(models.Domain(name=domain_name))
+        user = models.User(localpart=email.split('@', 1)[0], domain_name=domain_name)
         user.set_password('password')
         models.db.session.add(user)
         models.db.session.commit()

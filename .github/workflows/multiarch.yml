@@ -4,6 +4,7 @@ on:
     branches:
       - testing
       - staging
+      - trying
       - '2024.06'
       - master
       - test-*
@@ -56,8 +57,19 @@ jobs:
             printf 'DEPLOY=true\n'
             printf 'RELEASE=false\n'
           } >> "$GITHUB_ENV"
+      - name: Derive MAILU_VERSION and PINNED_MAILU_VERSION for bors try
+        if: env.BRANCH == 'trying'
+        shell: bash
+        run: |
+          {
+            printf 'MAILU_VERSION=trying\n'
+            printf 'PINNED_MAILU_VERSION=%s\n' "$GITHUB_SHA"
+            printf 'DOCKER_ORG_DERIVED=%s\n' "$DOCKER_ORG"
+            printf 'DEPLOY=false\n'
+            printf 'RELEASE=false\n'
+          } >> "$GITHUB_ENV"
       - name: Derive MAILU_VERSION and DEPLOY/RELEASE for other branches than testing
-        if: env.BRANCH != 'testing'
+        if: env.BRANCH != 'testing' && env.BRANCH != 'trying'
         shell: bash
         run: |
           {
@@ -67,7 +79,7 @@ jobs:
             printf 'RELEASE=false\n'
           } >> "$GITHUB_ENV"
       - name: Derive PINNED_MAILU_VERSION and DEPLOY/RELEASE for normal release x.y
-        if: env.BRANCH != 'testing' && env.BRANCH != 'staging' && env.BRANCH != 'master' && !(contains(env.BRANCH, 'test-'))
+        if: env.BRANCH != 'testing' && env.BRANCH != 'trying' && env.BRANCH != 'staging' && env.BRANCH != 'master' && !(contains(env.BRANCH, 'test-'))
         shell: bash
         run: |
           version=$(git tag --sort=version:refname --list "$MAILU_VERSION.*" | tail -1)

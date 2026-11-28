@@ -2,7 +2,8 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "config:recommended",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "group:all"
   ],
   "timezone": "Europe/Paris",
   "schedule": ["every weekend"],
@@ -11,6 +12,12 @@
   "groupName": "all dependencies",
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
+    {
+      "description": "Hold Docutils below 0.23 until the Sphinx theme supports it",
+      "matchDatasources": ["pypi"],
+      "matchPackageNames": ["docutils"],
+      "allowedVersions": "<0.23"
+    },
     {
       "matchDatasources": ["docker"],
       "matchPackageNames": ["ghcr.io/mailu/alpine"],

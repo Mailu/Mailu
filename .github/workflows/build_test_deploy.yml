@@ -441,7 +441,11 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       - name: Login to GitHub Container Registry
+<<<<<<< HEAD
         uses: docker/login-action@v3
+=======
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+>>>>>>> e9f25aa (Update all dependencies)
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}
@@ -461,6 +465,53 @@ jobs:
           DOCKER_ORG: ghcr.io/${{ steps.string.outputs.lowercase }}
           MAILU_VERSION: ${{ env.MAILU_VERSION }}-build
           PINNED_MAILU_VERSION: ${{ env.PINNED_MAILU_VERSION }}-build
+<<<<<<< HEAD
+=======
+          TARGET: ${{ matrix.target }}
+          TIME: ${{ matrix.time }}
+
+# This job runs the headless admin unit tests (tests/anonmail) inside the freshly
+# built admin image, so they exercise the exact python interpreter and pinned
+# dependencies that ship in the image instead of a separately installed set. They
+# cover the Flask-Admin models/views/API layer against an in-memory SQLite
+# database, which the docker-compose tests above do not.
+  unit-tests:
+    name: admin unit tests
+    if: contains(inputs.architecture, 'linux/amd64')
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: read
+    needs:
+      - build
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.repository_owner }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Helper to convert docker org to lowercase
+        id: string
+        uses: ASzc/change-string-case-action@ecd1412d078f2e06e9eedcbaa6fcd988151c3f82 # v8
+        with:
+          string: ${{ github.repository_owner }}
+      - name: Run tests/anonmail inside the admin image
+        env:
+          ADMIN_IMAGE: ghcr.io/${{ steps.string.outputs.lowercase }}/admin:${{ inputs.mailu_version }}-build
+        run: |
+          docker run --rm \
+            -v "$GITHUB_WORKSPACE/tests:/app/tests:ro" \
+            -v "$GITHUB_WORKSPACE/core/nginx:/app/core/nginx:ro" \
+            -v "$GITHUB_WORKSPACE/webmails:/app/webmails:ro" \
+            -w /app \
+            -e PYTHONDONTWRITEBYTECODE=1 \
+            "$ADMIN_IMAGE" \
+            sh -c "pip install --no-cache-dir pytest && python -m pytest -v -p no:cacheprovider tests/anonmail"
+>>>>>>> e9f25aa (Update all dependencies)
 
   deploy:
     name: Deploy images
@@ -490,7 +541,11 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v3
       - name: Login to GitHub Container Registry
+<<<<<<< HEAD
         uses: docker/login-action@v3
+=======
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+>>>>>>> e9f25aa (Update all dependencies)
         with:
           registry: ghcr.io
           username: ${{ github.repository_owner }}

@@ -1,3 +1,9 @@
+<<<<<<< HEAD
 pip==24.0
 setuptools==69.5.1
 wheel==0.43.0
+=======
+pip==26.3
+setuptools==84.2.1
+wheel==0.48.0
+>>>>>>> e9f25aa (Update all dependencies)

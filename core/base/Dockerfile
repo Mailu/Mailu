@@ -1,11 +1,17 @@
-# syntax=docker/dockerfile-upstream:1.4.3
+# syntax=docker/dockerfile-upstream:1.29.0
 
 # base system image (intermediate)
+<<<<<<< HEAD
 # Note when updating the alpine tag, first manually run the workflow .github/workflows/mirror.yml.
 # Just run the workflow with the tag that must be synchronised.
 
 ARG DISTRO=ghcr.io/mailu/alpine:3.20.10
 FROM $DISTRO as system
+=======
+# When updating this tag, first mirror it with .github/workflows/mirror.yml.
+ARG DISTRO=ghcr.io/mailu/alpine:3.24.4
+FROM $DISTRO AS system
+>>>>>>> e9f25aa (Update all dependencies)
 
 ENV TZ=Etc/UTC LANG=C.UTF-8
 

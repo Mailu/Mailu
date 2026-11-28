@@ -1,5 +1,9 @@
 # Convert .rst files to .html in temporary build container
+<<<<<<< HEAD
 FROM python:3.13.6-alpine3.22 AS build
+=======
+FROM python:3.15.2-alpine3.24 AS build
+>>>>>>> e9f25aa (Update all dependencies)
 
 ARG version=master
 ENV VERSION=$version
@@ -25,7 +29,7 @@ RUN set -euxo pipefail \
 
 
 # Build nginx deployment image including generated html
-FROM nginx:1.31.9-alpine
+FROM nginx:1.31.10-alpine
 
 ARG version=master
 ARG pinned_version=master

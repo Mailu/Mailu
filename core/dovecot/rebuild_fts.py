@@ -111,16 +111,30 @@ def pending_index_requests(emails):
     return [request for request in requests if request.get("username") in emails]
 
 
+# Progress queries compete with the indexer for the same mailbox, so they can
+# be slow while a large mailbox is indexed. They only feed progress reports:
+# a slow answer is reported as unavailable instead of stopping the rebuild.
+DIAGNOSTIC_TIMEOUT = 60
+
+
+def run_diagnostic(command):
+    """Run a read-only progress query; None if it fails to finish in time."""
+    try:
+        return subprocess.run(
+            command,
+            check=False,
+            capture_output=True,
+            text=True,
+            timeout=DIAGNOSTIC_TIMEOUT,
+        )
+    except subprocess.TimeoutExpired:
+        return None
+
+
 def fts_watermark(email, mailbox):
     """Return the indexed UID and message count for one mailbox, if available."""
-    fts = subprocess.run(
-        ["doveadm", "fts", "flatcurve", "stats", "-u", email, mailbox],
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=10,
-    )
-    if fts.returncode != 0 or not fts.stdout.strip():
+    fts = run_diagnostic(["doveadm", "fts", "flatcurve", "stats", "-u", email, mailbox])
+    if fts is None or fts.returncode != 0 or not fts.stdout.strip():
         return None
     line = fts.stdout.strip().splitlines()[-1]
     last_uid = re.search(r"\blast_uid=(\d+)", line)
@@ -133,15 +147,13 @@ def fts_watermark(email, mailbox):
 def mailbox_progress(email, mailbox):
     """Return a compact FTS and mailbox watermark for progress reports."""
     fts = fts_watermark(email, mailbox)
-    status = subprocess.run(
-        ["doveadm", "mailbox", "status", "-u", email, "messages uidnext", mailbox],
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=10,
-    )
+    status = run_diagnostic(["doveadm", "mailbox", "status", "-u", email, "messages uidnext", mailbox])
     fts_line = fts[2] if fts else "FTS stats unavailable"
-    status_line = status.stdout.strip().splitlines()[-1] if status.returncode == 0 and status.stdout.strip() else "mailbox status unavailable"
+    status_line = (
+        status.stdout.strip().splitlines()[-1]
+        if status is not None and status.returncode == 0 and status.stdout.strip()
+        else "mailbox status unavailable"
+    )
     return f"{fts_line}; {status_line}"
 
 
@@ -168,14 +180,8 @@ def indexing_progress_snapshot(requests):
 
 def indexing_errors(emails):
     """Read recent per-message indexing failures for progress reporting."""
-    result = subprocess.run(
-        ["doveadm", "log", "errors"],
-        check=False,
-        capture_output=True,
-        text=True,
-        timeout=10,
-    )
-    if result.returncode != 0:
+    result = run_diagnostic(["doveadm", "log", "errors"])
+    if result is None or result.returncode != 0:
         return set()
     return {
         line.strip()

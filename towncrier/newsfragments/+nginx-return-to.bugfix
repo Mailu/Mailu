@@ -1,0 +1,3 @@
+Declare $mailu_return_to on every path, so that nginx accepts its
+configuration when TLS certificates are missing instead of the front
+container restarting forever.

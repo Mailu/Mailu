@@ -434,7 +434,7 @@ to be stored and SQLite is deemed both sufficient, simpler and more reliable ove
 - ``SQLALCHEMY_DATABASE_URI`` (default: ``sqlite:////data/main.db``): the SQLAlchemy database URL for accessing the database
 - ``SQLALCHEMY_DATABASE_URI_ROUNDCUBE`` (default: ``sqlite:////data/roundcube.db``): the Roundcube database URL for accessing the Roundcube database
 
-For PostgreSQL use driver postgresql (``SQLALCHEMY_DATABASE_URI=postgresql://mailu:mailu_secret_password@database/mailu``).
+For PostgreSQL use pg8000 (``SQLALCHEMY_DATABASE_URI=postgresql+pg8000://mailu:mailu_secret_password@database/mailu``). URLs with no driver or naming ``psycopg`` or ``psycopg2``, which the images do not include, are switched to pg8000 automatically, and libpq's ``sslmode`` and ``sslrootcert`` options are translated (for example ``DB_APPENDIX=?sslmode=verify-full``).
 
 For MariaDB/MySQL use PyMySQL (``SQLALCHEMY_DATABASE_URI=mysql+pymysql://mailu:mailu_secret_password@database/mailu``). URLs naming another driver (``mysql://``, ``mysql+mysqldb``, ``mysql+mysqlconnector`` or ``mariadb+mariadbconnector``), which the images do not include, are switched to PyMySQL automatically.
 

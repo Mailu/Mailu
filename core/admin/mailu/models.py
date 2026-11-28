@@ -39,6 +39,27 @@ from mailu import dkim, utils
 logging.getLogger('passlib').setLevel(logging.ERROR)
 
 
+@sqlalchemy.event.listens_for(sqlalchemy.engine.Engine, 'handle_error')
+def _pg8000_integrity_errors(context):
+    """ pg8000 reports only unique violations as IntegrityError; foreign key,
+    not-null and check violations arrive as ProgrammingError. Report every
+    integrity constraint violation (SQLSTATE class 23) as IntegrityError, as
+    the other drivers do, so that callers can handle them.
+    """
+    if context.dialect is None or context.dialect.driver != 'pg8000':
+        return None
+    if isinstance(context.sqlalchemy_exception, sqlalchemy.exc.IntegrityError):
+        return None
+    original = context.original_exception
+    details = original.args[0] if original.args else None
+    if isinstance(details, dict) and str(details.get('C', '')).startswith('23'):
+        return sqlalchemy.exc.IntegrityError(
+            context.statement, context.parameters, original,
+            connection_invalidated=context.is_disconnect,
+        )
+    return None
+
+
 db = flask_sqlalchemy.SQLAlchemy(engine_options={"pool_pre_ping": True})
 
 def _new_dovecot_uid():

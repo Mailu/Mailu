@@ -25,7 +25,7 @@ def test_mysql_flavor_uses_pymysql(monkeypatch):
     ('mysql+mysqlconnector://mailu:pw@db/mailu?charset=utf8mb4', 'mysql+pymysql://mailu:pw@db/mailu?charset=utf8mb4'),
     ('mariadb+mariadbconnector://mailu:pw@db/mailu', 'mariadb+pymysql://mailu:pw@db/mailu'),
     ('mysql+pymysql://mailu:pw@db/mailu', 'mysql+pymysql://mailu:pw@db/mailu'),
-    ('postgresql://mailu:pw@db/mailu', 'postgresql://mailu:pw@db/mailu'),
+    ('sqlite:////data/main.db', 'sqlite:////data/main.db'),
 ])
 def test_other_mysql_drivers_are_switched_to_pymysql(monkeypatch, uri, expected):
     assert _database_uri(monkeypatch, SQLALCHEMY_DATABASE_URI=uri) == expected

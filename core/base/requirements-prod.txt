@@ -45,7 +45,6 @@ jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 limits==5.8.0
 Mako==1.4.3
-mariadb[binary]==1.1.15
 MarkupSafe==3.0.4
 marshmallow==4.4.0
 marshmallow-sqlalchemy==1.6.0
@@ -61,6 +60,7 @@ postfix-mta-sts-resolver==1.5.1
 pycares==5.2.1
 pycparser==3.12
 Pygments==2.21.0
+PyMySQL==1.2.4
 pyparsing==3.3.3
 python-dateutil==4.0.0
 python-magic==0.4.27

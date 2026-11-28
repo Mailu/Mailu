@@ -108,6 +108,10 @@ DEFAULT_CONFIG = {
     'WEBDAV': 'none',
 }
 
+MYSQL_DIALECTS = {'mysql', 'mariadb'}
+REPLACED_MYSQL_DRIVERS = {'', 'mysqldb', 'mysqlconnector', 'mariadbconnector'}
+
+
 class ConfigManager:
     """ Naive configuration manager that uses environment only
     """
@@ -115,7 +119,7 @@ class ConfigManager:
     DB_TEMPLATES = {
         'sqlite': 'sqlite:////{SQLITE_DATABASE_FILE}',
         'postgresql': 'postgresql://{DB_USER}:{DB_PW}@{DB_HOST}/{DB_NAME}{DB_APPENDIX}',
-        'mysql': 'mysql+mysqlconnector://{DB_USER}:{DB_PW}@{DB_HOST}/{DB_NAME}{DB_APPENDIX}',
+        'mysql': 'mysql+pymysql://{DB_USER}:{DB_PW}@{DB_HOST}/{DB_NAME}{DB_APPENDIX}',
     }
 
     def __init__(self):
@@ -171,6 +175,14 @@ class ConfigManager:
         if self.config['DB_FLAVOR']:
             template = self.DB_TEMPLATES[self.config['DB_FLAVOR']]
             self.config['SQLALCHEMY_DATABASE_URI'] = template.format(**self.config)
+
+        # PyMySQL is the only MySQL/MariaDB driver in the images. Older
+        # settings may name another one (a bare mysql:// means mysqlclient).
+        uri = self.config['SQLALCHEMY_DATABASE_URI'] or ''
+        scheme, separator, rest = uri.partition('://')
+        dialect, _, driver = scheme.partition('+')
+        if separator and dialect in MYSQL_DIALECTS and driver in REPLACED_MYSQL_DRIVERS:
+            self.config['SQLALCHEMY_DATABASE_URI'] = f'{dialect}+pymysql://{rest}'
 
         if not self.config.get('RATELIMIT_STORAGE_URL'):
             self.config['RATELIMIT_STORAGE_URL'] = f'redis://{self.config["REDIS_ADDRESS"]}/2'

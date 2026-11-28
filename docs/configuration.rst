@@ -436,7 +436,7 @@ to be stored and SQLite is deemed both sufficient, simpler and more reliable ove
 
 For PostgreSQL use driver postgresql (``SQLALCHEMY_DATABASE_URI=postgresql://mailu:mailu_secret_password@database/mailu``).
 
-For MariaDB/MySQL use driver mysql+mysqlconnector (``SQLALCHEMY_DATABASE_URI= mysql+mysqlconnector://mailu:mailu_secret_password@database/mailu``).
+For MariaDB/MySQL use PyMySQL (``SQLALCHEMY_DATABASE_URI=mysql+pymysql://mailu:mailu_secret_password@database/mailu``). URLs naming another driver (``mysql://``, ``mysql+mysqldb``, ``mysql+mysqlconnector`` or ``mariadb+mariadbconnector``), which the images do not include, are switched to PyMySQL automatically.
 
 For Roundcube, refer to the `roundcube documentation`_ for the URL specification.
 

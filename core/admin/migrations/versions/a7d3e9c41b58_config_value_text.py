@@ -1,7 +1,7 @@
 """Store config values as text instead of VARCHAR(255)
 
 Revision ID: a7d3e9c41b58
-Revises: f3b9c2d7e8a1
+Revises: da2450b982af
 Create Date: 2026-11-28 13:30:00.000000
 
 The quarantine summary state keeps one entry per mailbox in a single config
@@ -12,7 +12,7 @@ from alembic import op
 import sqlalchemy as sa
 
 revision = 'a7d3e9c41b58'
-down_revision = 'f3b9c2d7e8a1'
+down_revision = 'da2450b982af'
 branch_labels = None
 depends_on = None
 

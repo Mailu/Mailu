@@ -1172,6 +1172,8 @@ class DkimKeySchema(BaseSchema):
         include_fk = True
         exclude = ['domain', 'id']
         primary_keys = ['domain_name', 'selector']
+        # Loaded inside its Domain: do not flush before the Domain exists.
+        sibling = True
 
     private_key = Base64BytesField(required=True)
     domain_name = fields.String(required=True)
@@ -1262,6 +1264,8 @@ class PasskeySchema(BaseSchema):
         load_instance = True
         include_fk = True
         exclude = ['user']
+        # Loaded inside its User: do not flush before the User exists.
+        sibling = True
 
     credential_id = Base64BytesField(required=True)
     public_key = Base64BytesField(required=True)
@@ -1276,6 +1280,8 @@ class OAuth2GrantSchema(BaseSchema):
         include_fk = True
         exclude = ['id', 'user']
         primary_keys = ['grant_id']
+        # Loaded inside its User: do not flush before the User exists.
+        sibling = True
 
     user_email = fields.String(required=True)
 

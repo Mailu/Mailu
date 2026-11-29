@@ -510,7 +510,7 @@ jobs:
           TARGET: ${{ matrix.target }}
           TIME: ${{ matrix.time }}
 
-# This job runs the headless admin unit tests (tests/anonmail) inside the freshly
+# This job runs the headless admin unit tests (tests/unit) inside the freshly
 # built admin image, so they exercise the exact python interpreter and pinned
 # dependencies that ship in the image instead of a separately installed set. They
 # cover the Flask-Admin models/views/API layer against an in-memory SQLite
@@ -539,7 +539,7 @@ jobs:
         uses: ASzc/change-string-case-action@ecd1412d078f2e06e9eedcbaa6fcd988151c3f82 # v8
         with:
           string: ${{ github.repository_owner }}
-      - name: Run tests/anonmail inside the admin image
+      - name: Run tests/unit inside the admin image
         env:
           ADMIN_IMAGE: ghcr.io/${{ steps.string.outputs.lowercase }}/admin:${{ inputs.mailu_version }}-build
         run: |
@@ -550,7 +550,7 @@ jobs:
             -w /app \
             -e PYTHONDONTWRITEBYTECODE=1 \
             "$ADMIN_IMAGE" \
-            sh -c "pip install --no-cache-dir pytest && python -m pytest -v -p no:cacheprovider tests/anonmail"
+            sh -c "pip install --no-cache-dir pytest-xdist && python -m pytest -n auto -v -p no:cacheprovider tests/unit"
 
   deploy:
     name: Deploy images

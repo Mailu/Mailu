@@ -37,7 +37,8 @@ def upgrade():
         sa.Column('created_at', sa.Date(), nullable=False),
         sa.Column('updated_at', sa.Date(), nullable=True),
         sa.Column('comment', sa.String(length=255), nullable=True),
-        sa.Column('credential_id', sa.LargeBinary(length=1023), nullable=False),
+        # MySQL and MariaDB cannot use a BLOB as the primary key.
+        sa.Column('credential_id', sa.LargeBinary(length=1023).with_variant(sa.VARBINARY(1023), 'mysql', 'mariadb'), nullable=False),
         sa.Column('user_email', sa.String(length=255), nullable=False),
         sa.Column('public_key', sa.LargeBinary(), nullable=False),
         sa.Column('sign_count', sa.BigInteger(), nullable=False, server_default='0'),

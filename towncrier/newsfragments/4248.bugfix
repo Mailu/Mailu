@@ -1,0 +1,3 @@
+Keep the Dovecot index rebuild running when its progress queries are slow:
+on large mailboxes they could take longer than the 10 second limit, which
+stopped the rebuild and left the IMAP container unhealthy.

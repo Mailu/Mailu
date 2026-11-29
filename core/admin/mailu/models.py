@@ -927,7 +927,7 @@ def wkd_hash(localpart):
 class Passkey(Base):
     __tablename__ = 'passkey'
 
-    credential_id = db.Column(db.LargeBinary(1023), primary_key=True)
+    credential_id = db.Column(db.LargeBinary(1023).with_variant(sqlalchemy.VARBINARY(1023), 'mysql', 'mariadb'), primary_key=True)
     user_email = db.Column(db.String(255), db.ForeignKey('user.email', ondelete='CASCADE'), nullable=False, index=True)
     public_key = db.Column(db.LargeBinary, nullable=False)
     sign_count = db.Column(db.BigInteger, nullable=False, default=0)

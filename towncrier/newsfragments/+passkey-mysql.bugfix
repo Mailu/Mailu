@@ -1,0 +1,2 @@
+Fix new installations on MySQL and MariaDB, which stopped at the passkey
+migration because a BLOB cannot be a primary key.

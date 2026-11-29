@@ -6,7 +6,7 @@ import subprocess
 
 import pytest
 
-SCRIPT = pathlib.Path(__file__).parents[1] / 'core' / 'dovecot' / 'rebuild_fts.py'
+SCRIPT = pathlib.Path(__file__).parents[2] / 'core' / 'dovecot' / 'rebuild_fts.py'
 
 
 @pytest.fixture

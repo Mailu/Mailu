@@ -133,9 +133,8 @@ class Users(Resource):
             return { 'code': 404, 'message': f'Domain {domain_name} does not exist'}, 404
         if not domain_found.max_users == -1 and len(domain_found.users) >= domain_found.max_users:
             return { 'code': 409, 'message': f'Too many users for domain {domain_name}'}, 409
-        email_found = models.User.query.filter_by(email=data['email']).first()
-        if email_found:
-            return { 'code': 409, 'message': f'User {data["email"]} already exists'}, 409
+        if models.db.session.get(models.MailAddress, data['email'].lower()):
+            return { 'code': 409, 'message': f'Email address {data["email"]} is already used'}, 409
         if 'forward_enabled' in data and data['forward_enabled'] is True:
             if ('forward_destination' in data and len(data['forward_destination']) == 0) or 'forward_destination' not in data:
                 return { 'code': 400, 'message': f'forward_destination is mandatory when forward_enabled is true'}, 400

@@ -510,6 +510,38 @@ class Relay(Base):
     smtp = db.Column(db.String(80), nullable=True)
 
 
+class MailAddress(db.Model):
+    """ One row per address, so a user and an alias cannot share it. """
+
+    __tablename__ = 'mail_address'
+
+    email = db.Column(IdnaEmail, primary_key=True, nullable=False)
+    address_type = db.Column(db.String(5), nullable=False)
+
+    __table_args__ = (
+        db.UniqueConstraint('email', 'address_type', name='mail_address_email_type_key'),
+        db.CheckConstraint("address_type IN ('user', 'alias')", name='mail_address_type_check'),
+    )
+
+
+class AddressConflict(sqlalchemy.exc.IntegrityError):
+    """ Raised when a user and an alias would share one address. """
+
+
+def _address_columns(address_type):
+    """ The column and constraints tying a User or Alias row to MailAddress. """
+    column = db.Column(db.String(5), nullable=False, default=address_type, server_default=address_type)
+    constraints = (
+        db.CheckConstraint(f"address_type = '{address_type}'", name=f'{address_type}_address_type_check'),
+        db.ForeignKeyConstraint(
+            ['email', 'address_type'],
+            ['mail_address.email', 'mail_address.address_type'],
+            name=f'{address_type}_mail_address_fkey',
+        ),
+    )
+    return column, constraints
+
+
 class Email(object):
     """ Abstraction for an email address (localpart and domain).
     """
@@ -702,7 +734,9 @@ class User(Base, Email):
     """
 
     __tablename__ = 'user'
-    __table_args__ = (db.Index('ix_user_domain_name', 'domain_name'),)
+    ADDRESS_TYPE = 'user'
+    address_type, _constraints = _address_columns(ADDRESS_TYPE)
+    __table_args__ = (db.Index('ix_user_domain_name', 'domain_name'), *_constraints)
     _ctx = None
     _credential_cache = {}
 
@@ -995,6 +1029,9 @@ class Alias(Base, Email):
     """
 
     __tablename__ = 'alias'
+    ADDRESS_TYPE = 'alias'
+    address_type, _constraints = _address_columns(ADDRESS_TYPE)
+    __table_args__ = _constraints
 
     domain = db.relationship(Domain,
         backref=db.backref('aliases', cascade='all, delete-orphan'))
@@ -1069,6 +1106,30 @@ class Alias(Base, Email):
 
 
 # end of Alias class helpers
+
+
+def _claim_mail_address(_mapper, connection, target):
+    if not target.email:
+        # the domain may only be set through the relationship at this point
+        target.email = f'{target.localpart}@{target.domain_name or target.domain.name}'
+    target.address_type = target.ADDRESS_TYPE
+    try:
+        connection.execute(MailAddress.__table__.insert().values(
+            email=target.email, address_type=target.ADDRESS_TYPE))
+    except sqlalchemy.exc.IntegrityError as exc:
+        raise AddressConflict(exc.statement, exc.params, exc.orig) from exc
+
+
+def _release_mail_address(_mapper, connection, target):
+    connection.execute(MailAddress.__table__.delete().where(
+        MailAddress.email == target.email,
+        MailAddress.address_type == target.ADDRESS_TYPE,
+    ))
+
+
+for _model in (User, Alias):
+    sqlalchemy.event.listen(_model, 'before_insert', _claim_mail_address)
+    sqlalchemy.event.listen(_model, 'after_delete', _release_mail_address)
 
 
 def wkd_addresses_for_user(user, uid_emails):

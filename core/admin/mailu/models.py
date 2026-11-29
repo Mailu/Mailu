@@ -109,7 +109,7 @@ class CommaSeparatedList(db.TypeDecorator):
     """ Stores a list as a comma-separated string, compatible with Postfix.
     """
 
-    impl = db.String(4096)
+    impl = db.Text
     cache_ok = True
     python_type = list
 

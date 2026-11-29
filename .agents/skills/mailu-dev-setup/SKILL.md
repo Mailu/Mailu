@@ -43,7 +43,7 @@ docker run --rm \
   sh -c 'pip install --no-cache-dir pytest && python -m pytest -q -p no:cacheprovider tests/anonmail'
 ```
 
-Narrow `tests/anonmail` to the relevant test file or node ID when iterating. Rebuild `admin` after changing its code: the runner mounts the tests and fixtures, while the app comes from the image. [CI](../../../.github/workflows/build_test_deploy.yml) uses the same setup so tests run against the Python version and dependencies shipped with Mailu. `tests/requirements.txt` is for the Compose runner.
+Narrow `tests/unit` to the relevant test file or node ID when iterating. Rebuild `admin` after changing its code: the runner mounts the tests and fixtures, while the app comes from the image. [CI](../../../.github/workflows/build_test_deploy.yml) uses the same setup so tests run against the Python version and dependencies shipped with Mailu. `tests/requirements.txt` is for the Compose runner.
 
 ## Compose integration
 

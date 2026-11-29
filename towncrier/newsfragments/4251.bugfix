@@ -1,0 +1,1 @@
+Show fetchmail errors in the fetched accounts list again; they were never saved.

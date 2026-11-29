@@ -1,0 +1,5 @@
+Make PostgreSQL usable again: use pg8000, a pure-Python driver, translating
+libpq SSL options, store configuration values, forwarding and alias
+destinations, token IPs and fetch folders as text instead of length-limited
+VARCHAR columns, name the fetch protocol enum as the migrations do, and load
+DKIM keys, passkeys and OAuth grants with their parent on configuration import.

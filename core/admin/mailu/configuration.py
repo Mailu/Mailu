@@ -1,4 +1,7 @@
 import os
+import ssl
+
+import sqlalchemy
 from socrate.system import parse_bool
 
 from datetime import timedelta
@@ -110,6 +113,31 @@ DEFAULT_CONFIG = {
 
 MYSQL_DIALECTS = {'mysql', 'mariadb'}
 REPLACED_MYSQL_DRIVERS = {'', 'mysqldb', 'mysqlconnector', 'mariadbconnector'}
+POSTGRESQL_DIALECTS = {'postgresql', 'postgres'}
+REPLACED_POSTGRESQL_DRIVERS = {'', 'psycopg', 'psycopg2'}
+
+
+def pg8000_ssl_options(uri):
+    """ Turn libpq's sslmode and sslrootcert URL options, which pg8000 does
+    not accept, into the SSL context pg8000 expects.
+    """
+    url = sqlalchemy.engine.make_url(uri)
+    query = dict(url.query)
+    mode = query.pop('sslmode', None)
+    root_cert = query.pop('sslrootcert', None)
+    if mode is None and root_cert is None:
+        return uri, {}
+    url = url.set(query=query).render_as_string(hide_password=False)
+    if mode in ('disable', 'allow', 'prefer'):
+        return url, {}
+    context = ssl.create_default_context(cafile=root_cert)
+    if mode == 'require' and root_cert is None:
+        # libpq's "require" encrypts without checking the certificate.
+        context.check_hostname = False
+        context.verify_mode = ssl.CERT_NONE
+    elif mode == 'verify-ca':
+        context.check_hostname = False
+    return url, {'ssl_context': context}
 
 
 class ConfigManager:
@@ -118,7 +146,7 @@ class ConfigManager:
 
     DB_TEMPLATES = {
         'sqlite': 'sqlite:////{SQLITE_DATABASE_FILE}',
-        'postgresql': 'postgresql://{DB_USER}:{DB_PW}@{DB_HOST}/{DB_NAME}{DB_APPENDIX}',
+        'postgresql': 'postgresql+pg8000://{DB_USER}:{DB_PW}@{DB_HOST}/{DB_NAME}{DB_APPENDIX}',
         'mysql': 'mysql+pymysql://{DB_USER}:{DB_PW}@{DB_HOST}/{DB_NAME}{DB_APPENDIX}',
     }
 
@@ -176,13 +204,24 @@ class ConfigManager:
             template = self.DB_TEMPLATES[self.config['DB_FLAVOR']]
             self.config['SQLALCHEMY_DATABASE_URI'] = template.format(**self.config)
 
-        # PyMySQL is the only MySQL/MariaDB driver in the images. Older
-        # settings may name another one (a bare mysql:// means mysqlclient).
+        # pg8000 and PyMySQL are the only database drivers in the images.
+        # Older settings may name another one (a bare postgresql:// means
+        # psycopg2, a bare mysql:// means mysqlclient).
         uri = self.config['SQLALCHEMY_DATABASE_URI'] or ''
         scheme, separator, rest = uri.partition('://')
         dialect, _, driver = scheme.partition('+')
         if separator and dialect in MYSQL_DIALECTS and driver in REPLACED_MYSQL_DRIVERS:
-            self.config['SQLALCHEMY_DATABASE_URI'] = f'{dialect}+pymysql://{rest}'
+            uri = f'{dialect}+pymysql://{rest}'
+        if separator and dialect in POSTGRESQL_DIALECTS and driver in REPLACED_POSTGRESQL_DRIVERS:
+            uri = f'postgresql+pg8000://{rest}'
+        if uri.startswith('postgresql+pg8000://'):
+            uri, connect_args = pg8000_ssl_options(uri)
+            if connect_args:
+                engine_options = dict(self.config.get('SQLALCHEMY_ENGINE_OPTIONS') or {})
+                engine_options['connect_args'] = {**engine_options.get('connect_args', {}), **connect_args}
+                self.config['SQLALCHEMY_ENGINE_OPTIONS'] = engine_options
+        if separator:
+            self.config['SQLALCHEMY_DATABASE_URI'] = uri
 
         if not self.config.get('RATELIMIT_STORAGE_URL'):
             self.config['RATELIMIT_STORAGE_URL'] = f'redis://{self.config["REDIS_ADDRESS"]}/2'

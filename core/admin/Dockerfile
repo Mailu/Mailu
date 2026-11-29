@@ -7,7 +7,7 @@ ARG VERSION=local
 LABEL version=$VERSION
 
 RUN set -euxo pipefail \
-  ; apk add --no-cache libressl postgresql-libs gnupg
+  ; apk add --no-cache libressl gnupg
 
 COPY --from=assets /work/static/ ./mailu/static/
 

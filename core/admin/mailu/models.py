@@ -39,6 +39,27 @@ from mailu import dkim, utils
 logging.getLogger('passlib').setLevel(logging.ERROR)
 
 
+@sqlalchemy.event.listens_for(sqlalchemy.engine.Engine, 'handle_error')
+def _pg8000_integrity_errors(context):
+    """ pg8000 reports only unique violations as IntegrityError; foreign key,
+    not-null and check violations arrive as ProgrammingError. Report every
+    integrity constraint violation (SQLSTATE class 23) as IntegrityError, as
+    the other drivers do, so that callers can handle them.
+    """
+    if context.dialect is None or context.dialect.driver != 'pg8000':
+        return None
+    if isinstance(context.sqlalchemy_exception, sqlalchemy.exc.IntegrityError):
+        return None
+    original = context.original_exception
+    details = original.args[0] if original.args else None
+    if isinstance(details, dict) and str(details.get('C', '')).startswith('23'):
+        return sqlalchemy.exc.IntegrityError(
+            context.statement, context.parameters, original,
+            connection_invalidated=context.is_disconnect,
+        )
+    return None
+
+
 db = flask_sqlalchemy.SQLAlchemy(engine_options={"pool_pre_ping": True})
 
 def _new_dovecot_uid():
@@ -88,7 +109,7 @@ class CommaSeparatedList(db.TypeDecorator):
     """ Stores a list as a comma-separated string, compatible with Postfix.
     """
 
-    impl = db.String(4096)
+    impl = db.Text
     cache_ok = True
     python_type = list
 
@@ -120,6 +141,13 @@ class JSONEncoded(db.TypeDecorator):
     def process_result_value(self, value, dialect):
         """ decode json to data """
         return json.loads(value) if value else None
+
+class JSONEncodedText(JSONEncoded):
+    """ A json-encoded value without a length limit.
+    """
+
+    impl = db.Text
+    cache_ok = True
 
 class Base(db.Model):
     """ Base class for all models
@@ -177,7 +205,9 @@ class Config(Base):
     """
 
     name = db.Column(db.String(255), primary_key=True, nullable=False)
-    value = db.Column(JSONEncoded)
+    # Some values grow with the number of mailboxes, such as the quarantine
+    # summary state, so they must not be limited to 255 characters.
+    value = db.Column(JSONEncodedText)
 
 
 def _get_managers():
@@ -1190,7 +1220,7 @@ class Fetch(Base):
         nullable=False)
     user = db.relationship(User,
         backref=db.backref('fetches', cascade='all, delete-orphan'))
-    protocol = db.Column(db.Enum('imap', 'pop3'), nullable=False)
+    protocol = db.Column(db.Enum('imap', 'pop3', name='enum_protocol'), nullable=False)
     host = db.Column(db.String(255), nullable=False)
     port = db.Column(db.Integer, nullable=False)
     tls = db.Column(db.Boolean, nullable=False, default=False)

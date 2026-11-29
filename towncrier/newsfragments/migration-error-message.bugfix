@@ -1,0 +1,1 @@
+When a database upgrade stops, the admin container now logs why. Before, the upgrade exited without a message, so collisions found by the lowercase migration (#2695) were not shown.

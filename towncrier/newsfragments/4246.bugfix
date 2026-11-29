@@ -1,0 +1,5 @@
+Use PyMySQL, a pure-Python driver, for MySQL/MariaDB. DB_FLAVOR=mysql generated
+a mysql+mysqlconnector URL for a driver the images do not install, so the admin
+container failed at startup. URLs naming mysqlclient, mysql-connector or the
+MariaDB connector are switched to PyMySQL, and the native MariaDB packages are
+removed from the images.

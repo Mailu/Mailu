@@ -7,6 +7,7 @@ import base64
 import hashlib
 import secrets
 import secrets
+import uuid
 
 from datetime import date, datetime, timedelta, timezone
 from email.mime import text, multipart
@@ -933,6 +934,22 @@ set() containing the sessions to keep
             and not user.passkeys
             and user.check_password(password)
         ) else None
+
+
+class ScimUser(db.Model):
+    """ The id a SCIM client uses for a mailbox. Every mailbox gets one. """
+
+    __tablename__ = 'scim_user'
+
+    id = db.Column(db.String(36), primary_key=True)
+    user_email = db.Column(IdnaEmail, db.ForeignKey(User.email, ondelete='CASCADE'), nullable=False, unique=True)
+    external_id = db.Column(db.String(255), nullable=True)
+    user = db.relationship(User, backref=db.backref('scim_user', uselist=False, cascade='all, delete-orphan'))
+
+
+@sqlalchemy.event.listens_for(User, 'after_insert')
+def _add_scim_user(_mapper, connection, user):
+    connection.execute(ScimUser.__table__.insert().values(id=str(uuid.uuid4()), user_email=user.email))
 
 
 class WkdKey(Base):

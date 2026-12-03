@@ -8,6 +8,7 @@ import hashlib
 import secrets
 import secrets
 import unicodedata
+import uuid
 
 from datetime import date, datetime, timedelta, timezone
 from email.mime import text, multipart
@@ -979,6 +980,22 @@ def _end_sessions_when_disabled(user, value, oldvalue, _initiator):
         from mailu.oauth2 import force_user_reauthentication
         force_user_reauthentication(user, 'account disabled')
         utils.MailuSessionExtension.prune_sessions(uid=user.email)
+
+
+class ScimUser(db.Model):
+    """ The id a SCIM client uses for a mailbox. Every mailbox gets one. """
+
+    __tablename__ = 'scim_user'
+
+    id = db.Column(db.String(36), primary_key=True)
+    user_email = db.Column(IdnaEmail, db.ForeignKey(User.email, ondelete='CASCADE'), nullable=False, unique=True)
+    external_id = db.Column(db.String(255), nullable=True)
+    user = db.relationship(User, backref=db.backref('scim_user', uselist=False, cascade='all, delete-orphan'))
+
+
+@sqlalchemy.event.listens_for(User, 'after_insert')
+def _add_scim_user(_mapper, connection, user):
+    connection.execute(ScimUser.__table__.insert().values(id=str(uuid.uuid4()), user_email=user.email))
 
 
 class WkdKey(Base):

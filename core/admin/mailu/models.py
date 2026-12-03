@@ -935,6 +935,15 @@ set() containing the sessions to keep
         ) else None
 
 
+@sqlalchemy.event.listens_for(User.enabled, 'set', active_history=True)
+def _end_sessions_when_disabled(user, value, oldvalue, _initiator):
+    """ Revoke web sessions and OAuth grants so re-enabling does not revive them. """
+    if oldvalue is True and value is False and sqlalchemy.inspect(user).persistent:
+        from mailu.oauth2 import force_user_reauthentication
+        force_user_reauthentication(user, 'account disabled')
+        utils.MailuSessionExtension.prune_sessions(uid=user.email)
+
+
 class WkdKey(Base):
     """Pre-filtered OpenPGP key material published for a WKD hash."""
 

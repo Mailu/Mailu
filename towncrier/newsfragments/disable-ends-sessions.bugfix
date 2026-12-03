@@ -1,0 +1,1 @@
+Disabling a user from the admin UI, the REST API or the command line now ends their web and webmail sessions and makes their OAuth2 mail apps sign in again, so re-enabling the account does not bring the old sessions back.

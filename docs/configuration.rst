@@ -286,9 +286,9 @@ This token must be passed as request header to the API as authentication token.
 This is a mandatory setting for using the RESTful API.
 
 The ``SCIM_TOKEN`` (default: empty) setting turns on SCIM provisioning of
-mailboxes and is the bearer token for it. The ``SCIM_DOMAINS`` (default: empty)
-setting lists the domains, comma-separated or ``*`` for all, whose mailboxes
-SCIM may see and change. See :ref:`scim_provisioning`.
+mailboxes and aliases and is the bearer token for it. The ``SCIM_DOMAINS``
+(default: empty) setting lists the domains, comma-separated or ``*`` for all,
+whose mailboxes and aliases SCIM may see and change. See :ref:`scim_provisioning`.
 
 The ``CREDENTIAL_ROUNDS`` (default: 13) setting is the number of rounds used by the
 password hashing scheme. The number of rounds can be reduced in case faster

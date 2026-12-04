@@ -1,0 +1,170 @@
+--- a/contrib/librdns/parse.c	2022-11-01 20:25:20.000000000 +0000
++++ b/contrib/librdns/parse.c	2026-11-13 03:52:01.198111915 +0000
+@@ -31,7 +31,7 @@
+ {
+ 	uint16_t offset = (*len);
+ 
+-	if (offset > max) {
++	if (offset >= max) {
+ 		return NULL;
+ 	}
+ 	*len = *(begin + offset);
+@@ -128,7 +128,8 @@
+ 		uint8_t *in, char **target, uint8_t **pos, struct rdns_reply *rep,
+ 		int *remain, bool make_name)
+ {
+-	uint16_t namelen = 0;
++	/* size_t: a uint16_t sum wraps when compression pointers revisit long label runs */
++	size_t namelen = 0;
+ 	uint8_t *p = *pos, *begin = *pos, *l, *t, *end = *pos + *remain, *new_pos = *pos;
+ 	uint16_t llen;
+ 	int length = *remain, new_remain = *remain;
+@@ -169,11 +170,19 @@
+ 					rdns_info  ("invalid pointer in DNS packet");
+ 					return false;
+ 				}
++				if (l + *l + 1 > end) {
++					rdns_info ("invalid DNS label: compressed data overruns the packet");
++					return false;
++				}
+ 				begin = l;
+ 				length = end - begin;
+ 				p = l + *l + 1;
+ 				namelen += *l;
+ 				labels ++;
++				if (namelen + labels > DNS_D_MAXNAME) {
++					rdns_info ("DNS name is too long");
++					return false;
++				}
+ 			}
+ 			else {
+ 				rdns_info ("DNS packet has incomplete compressed label, input length: %d bytes, remain: %d",
+@@ -182,9 +191,17 @@
+ 			}
+ 		}
+ 		else {
++			if (p + llen + 1 > end) {
++				rdns_info ("invalid DNS label: data overruns the packet");
++				return false;
++			}
+ 			namelen += llen;
+ 			p += llen + 1;
+ 			labels ++;
++			if (namelen + labels > DNS_D_MAXNAME) {
++				rdns_info ("DNS name is too long");
++				return false;
++			}
+ 			if (!got_compression) {
+ 				new_remain -= llen + 1;
+ 				new_pos += llen + 1;
+@@ -252,8 +269,9 @@
+ 		uint8_t *in, struct rdns_reply_entry *elt, uint8_t **pos,
+ 		struct rdns_reply *rep, int *remain)
+ {
+-	uint8_t *p = *pos, parts;
+-	uint16_t type, datalen, txtlen, copied;
++	uint8_t *p = *pos, *rdata_start;
++	uint16_t type, datalen, rdata_len;
++	int rdata_remain;
+ 	int32_t ttl;
+ 	bool parsed = false;
+ 
+@@ -273,10 +291,19 @@
+ 	GET32 (ttl);
+ 	GET16 (datalen);
+ 	elt->type = type;
++	/* Every RR must fit into the packet; parsing resynchronises to its RDATA end below */
++	if ((int) datalen > *remain) {
++		rdns_info ("stripped dns reply: RR claims %d bytes of data, %d bytes remain; domain %s",
++				(int) datalen, *remain, rep->requested_name);
++		return -1;
++	}
++	rdata_start = p;
++	rdata_remain = *remain;
++	rdata_len = datalen;
+ 	/* Now p points to RR data */
+ 	switch (type) {
+ 	case DNS_T_A:
+-		if (!(datalen & 0x3) && datalen <= *remain) {
++		if (datalen == sizeof (struct in_addr)) {
+ 			memcpy (&elt->content.a.addr, p, sizeof (struct in_addr));
+ 			p += datalen;
+ 			*remain -= datalen;
+@@ -350,48 +377,34 @@
+ 		break;
+ 	case DNS_T_TXT:
+ 	case DNS_T_SPF:
+-		if (datalen <= *remain) {
+-			elt->content.txt.data = malloc(datalen + 1);
++		{
++			/* size_t accounting: the former uint8_t string counter wrapped after 255 strings */
++			size_t consumed = 0, copied = 0, txtlen;
++
++			elt->content.txt.data = malloc (datalen + 1);
+ 			if (elt->content.txt.data == NULL) {
+ 				rdns_err ("failed to allocate %d bytes for TXT record; domain %s",
+ 						(int) datalen + 1, rep->requested_name);
+ 				return -1;
+ 			}
+-			/* Now we should compose data from parts */
+-			copied = 0;
+-			parts = 0;
+-			while (copied + parts < datalen && *remain > 0) {
+-				txtlen = *p;
+-				if (txtlen + copied + parts <= datalen && *remain >= txtlen + 1) {
+-					parts++;
+-					memcpy (elt->content.txt.data + copied, p + 1, txtlen);
+-					copied += txtlen;
+-					p += txtlen + 1;
+-					*remain -= txtlen + 1;
+-				}
+-				else {
+-
+-					if (txtlen + copied + parts > datalen) {
+-						/* Incorrect datalen reported ! */
+-						rdns_err ("incorrect txtlen (%d) > datalen (%d) reported; domain %s",
+-								(txtlen + copied + parts), datalen,
+-								rep->requested_name);
+-						return -1;
+-					}
+-
+-					/* Reported equal to the actual data copied */
+-					break;
++			while (consumed < datalen) {
++				txtlen = rdata_start[consumed];
++				if (consumed + txtlen + 1 > datalen) {
++					rdns_err ("incorrect txtlen (%d) > datalen (%d) reported; domain %s",
++							(int) (consumed + txtlen + 1), (int) datalen,
++							rep->requested_name);
++					free (elt->content.txt.data);
++					elt->content.txt.data = NULL;
++					return -1;
+ 				}
++				memcpy (elt->content.txt.data + copied, rdata_start + consumed + 1, txtlen);
++				copied += txtlen;
++				consumed += txtlen + 1;
+ 			}
+-			*(elt->content.txt.data + copied) = '\0';
++			elt->content.txt.data[copied] = '\0';
+ 			parsed = true;
+ 			elt->type = RDNS_REQUEST_TXT;
+ 		}
+-		else {
+-			rdns_info ("stripped data in TXT record (%d bytes available, %d requested); "
+-			  "domain %s", (int)*remain, (int)datalen, rep->requested_name);
+-			return -1;
+-		}
+ 		break;
+ 	case DNS_T_SRV:
+ 		if (p - *pos > (int)(*remain - sizeof (uint16_t) * 3)) {
+@@ -451,7 +464,9 @@
+ 		*remain -= datalen;
+ 		break;
+ 	}
+-	*pos = p;
++	/* Resynchronise to the end of this RR: a record can never shift the parsing of the next one */
++	*pos = rdata_start + rdata_len;
++	*remain = rdata_remain - rdata_len;
+ 
+ 	if (parsed) {
+ 		elt->ttl = ttl;

@@ -2,7 +2,7 @@
 
 # base system image (intermediate)
 # When updating this tag, first mirror it with .github/workflows/mirror.yml.
-ARG DISTRO=ghcr.io/mailu/alpine:3.24.4
+ARG DISTRO=ghcr.io/mailu/alpine:3.25.0
 FROM $DISTRO AS system
 
 ENV TZ=Etc/UTC LANG=C.UTF-8
@@ -32,7 +32,7 @@ CMD ["/bin/bash"]
 FROM system AS build
 
 ARG MAILU_DEPS=prod
-ARG SNUFFLEUPAGUS_VERSION=0.14.0
+ARG SNUFFLEUPAGUS_VERSION=0.15.0
 
 ENV VIRTUAL_ENV=/app/venv
 

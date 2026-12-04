@@ -1,13 +1,18 @@
 # syntax=docker/dockerfile-upstream:1.4.3
 
 # rspamd image
+FROM rspamd-apks AS rspamd-package-artifacts
+
 FROM base
 
 ARG VERSION=local
 LABEL version=$VERSION
 
+COPY --from=rspamd-package-artifacts /out/ /out/
+
 RUN set -euxo pipefail \
-  ; apk add --no-cache rspamd rspamd-controller rspamd-fuzzy rspamd-proxy \
+  ; cp /out/keys/*.rsa.pub /etc/apk/keys/ \
+  ; apk add --no-cache /out/rspamd/*.apk \
   ; mkdir /run/rspamd \
   ; mkdir /overrides
 

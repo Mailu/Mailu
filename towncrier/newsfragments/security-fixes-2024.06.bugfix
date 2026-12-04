@@ -1,0 +1,3 @@
+Disable Sieve's ``editheader`` extension to address GHSA-88m8-vx33-x49m (https://github.com/advisories/GHSA-88m8-vx33-x49m); the default script no longer rewrites ``Delivered-To``.
+Use the fixed Alpine 3.21 Postfix package for GHSA-5fjx-3fwh-rqh7 (https://github.com/advisories/GHSA-5fjx-3fwh-rqh7), which includes the upstream BDAT crash fix.
+Build Alpine 3.20's Rspamd 3.8.4 package with the librdns fix for GHSA-fwf7-h2fc-8cc9 (https://github.com/advisories/GHSA-fwf7-h2fc-8cc9).

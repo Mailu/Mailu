@@ -1,0 +1,24 @@
+--- a/APKBUILD
++++ b/APKBUILD
+@@ -7,6 +7,6 @@
+ pkgname=rspamd
+ pkgver=3.8.4
+-pkgrel=0
++pkgrel=1
+ pkgdesc="Fast, free and open-source spam filtering system"
+ url="https://rspamd.com/"
+ arch="all"
+@@ -60,6 +60,7 @@
+ 	30-unbundle-snowball.patch
+ 	no-avx-test.patch
+ 	tests.patch
++	90-librdns-parse-txt-desync-namelen.patch
+ 	"
+ # merged into main package
+ provides="
+@@ -164,4 +164,5 @@
+ 3bb8dd5525e9370e134922c0f37d08b9287432f2f146476ab2dd635e1ea6ccc77143b5b3f721b959dc5721ef2c00f66656d7c5eab4874f81022d803a50b7620e  30-unbundle-snowball.patch
+ 967f28425105b697f3cdaf38478cd4330ecab814f0296fe6167977156df914a399a685bd72886eaeb262dabab9ccfd061198fffcdfe959dbb988e95a397cf86d  no-avx-test.patch
+ e8804ce6dd8d6d0cb70db94a6c4b4cb60a05f22e6434f2383a7502b4c6e653154bd527ca5d2a77ae949ca190f7498d4021590607555118e88d1d4199fef5dd48  tests.patch
++2504e68307561d3b354a8f953a42e357f175b9a1bf0e5b7e68b1b23a4460ac11a0b73bb9357285da0e52a176c93ef183b47d1d1f2d8a1f1f1e7bb028fedf164a  90-librdns-parse-txt-desync-namelen.patch
+ "

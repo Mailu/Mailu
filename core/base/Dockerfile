@@ -2,7 +2,7 @@
 
 # base system image (intermediate)
 # When updating this tag, first mirror it with .github/workflows/mirror.yml.
-ARG DISTRO=ghcr.io/mailu/alpine:3.24.4
+ARG DISTRO=ghcr.io/mailu/alpine:3.25.0
 FROM $DISTRO AS system
 
 ENV TZ=Etc/UTC LANG=C.UTF-8
@@ -32,7 +32,7 @@ CMD ["/bin/bash"]
 FROM system AS build
 
 ARG MAILU_DEPS=prod
-ARG SNUFFLEUPAGUS_VERSION=0.14.0
+ARG SNUFFLEUPAGUS_VERSION=0.15.0
 
 ENV VIRTUAL_ENV=/app/venv
 
@@ -111,7 +111,7 @@ ENV PACKAGER="Mailu Dovecot Backport <dovecot-backport@mailu.io>"
 RUN apk add --no-cache alpine-sdk git
 RUN apk update
 RUN abuild-keygen -a -n
-RUN cp /root/.abuild/*.rsa.pub /etc/apk/keys/
+RUN cp /root/.config/abuild/*.rsa.pub /etc/apk/keys/
 
 COPY dovecot-aports/APKBUILD.patch /patches/APKBUILD.patch
 COPY dovecot-aports/patches/ /patches/
@@ -134,7 +134,7 @@ RUN set -eux \
   ; for package in dovecot dovecot-lua dovecot-lmtpd dovecot-pigeonhole-plugin dovecot-pop3d dovecot-submissiond; do \
       cp "/out/imap/${package}-2.4.5-r1.apk" /out/front/; \
     done \
-  ; cp /root/.abuild/*.rsa.pub /out/keys/
+  ; cp /root/.config/abuild/*.rsa.pub /out/keys/
 
 # base mailu image
 FROM system

@@ -1,0 +1,1 @@
+Fix the Dovecot backport image build with Alpine 3.24 by copying the signing key from abuild's current configuration directory.

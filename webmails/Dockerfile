@@ -73,7 +73,7 @@ COPY roundcube/config/config.inc.carddav.php /conf/
 
 # snappymail
 
-ENV SNAPPYMAIL_VERSION=3.1.4
+ENV SNAPPYMAIL_VERSION=3.2.1
 ENV SNAPPYMAIL_URL=https://github.com/the-djmaze/snappymail/releases/download/v${SNAPPYMAIL_VERSION}/snappymail-${SNAPPYMAIL_VERSION}.tar.gz
 
 RUN --mount=type=secret,id=github_token,required=false set -euxo pipefail \

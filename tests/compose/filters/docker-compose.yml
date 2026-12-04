@@ -87,7 +87,7 @@ services:
     volumes:
       - "/mailu/filter:/var/lib/rspamd"
       - "/mailu/dkim:/dkim"
-      - "/mailu/overrides/rspamd:/etc/rspamd/override.d"
+      - "./overrides/rspamd:/etc/rspamd/override.d:ro"
     depends_on:
       - front
       - antivirus

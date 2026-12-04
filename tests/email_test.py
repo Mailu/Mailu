@@ -56,7 +56,7 @@ except Exception as error:
     print("Failed with:", error)
     sys.exit(110)
 
-if wait_for_message(imap_server, sys.argv[1]):
+if wait_for_message(imap_server, arguments[0]):
     print("Success sending and receiving email!")
 else:
     print("Failed receiving email with message %s" % sys.argv[1])

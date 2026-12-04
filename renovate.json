@@ -6,13 +6,29 @@
     "group:all"
   ],
   "timezone": "Europe/Paris",
-  "schedule": ["every day"],
+  "minimumReleaseAge": "7 days",
   "gitAuthor": "Florent Daigniere <77500+nextgens@users.noreply.github.com>",
   "prConcurrentLimit": 1,
   "branchConcurrentLimit": 1,
   "groupName": "all dependencies",
   "rebaseWhen": "behind-base-branch",
   "packageRules": [
+    {
+      "description": "Allow webmail updates immediately",
+      "matchFileNames": ["webmails/**"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Allow Alpine package updates immediately",
+      "matchDatasources": ["apk"],
+      "minimumReleaseAge": "0 days"
+    },
+    {
+      "description": "Allow Alpine image updates immediately",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["alpine", "docker.io/library/alpine", "ghcr.io/mailu/alpine"],
+      "minimumReleaseAge": "0 days"
+    },
     {
       "description": "Hold Docutils below 0.23 until the Sphinx theme supports it",
       "matchDatasources": ["pypi"],

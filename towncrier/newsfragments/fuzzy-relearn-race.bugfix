@@ -1,0 +1,1 @@
+Fix fuzzy learning: moving a message to or from Junk ran fuzzy_del and fuzzy_add in parallel, so the delete often removed the hash that had just been added. They now run one after the other.

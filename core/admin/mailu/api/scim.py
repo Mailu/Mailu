@@ -1,14 +1,18 @@
-""" SCIM 2.0 provisioning of mailboxes (RFC 7643, RFC 7644).
+""" SCIM 2.0 provisioning of mailboxes and aliases (RFC 7643, RFC 7644).
 
 An identity provider creates, updates, disables and deletes mailboxes through
 /Users. userName is the mailbox address and cannot change. Deleting a user
 disables the mailbox and keeps its data; its SCIM id stops working.
+
+/Groups are aliases created through SCIM. The members are the SCIM users among
+the alias destinations; other destinations are kept as they are.
 """
 
 import hmac
 import json
 import re
 import secrets
+import uuid
 
 import flask
 import sqlalchemy
@@ -19,10 +23,13 @@ from mailu import models, utils
 db = models.db
 
 USER = 'urn:ietf:params:scim:schemas:core:2.0:User'
+GROUP = 'urn:ietf:params:scim:schemas:core:2.0:Group'
+GROUP_ALIAS = 'urn:ietf:params:scim:schemas:extension:mailu:2.0:Group'
 LIST = 'urn:ietf:params:scim:api:messages:2.0:ListResponse'
 PATCH = 'urn:ietf:params:scim:api:messages:2.0:PatchOp'
 ERROR = 'urn:ietf:params:scim:api:messages:2.0:Error'
-FILTER = re.compile(r'\s*(userName|externalId)\s+eq\s+"([^"]*)"\s*', re.IGNORECASE)
+FILTER = re.compile(r'\s*(\w+)\s+eq\s+"([^"]*)"\s*', re.IGNORECASE)
+MEMBER = re.compile(r'members\[\s*value\s+eq\s+"([^"]*)"\s*\]', re.IGNORECASE)
 MAX_RESULTS = 200
 
 blueprint = flask.Blueprint('scim', __name__)
@@ -173,7 +180,8 @@ def _set(scim_user, attribute, value):
         raise ScimError(400, f'Attribute {attribute!r} cannot be changed', 'invalidPath')
 
 
-def _patch(scim_user, data):
+def _patch(data, apply):
+    """ Call apply(op, attribute, value) for every change of a PATCH request. """
     operations = data.get('Operations')
     if not isinstance(operations, list) or not operations:
         raise ScimError(400, 'Operations must be a non-empty list', 'invalidSyntax')
@@ -181,17 +189,17 @@ def _patch(scim_user, data):
         op = operation.get('op') if isinstance(operation, dict) else None
         if not isinstance(op, str) or op.lower() not in ('add', 'replace', 'remove'):
             raise ScimError(400, 'Each operation needs an op of add, replace or remove', 'invalidSyntax')
-        path, value = operation.get('path'), operation.get('value')
+        op, path, value = op.lower(), operation.get('path'), operation.get('value')
         if path is None:
-            if op.lower() == 'remove' or not isinstance(value, dict):
+            if op == 'remove' or not isinstance(value, dict):
                 raise ScimError(400, 'An operation without a path needs an object value', 'noTarget')
             changes = value.items()
         elif isinstance(path, str):
-            changes = [(path, None if op.lower() == 'remove' else value)]
+            changes = [(path, value)]
         else:
             raise ScimError(400, 'path must be a string', 'invalidPath')
         for attribute, change in changes:
-            _set(scim_user, attribute, change)
+            apply(op, attribute, change)
 
 
 def _int_arg(name, default):
@@ -201,20 +209,21 @@ def _int_arg(name, default):
         raise ScimError(400, f'{name} must be an integer', 'invalidValue') from None
 
 
-@blueprint.route('/Users', methods=['GET'])
-def users():
-    query = models.ScimUser.query.join(models.User).order_by(models.ScimUser.id)
+def _filter(query, model, owner, columns, render):
+    """ Limit a list to SCIM_DOMAINS and to the one "attribute eq" filter SCIM clients use. """
     if '*' not in (domains := _domains()):
-        query = query.filter(models.User.domain_name.in_(domains) if domains else sqlalchemy.false())
+        query = query.filter(owner.domain_name.in_(domains) if domains else sqlalchemy.false())
     if filter_value := flask.request.args.get('filter'):
         match = FILTER.fullmatch(filter_value)
-        if not match:
-            raise ScimError(400, 'Only userName eq and externalId eq filters are supported', 'invalidFilter')
-        attribute, value = match.groups()
-        if attribute.lower() == 'username':
-            query = query.filter(models.User._email == value.lower() if utils.is_valid_email(value) else sqlalchemy.false())
+        column = {name.lower(): column for name, column in columns.items()}.get(match.group(1).lower()) if match else None
+        if column is None:
+            raise ScimError(400, f'Only {" eq, ".join(columns)} eq filters are supported', 'invalidFilter')
+        value = match.group(2)
+        if column is owner._email:
+            query = query.filter(column == value.lower() if utils.is_valid_email(value) else sqlalchemy.false())
         else:
-            query = query.filter(models.ScimUser.external_id == value)
+            query = query.filter(column == value)
+    query = query.order_by(model.id)
     start = max(_int_arg('startIndex', 1), 1)
     count = min(max(_int_arg('count', MAX_RESULTS), 0), MAX_RESULTS)
     page = query.offset(start - 1).limit(count).all() if count else []
@@ -223,8 +232,14 @@ def users():
         'totalResults': query.count(),
         'startIndex': start,
         'itemsPerPage': len(page),
-        'Resources': [_resource(scim_user) for scim_user in page],
+        'Resources': [render(item) for item in page],
     })
+
+
+@blueprint.route('/Users', methods=['GET'])
+def users():
+    columns = {'userName': models.User._email, 'externalId': models.ScimUser.external_id}
+    return _filter(models.ScimUser.query.join(models.User), models.ScimUser, models.User, columns, _resource)
 
 
 @blueprint.route('/Users', methods=['POST'])
@@ -262,6 +277,8 @@ def user(user_id):
     scim_user = _get(user_id)
     if flask.request.method == 'DELETE':
         scim_user.user.enabled = False
+        for scim_group in models.ScimGroup.query:
+            _set_members(scim_group, remove=[scim_user])
         db.session.delete(scim_user)
         db.session.commit()
         return '', 204
@@ -272,9 +289,168 @@ def user(user_id):
         _replace(scim_user, data)
         db.session.commit()
     elif flask.request.method == 'PATCH':
-        _patch(scim_user, _json(PATCH))
+        _patch(_json(PATCH), lambda op, attribute, value: _set(scim_user, attribute, None if op == 'remove' else value))
         db.session.commit()
     return _response(_resource(scim_user))
+
+
+def _get_group(group_id):
+    scim_group = db.session.get(models.ScimGroup, group_id)
+    if scim_group is None or not _in_scope(scim_group.alias_email):
+        raise ScimError(404, f'Group {group_id} not found')
+    return scim_group
+
+
+def _members(alias):
+    """ The SCIM users among the destinations of an alias. """
+    emails = [destination.lower() for destination in alias.destination if '@' in destination]
+    if not emails:
+        return []
+    found = models.ScimUser.query.filter(models.ScimUser.user_email.in_(emails)).order_by(models.ScimUser.id)
+    return [scim_user for scim_user in found if _in_scope(scim_user.user_email)]
+
+
+def _set_members(scim_group, members=None, add=(), remove=()):
+    """ Replace (members) or change (add, remove) the SCIM users an alias delivers to. """
+    alias = scim_group.alias
+    if members is not None:
+        remove, add = _members(alias), members
+    dropped = {scim_user.user_email for scim_user in remove}
+    kept = [destination for destination in alias.destination if destination.lower() not in dropped]
+    added = [scim_user.user_email for scim_user in add if scim_user.user_email not in map(str.lower, kept)]
+    if kept + added != alias.destination:
+        alias.destination = kept + added
+
+
+def _scim_users(value, missing_ok=False):
+    """ The SCIM users that members refer to; removing a member that is gone already is fine. """
+    if isinstance(value, dict):
+        value = [value]
+    if not isinstance(value, list) or not all(isinstance(member, dict) for member in value):
+        raise ScimError(400, 'members must be a list of objects with a value', 'invalidValue')
+    scim_users = []
+    for member in value:
+        scim_user = db.session.get(models.ScimUser, str(member.get('value')))
+        if scim_user is not None and _in_scope(scim_user.user_email):
+            scim_users.append(scim_user)
+        elif not missing_ok:
+            raise ScimError(400, f'Member {member.get("value")} is not a SCIM user', 'invalidValue')
+    return scim_users
+
+
+def _group_name(value):
+    if not isinstance(value, str) or not value.strip() or len(value.strip()) > 255:
+        raise ScimError(400, 'displayName must be a string of 1 to 255 characters', 'invalidValue')
+    return value.strip()
+
+
+def _group(scim_group):
+    alias = scim_group.alias
+    payload = {
+        'schemas': [GROUP, GROUP_ALIAS],
+        'id': scim_group.id,
+        'displayName': alias.comment or alias.email,
+        GROUP_ALIAS: {'aliasAddress': alias.email},
+        'members': [{
+            'value': scim_user.id,
+            'display': scim_user.user_email,
+            'type': 'User',
+            '$ref': flask.url_for('.user', user_id=scim_user.id, _external=True),
+        } for scim_user in _members(alias)],
+        'meta': {'resourceType': 'Group', 'location': flask.url_for('.group', group_id=scim_group.id, _external=True)},
+    }
+    if scim_group.external_id is not None:
+        payload['externalId'] = scim_group.external_id
+    return payload
+
+
+def _alias_address(data):
+    extension = data.get(GROUP_ALIAS)
+    address = extension.get('aliasAddress') if isinstance(extension, dict) else None
+    if not isinstance(address, str) or not utils.is_valid_email(address.strip()):
+        raise ScimError(400, f'{GROUP_ALIAS} must have the aliasAddress of the group', 'invalidValue')
+    return address.strip().lower()
+
+
+def _replace_group(scim_group, data):
+    scim_group.alias.comment = _group_name(data.get('displayName'))
+    scim_group.external_id = _external_id(data.get('externalId'))
+    _set_members(scim_group, members=_scim_users(data.get('members') or []))
+
+
+def _set_group(scim_group, op, attribute, value):
+    """ Apply one PATCH change to a group. """
+    if member := MEMBER.fullmatch(attribute):
+        if op != 'remove':
+            raise ScimError(400, 'A members filter can only be removed', 'invalidPath')
+        return _set_members(scim_group, remove=_scim_users({'value': member.group(1)}, missing_ok=True))
+    attribute = attribute.lower().removeprefix(GROUP.lower() + ':')
+    if attribute == 'members':
+        if op == 'remove' and value is None:
+            _set_members(scim_group, members=[])
+        else:
+            changes = {'add': 'add', 'replace': 'members', 'remove': 'remove'}
+            _set_members(scim_group, **{changes[op]: _scim_users(value, missing_ok=op == 'remove')})
+    elif attribute == 'displayname':
+        if op == 'remove':
+            raise ScimError(400, 'displayName is required', 'mutability')
+        scim_group.alias.comment = _group_name(value)
+    elif attribute == 'externalid':
+        scim_group.external_id = None if op == 'remove' else _external_id(value)
+    elif attribute in (GROUP_ALIAS.lower(), f'{GROUP_ALIAS.lower()}:aliasaddress'):
+        if op == 'remove' or _alias_address({GROUP_ALIAS: value if isinstance(value, dict) else {'aliasAddress': value}}) != scim_group.alias_email:
+            raise ScimError(400, 'aliasAddress cannot change', 'mutability')
+    else:
+        raise ScimError(400, f'Attribute {attribute!r} cannot be changed', 'invalidPath')
+
+
+@blueprint.route('/Groups', methods=['GET'])
+def groups():
+    columns = {'displayName': models.Alias.comment, 'externalId': models.ScimGroup.external_id}
+    return _filter(models.ScimGroup.query.join(models.Alias), models.ScimGroup, models.Alias, columns, _group)
+
+
+@blueprint.route('/Groups', methods=['POST'])
+def create_group():
+    data = _json(GROUP)
+    email = _alias_address(data)
+    if not _in_scope(email):
+        raise ScimError(403, f'{email} is outside the domains SCIM may manage')
+    domain = db.session.get(models.Domain, email.rsplit('@', 1)[1])
+    if domain is None:
+        raise ScimError(400, f'Domain of {email} does not exist', 'invalidValue')
+    if db.session.get(models.User, email) or db.session.get(models.Alias, email):
+        raise ScimError(409, f'{email} is already used', 'uniqueness')
+    if domain.max_aliases != -1 and len(domain.aliases) >= domain.max_aliases:
+        raise ScimError(409, f'Too many aliases for domain {domain}', 'uniqueness')
+    scim_group = models.ScimGroup(id=str(uuid.uuid4()), alias=models.Alias(email=email, destination=[]))
+    _replace_group(scim_group, data)
+    db.session.add(scim_group)
+    try:
+        db.session.commit()
+    except sqlalchemy.exc.IntegrityError:
+        db.session.rollback()
+        raise ScimError(409, f'{email} is already used', 'uniqueness') from None
+    return _response(_group(scim_group), 201)
+
+
+@blueprint.route('/Groups/<group_id>', methods=['GET', 'PUT', 'PATCH', 'DELETE'])
+def group(group_id):
+    scim_group = _get_group(group_id)
+    if flask.request.method == 'DELETE':
+        db.session.delete(scim_group.alias)
+        db.session.commit()
+        return '', 204
+    if flask.request.method == 'PUT':
+        data = _json(GROUP)
+        if GROUP_ALIAS in data and _alias_address(data) != scim_group.alias_email:
+            raise ScimError(400, 'aliasAddress cannot change', 'mutability')
+        _replace_group(scim_group, data)
+        db.session.commit()
+    elif flask.request.method == 'PATCH':
+        _patch(_json(PATCH), lambda op, attribute, value: _set_group(scim_group, op, attribute, value))
+        db.session.commit()
+    return _response(_group(scim_group))
 
 
 def _attribute(name, type_='string', **properties):
@@ -284,42 +460,55 @@ def _attribute(name, type_='string', **properties):
     }
 
 
+def _discovery(kind, resources, resource_id):
+    """ Answer a discovery request for one resource, or list them all. """
+    if resource_id is not None:
+        if resource_id not in resources:
+            raise ScimError(404, f'{kind} {resource_id} not found')
+        return _response(resources[resource_id])
+    return _response({
+        'schemas': [LIST], 'totalResults': len(resources), 'startIndex': 1,
+        'itemsPerPage': len(resources), 'Resources': list(resources.values()),
+    })
+
+
 @blueprint.route('/Schemas', methods=['GET'])
 @blueprint.route('/Schemas/<schema_id>', methods=['GET'])
 def schemas(schema_id=None):
-    schema = {
-        'schemas': ['urn:ietf:params:scim:schemas:core:2.0:Schema'],
-        'id': USER, 'name': 'User', 'description': 'Mailbox',
-        'attributes': [
+    members = _attribute('members', 'complex', multiValued=True, subAttributes=[
+        _attribute('value', mutability='immutable'), _attribute('display', mutability='readOnly'),
+        _attribute('type', mutability='immutable'), _attribute('$ref', 'reference', mutability='immutable'),
+    ])
+    attributes = {
+        USER: ('User', 'Mailbox', [
             _attribute('userName', required=True, mutability='immutable', uniqueness='server'),
             _attribute('displayName'),
             _attribute('name', 'complex', subAttributes=[_attribute('formatted')]),
             _attribute('emails', 'complex', multiValued=True, subAttributes=[_attribute('value'), _attribute('primary', 'boolean')]),
             _attribute('active', 'boolean'),
             _attribute('password', mutability='writeOnly', returned='never'),
-        ],
-        'meta': {'resourceType': 'Schema', 'location': flask.url_for('.schemas', schema_id=USER, _external=True)},
+        ]),
+        GROUP: ('Group', 'Alias', [_attribute('displayName', required=True), members]),
+        GROUP_ALIAS: ('Alias', 'Address of the alias', [
+            _attribute('aliasAddress', required=True, mutability='immutable', uniqueness='server'),
+        ]),
     }
-    if schema_id is not None:
-        if schema_id != USER:
-            raise ScimError(404, f'Schema {schema_id} not found')
-        return _response(schema)
-    return _response({'schemas': [LIST], 'totalResults': 1, 'startIndex': 1, 'itemsPerPage': 1, 'Resources': [schema]})
+    return _discovery('Schema', {schema: {
+        'schemas': ['urn:ietf:params:scim:schemas:core:2.0:Schema'],
+        'id': schema, 'name': name, 'description': description, 'attributes': schema_attributes,
+        'meta': {'resourceType': 'Schema', 'location': flask.url_for('.schemas', schema_id=schema, _external=True)},
+    } for schema, (name, description, schema_attributes) in attributes.items()}, schema_id)
 
 
 @blueprint.route('/ResourceTypes', methods=['GET'])
 @blueprint.route('/ResourceTypes/<type_id>', methods=['GET'])
 def resource_types(type_id=None):
-    resource_type = {
+    types = {'User': (USER, []), 'Group': (GROUP, [{'schema': GROUP_ALIAS, 'required': True}])}
+    return _discovery('Resource type', {name: {
         'schemas': ['urn:ietf:params:scim:schemas:core:2.0:ResourceType'],
-        'id': 'User', 'name': 'User', 'endpoint': '/Users', 'schema': USER,
-        'meta': {'resourceType': 'ResourceType', 'location': flask.url_for('.resource_types', type_id='User', _external=True)},
-    }
-    if type_id is not None:
-        if type_id != 'User':
-            raise ScimError(404, f'Resource type {type_id} not found')
-        return _response(resource_type)
-    return _response({'schemas': [LIST], 'totalResults': 1, 'startIndex': 1, 'itemsPerPage': 1, 'Resources': [resource_type]})
+        'id': name, 'name': name, 'endpoint': f'/{name}s', 'schema': schema, 'schemaExtensions': extensions,
+        'meta': {'resourceType': 'ResourceType', 'location': flask.url_for('.resource_types', type_id=name, _external=True)},
+    } for name, (schema, extensions) in types.items()}, type_id)
 
 
 @blueprint.route('/ServiceProviderConfig', methods=['GET'])
@@ -328,7 +517,7 @@ def service_provider_config():
         'schemas': ['urn:ietf:params:scim:schemas:core:2.0:ServiceProviderConfig'],
         'patch': {'supported': True},
         'bulk': {'supported': False, 'maxOperations': 0, 'maxPayloadSize': 0},
-        # Only userName eq and externalId eq, which is not filter support as RFC 7644 defines it.
+        # Only one "attribute eq" filter, which is not filter support as RFC 7644 defines it.
         'filter': {'supported': False, 'maxResults': MAX_RESULTS},
         'changePassword': {'supported': False},
         'sort': {'supported': False},

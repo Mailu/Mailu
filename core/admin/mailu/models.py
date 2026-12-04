@@ -1088,6 +1088,17 @@ class Alias(Base, Email):
 # end of Alias class helpers
 
 
+class ScimGroup(db.Model):
+    """ The id a SCIM client uses for an alias it created. Its members are the alias destinations. """
+
+    __tablename__ = 'scim_group'
+
+    id = db.Column(db.String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    alias_email = db.Column(IdnaEmail, db.ForeignKey(Alias.email, ondelete='CASCADE'), nullable=False, unique=True)
+    external_id = db.Column(db.String(255), nullable=True)
+    alias = db.relationship(Alias, backref=db.backref('scim_group', uselist=False, cascade='all, delete-orphan'))
+
+
 def wkd_addresses_for_user(user, uid_emails):
     """Authorize only addresses present in the uploaded key's UIDs."""
     # Load domain alternatives once, including those used by alias destinations.

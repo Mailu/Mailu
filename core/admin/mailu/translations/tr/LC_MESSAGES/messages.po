@@ -1,0 +1,2753 @@
+# Turkish translations for PROJECT.
+# Copyright (C) 2026 ORGANIZATION
+# This file is distributed under the same license as the PROJECT project.
+# Ramazan Sancar <me@ramazansancar.com.tr>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PROJECT VERSION\n"
+"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
+"POT-Creation-Date: 2026-12-03 17:43+0300\n"
+"PO-Revision-Date: 2026-12-03 17:43+0300\n"
+"Last-Translator: Ramazan Sancar <me@ramazansancar.com.tr>\n"
+"Language: tr\n"
+"Language-Team: Turkish\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: mailu/oauth2.py:43
+msgid "Read and manage mail with IMAP"
+msgstr "IMAP ile e-postaları okuma ve yönetme"
+
+#: mailu/oauth2.py:44
+msgid "Retrieve mail with POP3"
+msgstr "POP3 ile e-posta alma"
+
+#: mailu/oauth2.py:45
+msgid "Send mail with SMTP"
+msgstr "SMTP ile e-posta gönderme"
+
+#: mailu/oauth2.py:46
+msgid "Manage server-side mail filters with Sieve"
+msgstr "Sieve ile sunucu tarafı e-posta süzgeçlerini yönetme"
+
+#: mailu/oauth2.py:48
+msgid "Allow this app to refresh access without asking you to sign in again"
+msgstr ""
+"Bu uygulamanın, yeniden oturum açmanızı istemeden erişimini yenilemesine "
+"izin ver"
+
+#: mailu/oauth2.py:60
+msgid "Allow access"
+msgstr "Erişime izin ver"
+
+#: mailu/oauth2.py:61 mailu/ui/templates/confirm.html:16
+#: mailu/ui/templates/macros.html:122
+#: mailu/ui/templates/quarantine/confirm_delete.html:19
+#: mailu/ui/templates/quarantine/release.html:18
+msgid "Cancel"
+msgstr "İptal"
+
+#: mailu/oauth2.py:345
+msgid "Choose at least one mail access scope."
+msgstr "En az bir e-posta erişim kapsamı seçin."
+
+#: mailu/passkeys.py:89
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask the domain"
+" administrator to allow its AAGUID."
+msgstr ""
+"Bu kimlik doğrulayıcı, etki alanının AAGUID ilkesi tarafından engellendi."
+" Etki alanı yöneticisinden bu AAGUID'e izin vermesini isteyin."
+
+#: mailu/passkeys.py:97
+msgid ""
+"This domain only allows device-bound passkeys, but this authenticator is "
+"synced, backed up, or reports a multi-device credential."
+msgstr ""
+"Bu etki alanı yalnızca cihaza bağlı geçiş anahtarlarına izin veriyor, "
+"ancak bu kimlik doğrulayıcı eşitlenmiş, yedeklenmiş ya da çok cihazlı bir"
+" kimlik bilgisi bildiriyor."
+
+#: mailu/passkeys.py:103
+#, python-format
+msgid "This passkey does not meet the domain backup policy: %(reasons)s."
+msgstr ""
+"Bu geçiş anahtarı etki alanının yedekleme ilkesini karşılamıyor: "
+"%(reasons)s."
+
+#: mailu/passkeys.py:109
+msgid ""
+"the domain requires an attestation statement, but this authenticator "
+"provided none"
+msgstr ""
+"etki alanı bir onay beyanı (attestation) gerektiriyor, ancak bu kimlik "
+"doğrulayıcı bir beyan sağlamadı"
+
+#: mailu/passkeys.py:111
+msgid ""
+"the domain denies attestation statements, but this authenticator provided"
+" one"
+msgstr ""
+"etki alanı onay beyanlarını (attestation) reddediyor, ancak bu kimlik "
+"doğrulayıcı bir beyan sağladı"
+
+#: mailu/passkeys.py:113
+#, python-format
+msgid "Attestation policy rejected this passkey: %(detail)s."
+msgstr "Onay beyanı (attestation) ilkesi bu geçiş anahtarını reddetti: %(detail)s."
+
+#: mailu/passkeys.py:218
+msgid ""
+"the domain requires a backup-eligible passkey, but this passkey is not "
+"backup-eligible"
+msgstr ""
+"etki alanı yedeklenebilir bir geçiş anahtarı gerektiriyor, ancak bu geçiş"
+" anahtarı yedeklenebilir değil"
+
+#: mailu/passkeys.py:220
+msgid ""
+"the domain denies backup-eligible passkeys, but this passkey is backup-"
+"eligible"
+msgstr ""
+"etki alanı yedeklenebilir geçiş anahtarlarını reddediyor, ancak bu geçiş "
+"anahtarı yedeklenebilir"
+
+#: mailu/passkeys.py:222
+msgid ""
+"the domain requires a currently backed-up passkey, but this passkey is "
+"not backed up"
+msgstr ""
+"etki alanı şu anda yedeklenmiş bir geçiş anahtarı gerektiriyor, ancak bu "
+"geçiş anahtarı yedeklenmemiş"
+
+#: mailu/passkeys.py:224
+msgid ""
+"the domain denies currently backed-up passkeys, but this passkey is "
+"backed up"
+msgstr ""
+"etki alanı şu anda yedeklenmiş geçiş anahtarlarını reddediyor, ancak bu "
+"geçiş anahtarı yedeklenmiş"
+
+#: mailu/sso/forms.py:6 mailu/ui/forms.py:224
+msgid "E-mail"
+msgstr "E-posta"
+
+#: mailu/sso/forms.py:7 mailu/ui/forms.py:239 mailu/ui/forms.py:262
+#: mailu/ui/forms.py:269 mailu/ui/forms.py:363
+#: mailu/ui/templates/client.html:82 mailu/ui/templates/user/signup.html:30
+msgid "Password"
+msgstr "Parola"
+
+#: mailu/sso/forms.py:8
+msgid "After sign-in"
+msgstr "Oturum açtıktan sonra"
+
+#: mailu/sso/forms.py:8 mailu/ui/templates/sidebar.html:145
+#: mailu/ui/templates/user/settings.html:26
+msgid "Webmail"
+msgstr "Web posta"
+
+#: mailu/sso/forms.py:8
+msgid "Account settings"
+msgstr "Hesap ayarları"
+
+#: mailu/sso/forms.py:10 mailu/sso/forms.py:12 mailu/sso/forms.py:13
+#: mailu/sso/templates/base_sso.html:7 mailu/sso/templates/base_sso.html:19
+#: mailu/sso/templates/login.html:4 mailu/sso/templates/sidebar_sso.html:50
+#: mailu/ui/templates/sidebar.html:196
+msgid "Sign in"
+msgstr "Oturum aç"
+
+#: mailu/sso/forms.py:16 mailu/ui/forms.py:268
+msgid "Current password"
+msgstr "Geçerli parola"
+
+#: mailu/sso/forms.py:17 mailu/sso/forms.py:24
+msgid "New password"
+msgstr "Yeni parola"
+
+#: mailu/sso/forms.py:18 mailu/sso/forms.py:25
+msgid "New password (again)"
+msgstr "Yeni parola (yeniden)"
+
+#: mailu/sso/forms.py:20 mailu/sso/templates/base_sso.html:7
+#: mailu/sso/templates/base_sso.html:19
+msgid "Change password"
+msgstr "Parolayı değiştir"
+
+#: mailu/sso/forms.py:29
+msgid "Set password"
+msgstr "Parola belirle"
+
+#: mailu/sso/templates/account_setup.html:3
+msgid "Set up your account"
+msgstr "Hesabınızı kurun"
+
+#: mailu/sso/templates/account_setup.html:6
+msgid "Set up sign-in for"
+msgstr "Şu hesap için oturum açma yöntemini ayarlayın:"
+
+#: mailu/sso/templates/account_setup.html:10
+#: mailu/sso/templates/pw_change.html:7
+#: mailu/ui/templates/user/passkey_create.html:14
+#: mailu/ui/templates/user/passkeys.html:62
+#: mailu/ui/templates/user/password.html:16
+msgid ""
+"Password changes and passkey creation are disabled for this user on the "
+"demo server. You can create other users to try these features."
+msgstr ""
+"Tanıtım sunucusunda bu kullanıcı için parola değiştirme ve geçiş anahtarı"
+" oluşturma devre dışı. Bu özellikleri denemek için başka kullanıcılar "
+"oluşturabilirsiniz."
+
+#: mailu/sso/templates/account_setup.html:15
+msgid "Set a password"
+msgstr "Bir parola belirleyin"
+
+#: mailu/sso/templates/account_setup.html:25
+msgid "Or set up a passkey"
+msgstr "Ya da bir geçiş anahtarı ayarlayın"
+
+#: mailu/sso/templates/account_setup.html:29
+msgid "A passkey is required for this account. Set one up to continue."
+msgstr ""
+"Bu hesap için geçiş anahtarı gerekli. Devam etmek için bir geçiş anahtarı"
+" ayarlayın."
+
+#: mailu/sso/templates/account_setup.html:36
+msgid "Passkey name"
+msgstr "Geçiş anahtarı adı"
+
+#: mailu/sso/templates/account_setup.html:37
+#: mailu/ui/templates/user/passkey_create.html:23
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "New passkey"
+msgstr "Yeni geçiş anahtarı"
+
+#: mailu/sso/templates/account_setup.html:39
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "Set up a passkey"
+msgstr "Geçiş anahtarı ayarla"
+
+#: mailu/sso/templates/account_setup.html:64
+msgid "This browser does not support passkey registration."
+msgstr "Bu tarayıcı geçiş anahtarı kaydını desteklemiyor."
+
+#: mailu/sso/templates/account_setup.html:88
+msgid "Passkey registration succeeded but no login redirect was returned."
+msgstr "Geçiş anahtarı kaydedildi, ancak oturum açma yönlendirmesi alınamadı."
+
+#: mailu/sso/templates/account_setup.html:91
+msgid ""
+"Passkey setup was cancelled or timed out. Start again and complete the "
+"prompt on your device."
+msgstr ""
+"Geçiş anahtarı kurulumu iptal edildi ya da zaman aşımına uğradı. Yeniden "
+"başlayın ve cihazınızdaki istemi tamamlayın."
+
+#: mailu/sso/templates/account_setup.html:92
+msgid "Passkey registration failed."
+msgstr "Geçiş anahtarı kaydedilemedi."
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Show password"
+msgstr "Parolayı göster"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copied"
+msgstr "Kopyalandı"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copy failed. Select and copy the text."
+msgstr "Kopyalanamadı. Metni seçip kendiniz kopyalayın."
+
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:9
+#: mailu/ui/templates/client.html:4 mailu/ui/templates/sidebar.html:90
+#: mailu/ui/templates/sidebar.html:153
+msgid "Client setup"
+msgstr "İstemci kurulumu"
+
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:22
+#: mailu/ui/templates/sidebar.html:174
+msgid "Help"
+msgstr "Yardım"
+
+#: mailu/sso/templates/base_sso.html:25 mailu/sso/templates/sidebar_sso.html:64
+#: mailu/ui/forms.py:242 mailu/ui/templates/sidebar.html:203
+#: mailu/ui/templates/user/signup.html:4
+#: mailu/ui/templates/user/signup_domain.html:4
+msgid "Sign up"
+msgstr "Kaydol"
+
+#: mailu/sso/templates/base_sso.html:26 mailu/sso/templates/sidebar_sso.html:35
+#: mailu/ui/templates/domain/signup.html:4 mailu/ui/templates/sidebar.html:181
+msgid "Register a domain"
+msgstr "Etki alanı kaydet"
+
+#: mailu/sso/templates/base_sso.html:27 mailu/sso/templates/sidebar_sso.html:43
+#: mailu/ui/templates/sidebar.html:8 mailu/ui/templates/sidebar.html:189
+msgid "Sign out"
+msgstr "Oturumu kapat"
+
+#: mailu/sso/templates/base_sso.html:30 mailu/ui/templates/base.html:39
+msgid "change language"
+msgstr "dili değiştir"
+
+#: mailu/sso/templates/login.html:8
+msgid "or"
+msgstr "ya da"
+
+#: mailu/sso/templates/login.html:9
+msgid "Use a passkey"
+msgstr "Geçiş anahtarı kullan"
+
+#: mailu/sso/templates/login.html:71
+msgid ""
+"This server requires passkey sign-in. Use a supported browser or device; "
+"accounts without a passkey need an account setup link from an "
+"administrator."
+msgstr ""
+"Bu sunucuda geçiş anahtarıyla oturum açmak zorunlu. Desteklenen bir "
+"tarayıcı ya da cihaz kullanın; geçiş anahtarı olmayan hesaplar için bir "
+"yöneticiden hesap kurulum bağlantısı alınmalıdır."
+
+#: mailu/sso/templates/login.html:79
+msgid "Waiting for passkey..."
+msgstr "Geçiş anahtarı bekleniyor..."
+
+#: mailu/sso/templates/login.html:106
+msgid ""
+"This browser does not support passkey sign-in. Use a supported browser or"
+" device."
+msgstr ""
+"Bu tarayıcı geçiş anahtarıyla oturum açmayı desteklemiyor. Desteklenen "
+"bir tarayıcı ya da cihaz kullanın."
+
+#: mailu/sso/templates/login.html:107
+msgid ""
+"This browser does not support passkey sign-in. Use your email and "
+"password instead."
+msgstr ""
+"Bu tarayıcı geçiş anahtarıyla oturum açmayı desteklemiyor. Bunun yerine "
+"e-posta adresinizi ve parolanızı kullanın."
+
+#: mailu/sso/templates/login.html:129
+msgid "No passkey was selected. Try again."
+msgstr "Geçiş anahtarı seçilmedi. Yeniden deneyin."
+
+#: mailu/sso/templates/login.html:130
+msgid "No passkey was selected. Try again or sign in with your password."
+msgstr "Geçiş anahtarı seçilmedi. Yeniden deneyin ya da parolanızla oturum açın."
+
+#: mailu/sso/templates/login.html:136 mailu/sso/templates/login.html:179
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again."
+msgstr ""
+"Geçiş anahtarı seçilmedi, kullanılamıyordu ya da istek zaman aşımına "
+"uğradı. Yeniden deneyin."
+
+#: mailu/sso/templates/login.html:137 mailu/sso/templates/login.html:180
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again, or sign in with your email and password."
+msgstr ""
+"Geçiş anahtarı seçilmedi, kullanılamıyordu ya da istek zaman aşımına "
+"uğradı. Yeniden deneyin ya da e-posta adresiniz ve parolanızla oturum "
+"açın."
+
+#: mailu/sso/templates/login.html:139 mailu/sso/templates/login.html:182
+msgid ""
+"Passkey sign-in is blocked for this site. Check that you are using the "
+"configured Mailu hostname over HTTPS."
+msgstr ""
+"Bu site için geçiş anahtarıyla oturum açma engellendi. Yapılandırılmış "
+"Mailu sunucu adını HTTPS üzerinden kullandığınızı denetleyin."
+
+#: mailu/sso/templates/login.html:142 mailu/sso/templates/login.html:185
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or device."
+msgstr ""
+"Bu tarayıcı ya da cihaz geçiş anahtarıyla oturum açmayı desteklemiyor. "
+"Desteklenen bir tarayıcı ya da cihaz kullanın."
+
+#: mailu/sso/templates/login.html:143 mailu/sso/templates/login.html:186
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or sign in with your password."
+msgstr ""
+"Bu tarayıcı ya da cihaz geçiş anahtarıyla oturum açmayı desteklemiyor. "
+"Desteklenen bir tarayıcı kullanın ya da parolanızla oturum açın."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again."
+msgstr "Geçiş anahtarıyla oturum açılamadı. Yeniden deneyin."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again or use your password."
+msgstr ""
+"Geçiş anahtarıyla oturum açılamadı. Yeniden deneyin ya da parolanızı "
+"kullanın."
+
+#: mailu/sso/templates/login.html:188
+msgid "Passkey autofill sign-in failed. Select “Use a passkey” to try again."
+msgstr ""
+"Geçiş anahtarı otomatik doldurmasıyla oturum açılamadı. Yeniden denemek "
+"için “Geçiş anahtarı kullan” seçeneğini seçin."
+
+#: mailu/sso/templates/pw_change.html:18
+msgid "Set up a passkey instead"
+msgstr "Bunun yerine geçiş anahtarı ayarla"
+
+#: mailu/sso/templates/sidebar_sso.html:4 mailu/ui/templates/sidebar.html:140
+msgid "Go to"
+msgstr "Git"
+
+#: mailu/sso/templates/sidebar_sso.html:16 mailu/ui/templates/sidebar.html:168
+msgid "Website"
+msgstr "Web sitesi"
+
+#: mailu/sso/templates/oauth2/authorize.html:4
+msgid "Authorize mail access"
+msgstr "E-posta erişimini yetkilendir"
+
+#: mailu/sso/templates/oauth2/authorize.html:8
+#, python-format
+msgid ""
+"%(sitename)s is asking you to allow the mail application identified by "
+"public client ID <code>mailu</code> to access the mailbox for %(email)s."
+msgstr ""
+"%(sitename)s, <code>mailu</code> genel istemci kimliğiyle tanımlanan "
+"e-posta uygulamasının %(email)s e-posta kutusuna erişmesine izin "
+"vermenizi istiyor."
+
+#: mailu/sso/templates/oauth2/authorize.html:9
+msgid ""
+"This public client ID does not verify the name or identity of the "
+"application requesting access."
+msgstr ""
+"Bu genel istemci kimliği, erişim isteyen uygulamanın adını ya da "
+"kimliğini doğrulamaz."
+
+#: mailu/sso/templates/oauth2/authorize.html:13
+msgid "Choose what this app can access"
+msgstr "Bu uygulamanın nelere erişebileceğini seçin"
+
+#: mailu/sso/templates/oauth2/authorize.html:14
+msgid "Mail access scopes"
+msgstr "E-posta erişim kapsamları"
+
+#: mailu/sso/templates/oauth2/authorize.html:24
+msgid ""
+"Offline access lets the app refresh its access token without asking you "
+"to sign in again. If you turn it off, you will need to authorize the app "
+"again after the access token expires."
+msgstr ""
+"Çevrim dışı erişim, uygulamanın yeniden oturum açmanızı istemeden erişim "
+"belirtecini yenilemesini sağlar. Kapatırsanız erişim belirtecinin süresi "
+"dolduğunda uygulamayı yeniden yetkilendirmeniz gerekir."
+
+#: mailu/sso/views/base.py:41
+msgid ""
+"After signing in, you will be redirected to approve this mail app’s "
+"requested access."
+msgstr ""
+"Oturum açtıktan sonra bu e-posta uygulamasının istediği erişimi "
+"onaylamanız için yönlendirileceksiniz."
+
+#: mailu/sso/views/base.py:70
+msgid "Too many attempts from your IP (rate-limit)"
+msgstr "IP adresinizden çok fazla deneme yapıldı (hız sınırı)"
+
+#: mailu/sso/views/base.py:73
+msgid "Too many attempts for this user (rate-limit)"
+msgstr "Bu kullanıcı için çok fazla deneme yapıldı (hız sınırı)"
+
+#: mailu/sso/views/base.py:82
+#, python-brace-format
+msgid ""
+"For phishing-resistant sign-in, use a passkey next time. <a "
+"href=\"{}\">Manage passkeys</a>."
+msgstr ""
+"Kimlik avına dayanıklı oturum açma için bir dahaki sefere geçiş anahtarı "
+"kullanın. <a href=\"{}\">Geçiş anahtarlarını yönet</a>."
+
+#: mailu/sso/views/base.py:108
+msgid "This account uses passkeys. Select “Use a passkey” to sign in."
+msgstr ""
+"Bu hesap geçiş anahtarı kullanıyor. Oturum açmak için “Geçiş anahtarı "
+"kullan” seçeneğini seçin."
+
+#: mailu/sso/views/base.py:111
+msgid "Wrong e-mail or password"
+msgstr "E-posta adresi ya da parola yanlış"
+
+#: mailu/sso/views/base.py:123 mailu/ui/views/users.py:211
+msgid "Password sign-in is disabled because passkeys are required."
+msgstr "Geçiş anahtarı zorunlu olduğundan parolayla oturum açma devre dışı."
+
+#: mailu/sso/views/base.py:135
+msgid "The new password can't be the same as the old password"
+msgstr "Yeni parola eski parolayla aynı olamaz"
+
+#: mailu/sso/views/base.py:138
+msgid "The new passwords don't match"
+msgstr "Yeni parolalar eşleşmiyor"
+
+#: mailu/sso/views/base.py:149
+msgid "The current password is incorrect!"
+msgstr "Geçerli parola yanlış!"
+
+#: mailu/sso/views/passkeys.py:137
+msgid ""
+"That email address is no longer available. Start signup again with a "
+"different address."
+msgstr ""
+"Bu e-posta adresi artık kullanılamıyor. Farklı bir adresle kaydı yeniden "
+"başlatın."
+
+#: mailu/sso/views/passkeys.py:197
+msgid "Your account is ready. You can now sign in with your passkey."
+msgstr "Hesabınız hazır. Artık geçiş anahtarınızla oturum açabilirsiniz."
+
+#: mailu/sso/views/passkeys.py:253
+msgid "Passkey added. You can now sign in."
+msgstr "Geçiş anahtarı eklendi. Artık oturum açabilirsiniz."
+
+#: mailu/sso/views/passkeys.py:271 mailu/ui/forms.py:19
+msgid "Passwords should not start or end with whitespaces"
+msgstr "Parolalar boşlukla başlamamalı ya da bitmemelidir"
+
+#: mailu/sso/views/passkeys.py:283
+msgid "Password set. You can now sign in."
+msgstr "Parola belirlendi. Artık oturum açabilirsiniz."
+
+#: mailu/sso/views/passkeys.py:370
+msgid ""
+"This passkey is not available for an enabled account. Check the email "
+"address and choose a passkey registered to that account."
+msgstr ""
+"Bu geçiş anahtarı etkin bir hesap için kullanılamıyor. E-posta adresini "
+"denetleyin ve o hesaba kayıtlı bir geçiş anahtarı seçin."
+
+#: mailu/sso/views/passkeys.py:383
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask your "
+"domain administrator to allow this authenticator."
+msgstr ""
+"Bu kimlik doğrulayıcı, etki alanının AAGUID ilkesi tarafından engellendi."
+" Etki alanı yöneticinizden bu kimlik doğrulayıcıya izin vermesini "
+"isteyin."
+
+#: mailu/sso/views/passkeys.py:412
+msgid ""
+"This domain requires user verification. Retry and complete PIN, "
+"biometric, or device verification on your passkey."
+msgstr ""
+"Bu etki alanı kullanıcı doğrulaması gerektiriyor. Yeniden deneyin ve "
+"geçiş anahtarınızda PIN, biyometrik ya da cihaz doğrulamasını tamamlayın."
+
+#: mailu/sso/views/passkeys.py:417 mailu/sso/views/passkeys.py:449
+msgid ""
+"This domain requires the passkey signature counter to increase, but it "
+"did not. Use another passkey or ask your domain administrator to change "
+"this requirement."
+msgstr ""
+"Bu etki alanı geçiş anahtarının imza sayacının artmasını gerektiriyor, "
+"ancak sayaç artmadı. Başka bir geçiş anahtarı kullanın ya da etki alanı "
+"yöneticinizden bu gereksinimi değiştirmesini isteyin."
+
+#: mailu/sso/views/passkeys.py:422
+msgid ""
+"The passkey response could not be verified. Its signature, site, or sign-"
+"in challenge did not match; check the Mailu hostname and try again."
+msgstr ""
+"Geçiş anahtarı yanıtı doğrulanamadı. İmza, site ya da oturum açma "
+"sınaması eşleşmedi; Mailu sunucu adını denetleyip yeniden deneyin."
+
+#: mailu/sso/views/passkeys.py:437
+#, python-format
+msgid ""
+"This passkey does not meet the domain backup policy: %(reasons)s. Change "
+"the backup eligibility or backup state policy, or use a passkey that "
+"meets it."
+msgstr ""
+"Bu geçiş anahtarı etki alanının yedekleme ilkesini karşılamıyor: "
+"%(reasons)s. Yedeklenebilirlik ya da yedekleme durumu ilkesini değiştirin"
+" veya bu ilkeyi karşılayan bir geçiş anahtarı kullanın."
+
+#: mailu/sso/views/passkeys.py:466
+msgid ""
+"This domain only allows device-bound passkeys. This passkey is synced, "
+"backed up, or reported as a multi-device credential; use a device-bound "
+"passkey or ask your domain administrator to change this requirement."
+msgstr ""
+"Bu etki alanı yalnızca cihaza bağlı geçiş anahtarlarına izin veriyor. Bu "
+"geçiş anahtarı eşitlenmiş, yedeklenmiş ya da çok cihazlı kimlik bilgisi "
+"olarak bildirilmiş; cihaza bağlı bir geçiş anahtarı kullanın ya da etki "
+"alanı yöneticinizden bu gereksinimi değiştirmesini isteyin."
+
+#: mailu/ui/forms.py:24 mailu/ui/forms.py:42 mailu/ui/forms.py:45
+msgid "Invalid email address."
+msgstr "E-posta adresi geçersiz."
+
+#: mailu/ui/forms.py:55
+msgid "Invalid list of folders."
+msgstr "Klasör listesi geçersiz."
+
+#: mailu/ui/forms.py:64
+msgid "Confirm"
+msgstr "Onayla"
+
+#: mailu/ui/forms.py:69
+msgid "Trusted ARC signer domains"
+msgstr "Güvenilen ARC imzalayıcı etki alanları"
+
+#: mailu/ui/forms.py:70
+msgid "Greylist whitelist IPs and CIDRs"
+msgstr "Gri liste izin listesindeki IP adresleri ve CIDR blokları"
+
+#: mailu/ui/forms.py:71
+msgid "Greylist whitelist domains"
+msgstr "Gri liste izin listesindeki etki alanları"
+
+#: mailu/ui/forms.py:72
+msgid "URL patterns to reject"
+msgstr "Reddedilecek URL kalıpları"
+
+#: mailu/ui/forms.py:73
+msgid "Blacklisted sender domains"
+msgstr "Engel listesindeki gönderici etki alanları"
+
+#: mailu/ui/forms.py:74
+msgid "Whitelisted sender domains"
+msgstr "İzin listesindeki gönderici etki alanları"
+
+#: mailu/ui/forms.py:75
+msgid "URL redirector domains"
+msgstr "URL yönlendirici etki alanları"
+
+#: mailu/ui/forms.py:76
+msgid "Enable quarantine summary emails"
+msgstr "Karantina özeti e-postalarını etkinleştir"
+
+#: mailu/ui/forms.py:77
+msgid "Summary frequency"
+msgstr "Özet sıklığı"
+
+#: mailu/ui/forms.py:78
+msgid "Every day"
+msgstr "Her gün"
+
+#: mailu/ui/forms.py:79
+msgid "Every week"
+msgstr "Her hafta"
+
+#: mailu/ui/forms.py:80
+msgid "Every month"
+msgstr "Her ay"
+
+#: mailu/ui/forms.py:82
+msgid "Summary email subject"
+msgstr "Özet e-postasının konusu"
+
+#: mailu/ui/forms.py:84 mailu/ui/forms.py:373
+msgid "Enter a subject on one line."
+msgstr "Konuyu tek satır olarak yazın."
+
+#: mailu/ui/forms.py:86
+msgid "Summary email template (HTML)"
+msgstr "Özet e-postası şablonu (HTML)"
+
+#: mailu/ui/forms.py:89
+msgid "Send me a test"
+msgstr "Bana bir deneme gönder"
+
+#: mailu/ui/forms.py:90
+msgid "Save spam settings"
+msgstr "İstenmeyen e-posta ayarlarını kaydet"
+
+#: mailu/ui/forms.py:98 mailu/ui/forms.py:202
+#: mailu/ui/templates/domain/details.html:20
+#: mailu/ui/templates/domain/list.html:19 mailu/ui/templates/relay/list.html:18
+msgid "Domain name"
+msgstr "Etki alanı adı"
+
+#: mailu/ui/forms.py:99
+msgid "Maximum user count"
+msgstr "En fazla kullanıcı sayısı"
+
+#: mailu/ui/forms.py:100
+msgid "Maximum alias count"
+msgstr "En fazla takma ad sayısı"
+
+#: mailu/ui/forms.py:101
+msgid "Maximum user quota"
+msgstr "En fazla kullanıcı kotası"
+
+#: mailu/ui/forms.py:102
+msgid "Maximum domain storage"
+msgstr "En fazla etki alanı depolama alanı"
+
+#: mailu/ui/forms.py:103 mailu/ui/templates/domain/list.html:24
+msgid "Enable sign-up"
+msgstr "Kaydolmayı etkinleştir"
+
+#: mailu/ui/forms.py:104
+msgid "Enable Global Anonymous Email Service"
+msgstr "Genel anonim e-posta hizmetini etkinleştir"
+
+#: mailu/ui/forms.py:105 mailu/ui/forms.py:152
+msgid "Require all users to enroll a passkey"
+msgstr "Tüm kullanıcıların geçiş anahtarı kaydetmesini zorunlu kıl"
+
+#: mailu/ui/forms.py:106 mailu/ui/forms.py:153
+msgid "Enforce AAGUID restrictions"
+msgstr "AAGUID kısıtlamalarını uygula"
+
+#: mailu/ui/forms.py:107 mailu/ui/forms.py:154
+msgid "AAGUID list behavior"
+msgstr "AAGUID listesi davranışı"
+
+#: mailu/ui/forms.py:108 mailu/ui/forms.py:155
+msgid "Allow only listed AAGUIDs"
+msgstr "Yalnızca listedeki AAGUID'lere izin ver"
+
+#: mailu/ui/forms.py:109 mailu/ui/forms.py:156
+msgid "Block listed AAGUIDs"
+msgstr "Listedeki AAGUID'leri engelle"
+
+#: mailu/ui/forms.py:111 mailu/ui/forms.py:158
+msgid "AAGUIDs (one UUID per line)"
+msgstr "AAGUID'ler (her satıra bir UUID)"
+
+#: mailu/ui/forms.py:112 mailu/ui/forms.py:159
+msgid "Require user verification (PIN or biometrics)"
+msgstr "Kullanıcı doğrulamasını zorunlu kıl (PIN ya da biyometrik)"
+
+#: mailu/ui/forms.py:113 mailu/ui/forms.py:160
+msgid "Backup eligibility policy"
+msgstr "Yedeklenebilirlik ilkesi"
+
+#: mailu/ui/forms.py:114 mailu/ui/forms.py:119 mailu/ui/forms.py:125
+#: mailu/ui/forms.py:161 mailu/ui/forms.py:166 mailu/ui/forms.py:172
+msgid "Optional"
+msgstr "İsteğe bağlı"
+
+#: mailu/ui/forms.py:115 mailu/ui/forms.py:162
+msgid "Require backup-eligible passkeys"
+msgstr "Yedeklenebilir geçiş anahtarlarını zorunlu kıl"
+
+#: mailu/ui/forms.py:116 mailu/ui/forms.py:163
+msgid "Deny backup-eligible passkeys"
+msgstr "Yedeklenebilir geçiş anahtarlarını reddet"
+
+#: mailu/ui/forms.py:118 mailu/ui/forms.py:165
+msgid "Backup state policy"
+msgstr "Yedekleme durumu ilkesi"
+
+#: mailu/ui/forms.py:120 mailu/ui/forms.py:167
+msgid "Require passkeys to be currently backed up"
+msgstr "Geçiş anahtarlarının şu anda yedeklenmiş olmasını zorunlu kıl"
+
+#: mailu/ui/forms.py:121 mailu/ui/forms.py:168
+msgid "Deny currently backed-up passkeys"
+msgstr "Şu anda yedeklenmiş geçiş anahtarlarını reddet"
+
+#: mailu/ui/forms.py:123 mailu/ui/forms.py:170
+msgid "Require signature counter to increase at every login"
+msgstr "Her oturum açmada imza sayacının artmasını zorunlu kıl"
+
+#: mailu/ui/forms.py:124 mailu/ui/forms.py:171
+msgid "Authenticator attestation policy"
+msgstr "Kimlik doğrulayıcı onay beyanı (attestation) ilkesi"
+
+#: mailu/ui/forms.py:126 mailu/ui/forms.py:173
+msgid "Require an attestation statement"
+msgstr "Onay beyanını zorunlu kıl"
+
+#: mailu/ui/forms.py:127 mailu/ui/forms.py:174
+msgid "Deny an attestation statement"
+msgstr "Onay beyanını reddet"
+
+#: mailu/ui/forms.py:129 mailu/ui/forms.py:176
+msgid "Only allow device-bound passkeys"
+msgstr "Yalnızca cihaza bağlı geçiş anahtarlarına izin ver"
+
+#: mailu/ui/forms.py:131 mailu/ui/forms.py:177
+msgid "Resident passkey preference"
+msgstr "Yerleşik (resident) geçiş anahtarı tercihi"
+
+#: mailu/ui/forms.py:132 mailu/ui/forms.py:178
+msgid "Discouraged"
+msgstr "Önerilmez"
+
+#: mailu/ui/forms.py:133 mailu/ui/forms.py:179
+msgid "Preferred"
+msgstr "Tercih edilir"
+
+#: mailu/ui/forms.py:134 mailu/ui/forms.py:180
+msgid "Required"
+msgstr "Zorunlu"
+
+#: mailu/ui/forms.py:137 mailu/ui/forms.py:219 mailu/ui/forms.py:230
+#: mailu/ui/forms.py:309 mailu/ui/forms.py:329
+#: mailu/ui/templates/alias/list.html:22
+#: mailu/ui/templates/domain/details.html:23
+#: mailu/ui/templates/domain/list.html:23 mailu/ui/templates/relay/list.html:20
+#: mailu/ui/templates/token/list.html:26 mailu/ui/templates/user/list.html:25
+msgid "Comment"
+msgstr "Açıklama"
+
+#: mailu/ui/forms.py:138 mailu/ui/forms.py:182 mailu/ui/forms.py:213
+#: mailu/ui/forms.py:220 mailu/ui/forms.py:234 mailu/ui/forms.py:330
+msgid "Save"
+msgstr "Kaydet"
+
+#: mailu/ui/forms.py:198
+msgid "Enter valid AAGUID UUIDs, one per line."
+msgstr "Her satıra bir tane olacak şekilde geçerli AAGUID UUID'leri yazın."
+
+#: mailu/ui/forms.py:203
+msgid "Initial admin"
+msgstr "İlk yönetici"
+
+#: mailu/ui/forms.py:204
+msgid "Admin password"
+msgstr "Yönetici parolası"
+
+#: mailu/ui/forms.py:205 mailu/ui/forms.py:240
+msgid "Confirm password"
+msgstr "Parola onayı"
+
+#: mailu/ui/forms.py:208
+msgid "Create"
+msgstr "Oluştur"
+
+#: mailu/ui/forms.py:212
+msgid "Alternative name"
+msgstr "Alternatif ad"
+
+#: mailu/ui/forms.py:217
+msgid "Relayed domain name"
+msgstr "Aktarılan etki alanının adı"
+
+#: mailu/ui/forms.py:218 mailu/ui/templates/relay/list.html:19
+msgid "Remote host"
+msgstr "Uzak sunucu"
+
+#: mailu/ui/forms.py:225 mailu/ui/templates/domain/list.html:22
+#: mailu/ui/templates/user/list.html:24
+#: mailu/ui/templates/user/signup_domain.html:17
+msgid "Quota"
+msgstr "Kota"
+
+#: mailu/ui/forms.py:226
+msgid "Allow IMAP access"
+msgstr "IMAP erişimine izin ver"
+
+#: mailu/ui/forms.py:227
+msgid "Allow POP3 access"
+msgstr "POP3 erişimine izin ver"
+
+#: mailu/ui/forms.py:228
+msgid "Allow the user to spoof the sender (send email as anyone)"
+msgstr ""
+"Kullanıcının göndericiyi taklit etmesine izin ver (herhangi bir adres "
+"adına e-posta gönderebilir)"
+
+#: mailu/ui/forms.py:229 mailu/ui/forms.py:249
+#: mailu/ui/templates/user/settings.html:21
+msgid "Displayed name"
+msgstr "Görünen ad"
+
+#: mailu/ui/forms.py:231
+msgid "Enabled"
+msgstr "Etkin"
+
+#: mailu/ui/forms.py:232
+msgid "Force password change at next login"
+msgstr "Sonraki oturum açmada parola değiştirmeyi zorunlu kıl"
+
+#: mailu/ui/forms.py:233
+msgid "Require passkey"
+msgstr "Geçiş anahtarını zorunlu kıl"
+
+#: mailu/ui/forms.py:238
+msgid "Email address"
+msgstr "E-posta adresi"
+
+#: mailu/ui/forms.py:248
+msgid "Preferred webmail"
+msgstr "Tercih edilen web posta"
+
+#: mailu/ui/forms.py:250
+msgid "OpenPGP public key"
+msgstr "OpenPGP genel anahtarı"
+
+#: mailu/ui/forms.py:251
+msgid "Publish OpenPGP key"
+msgstr "OpenPGP anahtarını yayınla"
+
+#: mailu/ui/forms.py:252
+msgid "Enable spam filter"
+msgstr "İstenmeyen e-posta süzgecini etkinleştir"
+
+#: mailu/ui/forms.py:253
+msgid "Enable marking spam mails as read"
+msgstr "İstenmeyen e-postaları okundu olarak işaretle"
+
+#: mailu/ui/forms.py:254
+msgid "Spam filter tolerance"
+msgstr "İstenmeyen e-posta süzgeci toleransı"
+
+#: mailu/ui/forms.py:255
+msgid "Enable forwarding"
+msgstr "İletmeyi etkinleştir"
+
+#: mailu/ui/forms.py:256
+msgid "Keep a copy of the emails"
+msgstr "E-postaların bir kopyasını tut"
+
+#: mailu/ui/forms.py:257 mailu/ui/forms.py:328
+#: mailu/ui/templates/alias/anonaliases.html:29
+#: mailu/ui/templates/alias/list.html:21
+msgid "Destination"
+msgstr "Hedef"
+
+#: mailu/ui/forms.py:258
+msgid "Save settings"
+msgstr "Ayarları kaydet"
+
+#: mailu/ui/forms.py:263 mailu/ui/forms.py:270
+msgid "Password check"
+msgstr "Parola onayı"
+
+#: mailu/ui/forms.py:265 mailu/ui/forms.py:272
+#: mailu/ui/templates/sidebar.html:44
+msgid "Update password"
+msgstr "Parolayı güncelle"
+
+#: mailu/ui/forms.py:275
+msgid "Enable automatic reply"
+msgstr "Otomatik yanıtı etkinleştir"
+
+#: mailu/ui/forms.py:276
+msgid "Reply subject"
+msgstr "Yanıt konusu"
+
+#: mailu/ui/forms.py:277
+msgid "Message"
+msgstr "İleti"
+
+#: mailu/ui/forms.py:279 mailu/ui/templates/user/reply.html:15
+msgid "When to reply"
+msgstr "Ne zaman yanıtlansın"
+
+#: mailu/ui/forms.py:279
+msgid "On selected dates"
+msgstr "Seçilen tarihlerde"
+
+#: mailu/ui/forms.py:279
+msgid "Until I turn it off"
+msgstr "Ben kapatana kadar"
+
+#: mailu/ui/forms.py:280
+msgid "First day away"
+msgstr "Uzakta olacağım ilk gün"
+
+#: mailu/ui/forms.py:281
+msgid "Last day away"
+msgstr "Uzakta olacağım son gün"
+
+#: mailu/ui/forms.py:282
+msgid "Save automatic reply"
+msgstr "Otomatik yanıtı kaydet"
+
+#: mailu/ui/forms.py:296
+msgid "Choose both the first and last day away."
+msgstr "Uzakta olacağınız ilk ve son günü seçin."
+
+#: mailu/ui/forms.py:299
+msgid "The last day away must be on or after the first day."
+msgstr "Son gün, ilk günle aynı ya da ondan sonra olmalıdır."
+
+#: mailu/ui/forms.py:306
+msgid "Authentication token (shown once)"
+msgstr "Kimlik doğrulama belirteci (yalnızca bir kez gösterilir)"
+
+#: mailu/ui/forms.py:311 mailu/ui/templates/token/list.html:27
+msgid "Authorized IP"
+msgstr "Yetkili IP"
+
+#: mailu/ui/forms.py:313
+msgid "Create and activate token"
+msgstr "Belirteci oluştur ve etkinleştir"
+
+#: mailu/ui/forms.py:325 mailu/ui/templates/alias/anonaliases.html:27
+msgid "Alias"
+msgstr "Takma ad"
+
+#: mailu/ui/forms.py:327
+msgid "Use SQL LIKE Syntax (e.g. for catch-all aliases)"
+msgstr "SQL LIKE söz dizimini kullan (ör. tümünü yakalayan takma adlar için)"
+
+#: mailu/ui/forms.py:334 mailu/ui/forms.py:339 mailu/ui/forms.py:344
+msgid "Accounts"
+msgstr "Hesaplar"
+
+#: mailu/ui/forms.py:335 mailu/ui/forms.py:340 mailu/ui/forms.py:368
+msgid "Submit"
+msgstr "Gönder"
+
+#: mailu/ui/forms.py:345 mailu/ui/templates/manager/access_create.html:18
+#: mailu/ui/templates/manager/access_list.html:12
+msgid "Grant access"
+msgstr "Erişim ver"
+
+#: mailu/ui/forms.py:349 mailu/ui/templates/alias/anonaliases.html:28
+#: mailu/ui/templates/user/signup_domain.html:15
+msgid "Domain"
+msgstr "Etki alanı"
+
+#: mailu/ui/forms.py:350
+msgid "Hostname (optional)"
+msgstr "Sunucu adı (isteğe bağlı)"
+
+#: mailu/ui/forms.py:351
+msgid "Note (optional)"
+msgstr "Not (isteğe bağlı)"
+
+#: mailu/ui/forms.py:352 mailu/ui/templates/alias/anonaliases.html:13
+msgid "Generate alias"
+msgstr "Takma ad üret"
+
+#: mailu/ui/forms.py:356
+msgid "Protocol"
+msgstr "İletişim kuralı"
+
+#: mailu/ui/forms.py:359
+msgid "Hostname or IP"
+msgstr "Sunucu adı ya da IP"
+
+#: mailu/ui/forms.py:360 mailu/ui/templates/client.html:24
+#: mailu/ui/templates/client.html:49
+msgid "TCP port"
+msgstr "TCP bağlantı noktası"
+
+#: mailu/ui/forms.py:361
+msgid "Enable TLS"
+msgstr "TLS kullan"
+
+#: mailu/ui/forms.py:362 mailu/ui/templates/client.html:32
+#: mailu/ui/templates/client.html:57 mailu/ui/templates/client.html:78
+#: mailu/ui/templates/fetch/list.html:21
+msgid "Username"
+msgstr "Kullanıcı adı"
+
+#: mailu/ui/forms.py:364
+msgid "Keep emails on the server"
+msgstr "E-postaları sunucuda tut"
+
+#: mailu/ui/forms.py:365
+msgid "Rescan emails locally"
+msgstr "E-postaları yerel olarak yeniden tara"
+
+#: mailu/ui/forms.py:366
+msgid "Keep original metadata"
+msgstr "Özgün üst verileri koru"
+
+#: mailu/ui/forms.py:367
+msgid "Folders to fetch on the server"
+msgstr "Sunucudan alınacak klasörler"
+
+#: mailu/ui/forms.py:372
+msgid "Announcement subject"
+msgstr "Duyuru konusu"
+
+#: mailu/ui/forms.py:374
+msgid "Announcement body"
+msgstr "Duyuru metni"
+
+#: mailu/ui/forms.py:376
+msgid "Send"
+msgstr "Gönder"
+
+#: mailu/ui/user_picker.py:37
+msgid "Already has access"
+msgstr "Zaten erişimi var"
+
+#: mailu/ui/user_picker.py:69
+msgid "Search by email or name; select one or more accounts"
+msgstr "E-posta adresi ya da ada göre arayın; bir ya da daha fazla hesap seçin"
+
+#: mailu/ui/user_picker.py:70
+msgid "No matching accounts"
+msgstr "Eşleşen hesap yok"
+
+#: mailu/ui/templates/alias/create.html:21 mailu/ui/user_picker.py:71
+msgid "Searching…"
+msgstr "Aranıyor…"
+
+#: mailu/ui/user_picker.py:72
+msgid "Could not load accounts. Try searching again."
+msgstr "Hesaplar yüklenemedi. Yeniden aramayı deneyin."
+
+#: mailu/ui/user_picker.py:73
+msgid "More than 50 matches. Keep typing to narrow the search."
+msgstr "50'den fazla eşleşme var. Aramayı daraltmak için yazmaya devam edin."
+
+#: mailu/ui/user_picker.py:74
+msgid "_COUNT_ accounts selected"
+msgstr "_COUNT_ hesap seçildi"
+
+#: mailu/ui/user_picker.py:84
+msgid "Some selected accounts are unavailable or outside your permissions."
+msgstr "Seçilen hesaplardan bazıları kullanılamıyor ya da yetkiniz dışında."
+
+#: mailu/ui/templates/announcement.html:2 mailu/ui/templates/sidebar.html:116
+msgid "Announcement"
+msgstr "Duyuru"
+
+#: mailu/ui/templates/announcement.html:3
+msgid "Send an email to all mailboxes"
+msgstr "Tüm e-posta kutularına e-posta gönder"
+
+#: mailu/ui/templates/announcement.html:5
+msgid ""
+"Delivery failed for these mailboxes. Preview again to retry only these "
+"recipients."
+msgstr ""
+"Bu e-posta kutularına teslim edilemedi. Yalnızca bu alıcılara yeniden "
+"göndermek için yeniden önizleyin."
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Review announcement"
+msgstr "Duyuruyu gözden geçir"
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Compose announcement"
+msgstr "Duyuru yaz"
+
+#: mailu/ui/templates/announcement.html:13
+#: mailu/ui/templates/quarantine/detail.html:7
+msgid "From"
+msgstr "Gönderici"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "To"
+msgstr "Alıcı"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "Failed deliveries only"
+msgstr "Yalnızca teslim edilemeyenler"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "All mailboxes"
+msgstr "Tüm e-posta kutuları"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "recipients"
+msgstr "alıcı"
+
+#: mailu/ui/templates/announcement.html:18
+msgid "Plain-text version"
+msgstr "Düz metin sürümü"
+
+#: mailu/ui/templates/announcement.html:22
+msgid "Confirm to send this message to the recipients shown above."
+msgstr "Bu iletiyi yukarıda gösterilen alıcılara göndermek için onaylayın."
+
+#: mailu/ui/templates/announcement.html:26
+msgid ""
+"Send a test copy to yourself to check how the message appears in your "
+"mail client."
+msgstr ""
+"İletinin e-posta istemcinizde nasıl göründüğünü denetlemek için kendinize"
+" bir deneme kopyası gönderin."
+
+#: mailu/ui/templates/announcement.html:31
+msgid "Send announcement"
+msgstr "Duyuruyu gönder"
+
+#: mailu/ui/templates/announcement.html:32
+#: mailu/ui/templates/user/reply.html:39
+msgid "Back to editing"
+msgstr "Düzenlemeye dön"
+
+#: mailu/ui/templates/announcement.html:34
+#: mailu/ui/templates/user/reply.html:34
+msgid "Preview"
+msgstr "Önizle"
+
+#: mailu/ui/templates/announcement.html:35
+msgid "Send me a test email"
+msgstr "Bana bir deneme e-postası gönder"
+
+#: mailu/ui/templates/antispam.html:4 mailu/ui/templates/sidebar.html:134
+#: mailu/ui/templates/user/settings.html:41
+msgid "Antispam"
+msgstr "İstenmeyen e-posta koruması"
+
+#: mailu/ui/templates/antispam.html:8 mailu/ui/templates/antispam.html:12
+msgid "RSPAMD status page"
+msgstr "RSPAMD durum sayfası"
+
+#: mailu/ui/templates/base.html:8
+msgid "Admin page for"
+msgstr "Yönetim sayfası:"
+
+#: mailu/ui/templates/base.html:21
+msgid "toggle sidebar"
+msgstr "kenar çubuğunu aç/kapat"
+
+#: mailu/ui/templates/base.html:76
+msgid "You are managing another account:"
+msgstr "Başka bir hesabı yönetiyorsunuz:"
+
+#: mailu/ui/templates/client.html:8
+msgid "configure your email client"
+msgstr "e-posta istemcinizi yapılandırın"
+
+#: mailu/ui/templates/client.html:13
+msgid ""
+"Create a separate authentication token for each email app or device. "
+"Enter the token in the app's password field for both incoming (IMAP) and "
+"outgoing (SMTP) mail, and let the app remember it."
+msgstr ""
+"Her e-posta uygulaması ya da cihaz için ayrı bir kimlik doğrulama "
+"belirteci oluşturun. Belirteci uygulamanın hem gelen (IMAP) hem giden "
+"(SMTP) posta parola alanına yazın ve uygulamanın hatırlamasını sağlayın."
+
+#: mailu/ui/templates/client.html:14 mailu/ui/templates/token/create.html:4
+#: mailu/ui/templates/user/settings.html:15
+msgid "Create an authentication token"
+msgstr "Kimlik doğrulama belirteci oluştur"
+
+#: mailu/ui/templates/client.html:15
+msgid "Download Thunderbird OAuth2 add-on (.xpi)"
+msgstr "Thunderbird OAuth2 eklentisini indir (.xpi)"
+
+#: mailu/ui/templates/client.html:17
+msgid "Incoming mail"
+msgstr "Gelen posta"
+
+#: mailu/ui/templates/client.html:20 mailu/ui/templates/client.html:45
+msgid "Mail protocol"
+msgstr "Posta iletişim kuralı"
+
+#: mailu/ui/templates/client.html:28 mailu/ui/templates/client.html:53
+msgid "Server name"
+msgstr "Sunucu adı"
+
+#: mailu/ui/templates/client.html:36 mailu/ui/templates/client.html:61
+msgid "Authentication token"
+msgstr "Kimlik doğrulama belirteci"
+
+#: mailu/ui/templates/client.html:42
+msgid "Outgoing mail"
+msgstr "Giden posta"
+
+#: mailu/ui/templates/client.html:67 mailu/ui/templates/sidebar.html:161
+msgid "Contacts and calendars"
+msgstr "Kişiler ve takvimler"
+
+#: mailu/ui/templates/client.html:70
+msgid "Protocols"
+msgstr "İletişim kuralları"
+
+#: mailu/ui/templates/client.html:74
+msgid "Server URL"
+msgstr "Sunucu adresi"
+
+#: mailu/ui/templates/client.html:83
+msgid "Use an authentication token for this device."
+msgstr "Bu cihaz için bir kimlik doğrulama belirteci kullanın."
+
+#: mailu/ui/templates/client.html:87
+msgid "Manage contacts and calendars"
+msgstr "Kişileri ve takvimleri yönet"
+
+#: mailu/ui/templates/client.html:90
+msgid "If you use an Apple device,"
+msgstr "Apple cihazı kullanıyorsanız,"
+
+#: mailu/ui/templates/client.html:91
+msgid "click here to auto-configure it."
+msgstr "otomatik yapılandırmak için buraya tıklayın."
+
+#: mailu/ui/templates/confirm.html:4
+msgid "Confirm action"
+msgstr "İşlemi onayla"
+
+#: mailu/ui/templates/confirm.html:13
+#, python-format
+msgid "You are about to %(action)s. Please confirm your action."
+msgstr "Şu işlemi yapmak üzeresiniz: %(action)s. Lütfen onaylayın."
+
+#: mailu/ui/templates/docker-error.html:4
+msgid "Docker error"
+msgstr "Docker hatası"
+
+#: mailu/ui/templates/docker-error.html:12
+msgid "An error occurred while talking to the Docker server."
+msgstr "Docker sunucusuyla iletişim kurulurken bir sorun çıktı."
+
+#: mailu/ui/templates/macros.html:20
+msgid "Appearance"
+msgstr "Görünüm"
+
+#: mailu/ui/templates/macros.html:24
+msgid "Light"
+msgstr "Açık"
+
+#: mailu/ui/templates/macros.html:25
+msgid "Dark"
+msgstr "Koyu"
+
+#: mailu/ui/templates/macros.html:26
+msgid "System"
+msgstr "Sistem"
+
+#: mailu/ui/templates/macros.html:98
+msgid "Quota unit"
+msgstr "Kota birimi"
+
+#: mailu/ui/templates/macros.html:106
+msgid "Quota amount; enter 0 for unlimited"
+msgstr "Kota miktarı; sınırsız için 0 yazın"
+
+#: mailu/ui/templates/macros.html:110
+msgid "0 means unlimited."
+msgstr "0 sınırsız anlamına gelir."
+
+#: mailu/ui/templates/macros.html:157
+msgid "Search"
+msgstr "Ara"
+
+#: mailu/ui/templates/macros.html:158
+msgid "Show _MENU_ entries"
+msgstr "_MENU_ kayıt göster"
+
+#: mailu/ui/templates/macros.html:159
+msgid "No matching records found"
+msgstr "Eşleşen kayıt bulunamadı"
+
+#: mailu/ui/templates/macros.html:160
+msgid "No records yet"
+msgstr "Henüz kayıt yok"
+
+#: mailu/ui/templates/macros.html:161
+msgid "Clear search"
+msgstr "Aramayı temizle"
+
+#: mailu/ui/templates/macros.html:162
+msgid "_START_–_END_ of _TOTAL_ records"
+msgstr "_TOTAL_ kayıttan _START_–_END_ arası"
+
+#: mailu/ui/templates/macros.html:163
+msgid "Previous"
+msgstr "Önceki"
+
+#: mailu/ui/templates/macros.html:164
+msgid "Next"
+msgstr "Sonraki"
+
+#: mailu/ui/templates/macros.html:187
+msgid "copy to clipboard"
+msgstr "panoya kopyala"
+
+#: mailu/ui/templates/oauth2_tokens.html:4 mailu/ui/templates/sidebar.html:77
+msgid "Authorized mail apps"
+msgstr "Yetkili e-posta uygulamaları"
+
+#: mailu/ui/templates/oauth2_tokens.html:9
+msgid ""
+"These OAuth sessions let mail apps connect without storing an app token. "
+"Revoke a session if you no longer use that device. Your existing "
+"authentication tokens are managed separately."
+msgstr ""
+"Bu OAuth oturumları, e-posta uygulamalarının bir uygulama belirteci "
+"saklamadan bağlanmasını sağlar. Artık kullanmadığınız cihazların "
+"oturumunu iptal edin. Var olan kimlik doğrulama belirteçleriniz ayrıca "
+"yönetilir."
+
+#: mailu/ui/templates/admin/list.html:17
+#: mailu/ui/templates/alias/anonaliases.html:26
+#: mailu/ui/templates/alias/list.html:19
+#: mailu/ui/templates/alternative/list.html:19
+#: mailu/ui/templates/domain/list.html:17 mailu/ui/templates/fetch/list.html:19
+#: mailu/ui/templates/manager/access_list.html:19
+#: mailu/ui/templates/manager/list.html:19
+#: mailu/ui/templates/oauth2_tokens.html:14
+#: mailu/ui/templates/quarantine/list.html:18
+#: mailu/ui/templates/relay/list.html:17 mailu/ui/templates/token/list.html:24
+#: mailu/ui/templates/user/list.html:19
+#: mailu/ui/templates/user/passkeys.html:21
+msgid "Actions"
+msgstr "İşlemler"
+
+#: mailu/ui/templates/oauth2_tokens.html:15
+msgid "Mail app"
+msgstr "E-posta uygulaması"
+
+#: mailu/ui/templates/alias/anonaliases.html:32
+#: mailu/ui/templates/alias/list.html:23
+#: mailu/ui/templates/alternative/list.html:21
+#: mailu/ui/templates/domain/details.html:24
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/list.html:26 mailu/ui/templates/fetch/list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:16
+#: mailu/ui/templates/relay/list.html:21 mailu/ui/templates/token/list.html:28
+#: mailu/ui/templates/user/list.html:26
+#: mailu/ui/templates/user/passkeys.html:23
+msgid "Created"
+msgstr "Oluşturulma"
+
+#: mailu/ui/templates/oauth2_tokens.html:17
+msgid "Last re-authentication"
+msgstr "Son yeniden kimlik doğrulama"
+
+#: mailu/ui/templates/oauth2_tokens.html:18
+msgid "Last token rotation"
+msgstr "Son belirteç yenileme"
+
+#: mailu/ui/templates/oauth2_tokens.html:19
+msgid "Permissions"
+msgstr "İzinler"
+
+#: mailu/ui/templates/oauth2_tokens.html:26
+msgid "Force re-authentication"
+msgstr "Yeniden kimlik doğrulamayı zorunlu kıl"
+
+#: mailu/ui/templates/manager/access_list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:27
+msgid "Revoke"
+msgstr "İptal et"
+
+#: mailu/ui/templates/oauth2_tokens.html:31
+#: mailu/ui/templates/user/passkeys.html:44
+msgid "Never"
+msgstr "Hiçbir zaman"
+
+#: mailu/ui/templates/sidebar.html:27
+msgid "My account"
+msgstr "Hesabım"
+
+#: mailu/ui/templates/sidebar.html:31 mailu/ui/templates/user/list.html:37
+msgid "Settings"
+msgstr "Ayarlar"
+
+#: mailu/ui/templates/quarantine/list.html:2 mailu/ui/templates/sidebar.html:37
+msgid "Quarantine"
+msgstr "Karantina"
+
+#: mailu/ui/templates/sidebar.html:51 mailu/ui/templates/user/list.html:38
+#: mailu/ui/templates/user/list.html:49
+msgid "Manage passkeys"
+msgstr "Geçiş anahtarlarını yönet"
+
+#: mailu/ui/templates/sidebar.html:57 mailu/ui/templates/user/list.html:41
+msgid "Auto-reply"
+msgstr "Otomatik yanıt"
+
+#: mailu/ui/templates/fetch/list.html:4 mailu/ui/templates/sidebar.html:64
+#: mailu/ui/templates/user/list.html:43
+msgid "Fetched accounts"
+msgstr "Posta çekilen hesaplar"
+
+#: mailu/ui/templates/sidebar.html:71 mailu/ui/templates/token/list.html:4
+#: mailu/ui/templates/user/list.html:40
+msgid "Authentication tokens"
+msgstr "Kimlik doğrulama belirteçleri"
+
+#: mailu/ui/templates/alias/anonaliases.html:4
+#: mailu/ui/templates/sidebar.html:83
+msgid "Anonymous Aliases"
+msgstr "Anonim takma adlar"
+
+#: mailu/ui/templates/sidebar.html:96
+msgid "Administration"
+msgstr "Yönetim"
+
+#: mailu/ui/templates/sidebar.html:102
+msgid "Mail domains"
+msgstr "E-posta etki alanları"
+
+#: mailu/ui/templates/sidebar.html:108 mailu/ui/templates/spam_settings.html:4
+msgid "Spam settings"
+msgstr "İstenmeyen e-posta ayarları"
+
+#: mailu/ui/templates/sidebar.html:122
+msgid "Administrators"
+msgstr "Genel yöneticiler"
+
+#: mailu/ui/templates/sidebar.html:128
+msgid "Relayed domains"
+msgstr "Aktarılan etki alanları"
+
+#: mailu/ui/templates/spam_settings.html:5
+msgid "Shared Rspamd maps"
+msgstr "Paylaşılan Rspamd eşlemeleri"
+
+#: mailu/ui/templates/spam_settings.html:11
+msgid ""
+"These settings apply to every domain. Enter one map value per line; blank"
+" lines and lines starting with # are ignored. Updates are picked up by "
+"Rspamd maps without restarting the service."
+msgstr ""
+"Bu ayarlar tüm etki alanlarına uygulanır. Her satıra bir eşleme değeri "
+"yazın; boş satırlar ve # ile başlayan satırlar yok sayılır. "
+"Güncellemeler, hizmet yeniden başlatılmadan Rspamd eşlemelerine alınır."
+
+#: mailu/ui/templates/spam_settings.html:13
+msgid "Trusted ARC signers"
+msgstr "Güvenilen ARC imzalayıcıları"
+
+#: mailu/ui/templates/spam_settings.html:14
+msgid ""
+"ARC signatures from these domains may be trusted when evaluating "
+"forwarded mail."
+msgstr ""
+"İletilen e-postalar değerlendirilirken bu etki alanlarından gelen ARC "
+"imzalarına güvenilebilir."
+
+#: mailu/ui/templates/spam_settings.html:18
+msgid "Greylist allowlists"
+msgstr "Gri liste izin listeleri"
+
+#: mailu/ui/templates/spam_settings.html:19
+msgid ""
+"The built-in IP and domain feeds remain enabled. Add local IPs or CIDRs "
+"and domains below. The configured greylist whitelist domain file is also "
+"kept in the map sources."
+msgstr ""
+"Yerleşik IP ve etki alanı kaynakları etkin kalır. Yerel IP adreslerini ya"
+" da CIDR bloklarını ve etki alanlarını aşağıya ekleyin. Yapılandırılmış "
+"gri liste izin listesi etki alanı dosyası da eşleme kaynaklarında "
+"tutulur."
+
+#: mailu/ui/templates/spam_settings.html:26
+msgid "Local URL and sender rules"
+msgstr "Yerel URL ve gönderici kuralları"
+
+#: mailu/ui/templates/spam_settings.html:27
+msgid ""
+"URL entries are regular expressions in Rspamd map format, such as "
+"/example\\\\.invalid/i. Sender allowlist and denylist entries are "
+"domains."
+msgstr ""
+"URL girdileri, /example\\\\.invalid/i gibi Rspamd eşleme biçiminde "
+"düzenli ifadelerdir. Gönderici izin ve engel listesi girdileri etki "
+"alanlarıdır."
+
+#: mailu/ui/templates/spam_settings.html:35
+msgid "URL redirectors"
+msgstr "URL yönlendiricileri"
+
+#: mailu/ui/templates/spam_settings.html:36
+msgid ""
+"The upstream Rspamd redirector list remains enabled; add local redirector"
+" hostnames here."
+msgstr ""
+"Rspamd'nin kendi yönlendirici listesi etkin kalır; yerel yönlendirici "
+"sunucu adlarını buraya ekleyin."
+
+#: mailu/ui/templates/spam_settings.html:40
+msgid "Quarantine email summaries"
+msgstr "Karantina e-posta özetleri"
+
+#: mailu/ui/templates/spam_settings.html:41
+msgid ""
+"Send each mailbox a summary of messages addressed to it. Items are linked"
+" directly to that mailbox's quarantine view. The Admin job checks hourly "
+"and sends summaries when their selected interval is due."
+msgstr ""
+"Her e-posta kutusuna, kendisine gönderilen iletilerin özetini gönderin. "
+"Öğeler doğrudan o e-posta kutusunun karantina görünümüne bağlanır. "
+"Yönetim görevi saatte bir denetler ve seçilen aralık geldiğinde özetleri "
+"gönderir."
+
+#: mailu/ui/templates/spam_settings.html:60
+msgid ""
+"Available placeholders: mailbox, period, quarantine_url, and "
+"quarantine_table. Include quarantine_table exactly once. HTML is "
+"sanitized before sending."
+msgstr ""
+"Kullanılabilir yer tutucular: mailbox, period, quarantine_url ve "
+"quarantine_table. quarantine_table yalnızca bir kez kullanılmalıdır. "
+"HTML, gönderilmeden önce temizlenir."
+
+#: mailu/ui/templates/working.html:4
+msgid "We are still working on this feature!"
+msgstr "Bu özellik üzerinde hâlâ çalışıyoruz!"
+
+#: mailu/ui/templates/admin/create.html:4
+msgid "Add a global administrator"
+msgstr "Genel yönetici ekle"
+
+#: mailu/ui/templates/admin/create.html:11
+#: mailu/ui/templates/manager/create.html:15
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"add them together."
+msgstr ""
+"Hesapları e-posta adresine ya da görünen ada göre arayın. Birlikte "
+"eklemek için birden fazla hesap seçin."
+
+#: mailu/ui/templates/admin/list.html:4
+msgid "Global administrators"
+msgstr "Genel yöneticiler"
+
+#: mailu/ui/templates/admin/list.html:9
+msgid "Add administrator"
+msgstr "Yönetici ekle"
+
+#: mailu/ui/templates/admin/list.html:18 mailu/ui/templates/alias/list.html:20
+#: mailu/ui/templates/manager/list.html:20 mailu/ui/templates/user/list.html:21
+msgid "Email"
+msgstr "E-posta"
+
+#: mailu/ui/templates/admin/list.html:25 mailu/ui/templates/alias/list.html:31
+#: mailu/ui/templates/domain/list.html:35 mailu/ui/templates/fetch/list.html:35
+#: mailu/ui/templates/manager/list.html:27
+#: mailu/ui/templates/relay/list.html:29 mailu/ui/templates/user/list.html:34
+msgid "Edit"
+msgstr "Düzenle"
+
+#: mailu/ui/templates/admin/list.html:26
+#: mailu/ui/templates/alias/anonaliases.html:46
+#: mailu/ui/templates/alias/list.html:32
+#: mailu/ui/templates/alternative/list.html:29
+#: mailu/ui/templates/domain/details.html:90
+#: mailu/ui/templates/domain/list.html:37 mailu/ui/templates/fetch/list.html:36
+#: mailu/ui/templates/manager/list.html:28
+#: mailu/ui/templates/quarantine/list.html:40
+#: mailu/ui/templates/relay/list.html:30 mailu/ui/templates/token/list.html:36
+#: mailu/ui/templates/user/passkeys.html:40
+msgid "Delete"
+msgstr "Sil"
+
+#: mailu/ui/templates/alias/anonaliases.html:8
+msgid "Anonymous Email Service (Anonymous Aliases)"
+msgstr "Anonim e-posta hizmeti (anonim takma adlar)"
+
+#: mailu/ui/templates/alias/anonaliases.html:20
+msgid ""
+"You do not have access to any domains for creating anonymous aliases. "
+"Please contact your administrator to grant you access."
+msgstr ""
+"Anonim takma ad oluşturabileceğiniz bir etki alanına erişiminiz yok. "
+"Erişim için yöneticinize başvurun."
+
+#: mailu/ui/templates/alias/anonaliases.html:30
+msgid "Note"
+msgstr "Not"
+
+#: mailu/ui/templates/alias/anonaliases.html:31
+msgid "Hostname"
+msgstr "Sunucu adı"
+
+#: mailu/ui/templates/alias/anonaliases.html:33
+#: mailu/ui/templates/fetch/list.html:26
+msgid "Status"
+msgstr "Durum"
+
+#: mailu/ui/templates/alias/anonaliases.html:41
+msgid "Enable"
+msgstr "Etkinleştir"
+
+#: mailu/ui/templates/alias/anonaliases.html:43
+msgid "Disable"
+msgstr "Devre dışı bırak"
+
+#: mailu/ui/templates/alias/anonaliases.html:45
+msgid "Copy"
+msgstr "Kopyala"
+
+#: mailu/ui/templates/alias/anonaliases.html:56 mailu/ui/views/users.py:294
+msgid "Active"
+msgstr "Etkin"
+
+#: mailu/ui/templates/alias/anonaliases.html:58
+msgid "Disabled"
+msgstr "Devre dışı"
+
+#: mailu/ui/templates/alias/anonaliases_create.html:4
+msgid "Generate Anonymous Alias"
+msgstr "Anonim takma ad üret"
+
+#: mailu/ui/templates/alias/create.html:4
+msgid "Create alias"
+msgstr "Takma ad oluştur"
+
+#: mailu/ui/templates/alias/create.html:18
+msgid ""
+"When enabled, % matches zero or more characters and _ matches exactly one"
+" character in the alias."
+msgstr ""
+"Etkinleştirildiğinde takma adda % sıfır ya da daha fazla karakterle, _ "
+"ise tam olarak bir karakterle eşleşir."
+
+#: mailu/ui/templates/alias/create.html:19
+msgid ""
+"For example, sales% matches sales and sales-team. Use % alone for a "
+"catch-all alias."
+msgstr ""
+"Örneğin sales%, sales ve sales-team ile eşleşir. Tümünü yakalayan bir "
+"takma ad için yalnızca % kullanın."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Search managed addresses or enter an external email"
+msgstr "Yönetilen adreslerde arayın ya da dış bir e-posta adresi yazın"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "No matching addresses"
+msgstr "Eşleşen adres yok"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Could not load addresses. Try searching again."
+msgstr "Adresler yüklenemedi. Yeniden aramayı deneyin."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "More than 50 addresses. Keep typing to narrow the search."
+msgstr "50'den fazla adres var. Aramayı daraltmak için yazmaya devam edin."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "_COUNT_ destinations selected"
+msgstr "_COUNT_ hedef seçildi"
+
+#: mailu/ui/templates/alias/edit.html:4
+msgid "Edit alias"
+msgstr "Takma adı düzenle"
+
+#: mailu/ui/templates/alias/list.html:4
+msgid "Alias list"
+msgstr "Takma ad listesi"
+
+#: mailu/ui/templates/alias/list.html:12
+msgid "Add alias"
+msgstr "Takma ad ekle"
+
+#: mailu/ui/templates/alias/list.html:24
+#: mailu/ui/templates/alternative/list.html:22
+#: mailu/ui/templates/domain/details.html:25
+#: mailu/ui/templates/domain/list.html:27 mailu/ui/templates/fetch/list.html:28
+#: mailu/ui/templates/relay/list.html:22 mailu/ui/templates/token/list.html:29
+#: mailu/ui/templates/user/list.html:27
+msgid "Last edit"
+msgstr "Son düzenleme"
+
+#: mailu/ui/templates/alias/list.html:29
+msgid "Anonymous Alias"
+msgstr "Anonim takma ad"
+
+#: mailu/ui/templates/alternative/create.html:4
+msgid "Create alternative domain"
+msgstr "Alternatif etki alanı oluştur"
+
+#: mailu/ui/templates/alternative/list.html:4
+msgid "Alternative domain list"
+msgstr "Alternatif etki alanı listesi"
+
+#: mailu/ui/templates/alternative/list.html:12
+msgid "Add alternative"
+msgstr "Alternatif ekle"
+
+#: mailu/ui/templates/alternative/list.html:20
+msgid "Name"
+msgstr "Ad"
+
+#: mailu/ui/templates/domain/create.html:4
+#: mailu/ui/templates/domain/list.html:9
+msgid "New domain"
+msgstr "Yeni etki alanı"
+
+#: mailu/ui/templates/domain/create.html:25
+#, python-format
+msgid ""
+"Current mailbox usage: %(usage)s. The domain limit is checked when "
+"incoming SMTP recipients are accepted and may be exceeded by concurrent "
+"deliveries."
+msgstr ""
+"Geçerli e-posta kutusu kullanımı: %(usage)s. Etki alanı sınırı, gelen "
+"SMTP alıcıları kabul edilirken denetlenir ve eş zamanlı teslimlerle "
+"aşılabilir."
+
+#: mailu/ui/templates/domain/create.html:31
+msgid "Passkey policy"
+msgstr "Geçiş anahtarı ilkesi"
+
+#: mailu/ui/templates/domain/create.html:32
+msgid "These settings apply to passkeys for users in this domain."
+msgstr ""
+"Bu ayarlar bu etki alanındaki kullanıcıların geçiş anahtarlarına "
+"uygulanır."
+
+#: mailu/ui/templates/domain/create.html:37
+msgid ""
+"Users without a passkey must enroll one after signing in. New users will "
+"also be required to enroll."
+msgstr ""
+"Geçiş anahtarı olmayan kullanıcılar oturum açtıktan sonra bir geçiş "
+"anahtarı kaydetmelidir. Yeni kullanıcılar için de kayıt zorunlu olur."
+
+#: mailu/ui/templates/domain/create.html:42
+msgid ""
+"When disabled, the AAGUID list does not restrict passkey enrollment or "
+"sign-in."
+msgstr ""
+"Devre dışı bırakıldığında AAGUID listesi geçiş anahtarı kaydını ya da "
+"oturum açmayı kısıtlamaz."
+
+#: mailu/ui/templates/domain/create.html:84
+msgid ""
+"User presence is always required by WebAuthn. Signature-counter "
+"enforcement rejects authenticators that do not provide a strictly "
+"increasing counter. Attestation requests a statement from the "
+"authenticator; it does not by itself establish manufacturer trust."
+msgstr ""
+"WebAuthn her zaman kullanıcının varlığını gerektirir. İmza sayacı "
+"zorunluluğu, sürekli artan bir sayaç sağlamayan kimlik doğrulayıcıları "
+"reddeder. Onay beyanı (attestation) kimlik doğrulayıcıdan bir beyan "
+"ister; bu tek başına üreticiye güven sağlamaz."
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save domain settings"
+msgstr "Etki alanı ayarlarını kaydet"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save passkey policy"
+msgstr "Geçiş anahtarı ilkesini kaydet"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Create domain"
+msgstr "Etki alanı oluştur"
+
+#: mailu/ui/templates/domain/details.html:4
+msgid "Domain details"
+msgstr "Etki alanı ayrıntıları"
+
+#: mailu/ui/templates/domain/details.html:13
+msgid "Download zonefile"
+msgstr "Bölge dosyasını indir"
+
+#: mailu/ui/templates/domain/details.html:27
+#: mailu/ui/templates/domain/details.html:120
+msgid "DNS MX entry"
+msgstr "DNS MX kaydı"
+
+#: mailu/ui/templates/domain/details.html:31
+#: mailu/ui/templates/domain/details.html:124
+msgid "DNS SPF entries"
+msgstr "DNS SPF kayıtları"
+
+#: mailu/ui/templates/domain/details.html:37
+#: mailu/ui/templates/domain/details.html:130
+msgid "DNS DKIM entry"
+msgstr "DNS DKIM kaydı"
+
+#: mailu/ui/templates/domain/details.html:41
+#: mailu/ui/templates/domain/details.html:134
+msgid "DNS DMARC entry"
+msgstr "DNS DMARC kaydı"
+
+#: mailu/ui/templates/domain/details.html:52
+msgid "DNS TLSA entry"
+msgstr "DNS TLSA kaydı"
+
+#: mailu/ui/templates/domain/details.html:57
+msgid "DNS client auto-configuration entries"
+msgstr "DNS istemci otomatik yapılandırma kayıtları"
+
+#: mailu/ui/templates/domain/details.html:65
+#: mailu/ui/templates/domain/list.html:25
+msgid "Anonymous Email Service"
+msgstr "Anonim e-posta hizmeti"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "enabled"
+msgstr "etkin"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "disabled"
+msgstr "devre dışı"
+
+#: mailu/ui/templates/domain/details.html:73
+msgid "DKIM keys"
+msgstr "DKIM anahtarları"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:86
+msgid "Signing"
+msgstr "İmzalıyor"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:88
+msgid "Retired"
+msgstr "Kullanımdan kaldırıldı"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:84
+msgid "Staged"
+msgstr "Beklemede"
+
+#: mailu/ui/templates/domain/details.html:81
+#: mailu/ui/templates/domain/details.html:82
+msgid "DKIM status"
+msgstr "DKIM durumu"
+
+#: mailu/ui/templates/domain/details.html:101
+msgid "DKIM key management"
+msgstr "DKIM anahtar yönetimi"
+
+#: mailu/ui/templates/domain/details.html:103
+msgid "Stage DKIM RSA key"
+msgstr "DKIM RSA anahtarı hazırla"
+
+#: mailu/ui/templates/domain/details.html:104
+msgid "Stage DKIM Ed25519 key"
+msgstr "DKIM Ed25519 anahtarı hazırla"
+
+#: mailu/ui/templates/domain/details.html:116
+msgid "Alternative Domain name"
+msgstr "Alternatif etki alanı adı"
+
+#: mailu/ui/templates/domain/edit.html:4
+msgid "Edit domain"
+msgstr "Etki alanını düzenle"
+
+#: mailu/ui/templates/domain/list.html:4
+msgid "Domain list"
+msgstr "Etki alanı listesi"
+
+#: mailu/ui/templates/domain/list.html:18
+msgid "Manage"
+msgstr "Yönet"
+
+#: mailu/ui/templates/domain/list.html:20
+msgid "Mailbox count"
+msgstr "E-posta kutusu sayısı"
+
+#: mailu/ui/templates/domain/list.html:21
+msgid "Alias count"
+msgstr "Takma ad sayısı"
+
+#: mailu/ui/templates/domain/list.html:34
+msgid "Details"
+msgstr "Ayrıntılar"
+
+#: mailu/ui/templates/domain/list.html:41
+msgid "Users"
+msgstr "Kullanıcılar"
+
+#: mailu/ui/templates/domain/list.html:42
+msgid "Aliases"
+msgstr "Takma adlar"
+
+#: mailu/ui/templates/domain/list.html:43
+msgid "Managers"
+msgstr "Yöneticiler"
+
+#: mailu/ui/templates/domain/list.html:44
+msgid "Anonalias Access"
+msgstr "Anonim takma ad erişimi"
+
+#: mailu/ui/templates/domain/list.html:46
+msgid "Alternatives"
+msgstr "Alternatifler"
+
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "yes"
+msgstr "evet"
+
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "no"
+msgstr "hayır"
+
+#: mailu/ui/templates/domain/signup.html:12
+msgid ""
+"In order to register a new domain, you must first setup the\n"
+"    domain zone so that the domain <code>MX</code> points to this server"
+msgstr ""
+"Yeni bir etki alanı kaydetmek için önce etki alanı bölgesini,\n"
+"    etki alanının <code>MX</code> kaydı bu sunucuyu gösterecek şekilde "
+"ayarlamalısınız"
+
+#: mailu/ui/templates/domain/signup.html:17
+msgid ""
+"If you do not know how to setup an <code>MX</code> record for your DNS "
+"zone,\n"
+"    please contact your DNS provider or administrator. Also, please wait "
+"a\n"
+"    couple minutes after the <code>MX</code> is set so the local server "
+"cache\n"
+"    expires."
+msgstr ""
+"DNS bölgeniz için <code>MX</code> kaydını nasıl ayarlayacağınızı "
+"bilmiyorsanız\n"
+"    DNS hizmet sağlayıcınıza ya da yöneticinize başvurun. Ayrıca yerel "
+"sunucu\n"
+"    önbelleğinin süresinin dolması için <code>MX</code> kaydını "
+"ayarladıktan\n"
+"    sonra birkaç dakika bekleyin."
+
+#: mailu/ui/templates/fetch/create.html:4
+msgid "Add a fetched account"
+msgstr "Posta çekilecek hesap ekle"
+
+#: mailu/ui/templates/fetch/edit.html:4
+msgid "Update a fetched account"
+msgstr "Posta çekilen hesabı güncelle"
+
+#: mailu/ui/templates/fetch/list.html:12
+msgid "Add an account"
+msgstr "Hesap ekle"
+
+#: mailu/ui/templates/fetch/list.html:20
+msgid "Endpoint"
+msgstr "Uç nokta"
+
+#: mailu/ui/templates/fetch/list.html:22
+msgid "Keep emails"
+msgstr "E-postaları tut"
+
+#: mailu/ui/templates/fetch/list.html:23
+msgid "Rescan emails"
+msgstr "E-postaları yeniden tara"
+
+#: mailu/ui/templates/fetch/list.html:24
+msgid "Folders"
+msgstr "Klasörler"
+
+#: mailu/ui/templates/fetch/list.html:25
+msgid "Last check"
+msgstr "Son denetim"
+
+#: mailu/ui/templates/manager/access_create.html:4
+msgid "Grant Anonymous Email Access"
+msgstr "Anonim e-posta erişimi ver"
+
+#: mailu/ui/templates/manager/access_create.html:12
+msgid "Back to list"
+msgstr "Listeye dön"
+
+#: mailu/ui/templates/manager/access_create.html:21
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"grant access together."
+msgstr ""
+"Hesapları e-posta adresine ya da görünen ada göre arayın. Birlikte erişim"
+" vermek için birden fazla hesap seçin."
+
+#: mailu/ui/templates/manager/access_list.html:4
+msgid "Anonymous Email Access"
+msgstr "Anonim e-posta erişimi"
+
+#: mailu/ui/templates/manager/access_list.html:20
+msgid "User"
+msgstr "Kullanıcı"
+
+#: mailu/ui/templates/manager/create.html:4
+msgid "Add a manager"
+msgstr "Yönetici ekle"
+
+#: mailu/ui/templates/manager/list.html:4
+msgid "Manager list"
+msgstr "Yönetici listesi"
+
+#: mailu/ui/templates/manager/list.html:12
+msgid "Add manager"
+msgstr "Yönetici ekle"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:3
+msgid "Flush all held messages"
+msgstr "Bekletilen tüm iletileri temizle"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:5
+msgid "Delete held message"
+msgstr "Bekletilen iletiyi sil"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:11
+#, python-format
+msgid ""
+"Permanently delete all %(count)s held messages visible to you and their "
+"metadata?"
+msgstr ""
+"Görebildiğiniz bekletilen %(count)s iletinin tümü ve üst verileri kalıcı "
+"olarak silinsin mi?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:13
+msgid "Permanently delete this saved message and its metadata?"
+msgstr "Kaydedilen bu ileti ve üst verileri kalıcı olarak silinsin mi?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:14
+#: mailu/ui/templates/quarantine/list.html:24
+#: mailu/ui/templates/quarantine/release.html:9
+msgid "(no subject)"
+msgstr "(konu yok)"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:18
+#: mailu/ui/templates/quarantine/detail.html:34
+msgid "Delete permanently"
+msgstr "Kalıcı olarak sil"
+
+#: mailu/ui/templates/quarantine/detail.html:2
+msgid "Quarantined message"
+msgstr "Karantinadaki ileti"
+
+#: mailu/ui/templates/quarantine/detail.html:6
+#: mailu/ui/templates/quarantine/list.html:12
+msgid "Received"
+msgstr "Alınma"
+
+#: mailu/ui/templates/quarantine/detail.html:8
+#: mailu/ui/templates/quarantine/list.html:15
+msgid "Recipients"
+msgstr "Alıcılar"
+
+#: mailu/ui/templates/quarantine/detail.html:9
+#: mailu/ui/templates/quarantine/list.html:16
+msgid "Score"
+msgstr "Puan"
+
+#: mailu/ui/templates/quarantine/detail.html:10
+#: mailu/ui/templates/quarantine/list.html:17
+msgid "Size"
+msgstr "Boyut"
+
+#: mailu/ui/templates/quarantine/detail.html:13
+msgid "Spam symbols"
+msgstr "İstenmeyen e-posta sembolleri"
+
+#: mailu/ui/templates/quarantine/detail.html:23
+msgid "Additional scan data"
+msgstr "Ek tarama verileri"
+
+#: mailu/ui/templates/quarantine/detail.html:31
+msgid "Message preview"
+msgstr "İleti önizlemesi"
+
+#: mailu/ui/templates/quarantine/detail.html:33
+#: mailu/ui/templates/quarantine/list.html:39
+msgid "Release"
+msgstr "Serbest bırak"
+
+#: mailu/ui/templates/quarantine/detail.html:35
+msgid "Back"
+msgstr "Geri"
+
+#: mailu/ui/templates/quarantine/list.html:3
+msgid ""
+"Review rejected and greylisted messages, then release or remove their "
+"saved copies."
+msgstr ""
+"Reddedilen ve gri listeye alınan iletileri gözden geçirin, ardından "
+"kaydedilen kopyalarını serbest bırakın ya da silin."
+
+#: mailu/ui/templates/quarantine/list.html:6
+msgid "Flush all"
+msgstr "Tümünü temizle"
+
+#: mailu/ui/templates/quarantine/list.html:13
+msgid "Subject"
+msgstr "Konu"
+
+#: mailu/ui/templates/quarantine/list.html:14
+msgid "Sender"
+msgstr "Gönderici"
+
+#: mailu/ui/templates/quarantine/list.html:32
+msgid "Release now"
+msgstr "Şimdi serbest bırak"
+
+#: mailu/ui/templates/quarantine/list.html:34
+msgid "Greylisted · awaiting retry"
+msgstr "Gri listede · yeniden deneme bekleniyor"
+
+#: mailu/ui/templates/quarantine/list.html:36
+msgid "Delete copy"
+msgstr "Kopyayı sil"
+
+#: mailu/ui/templates/quarantine/list.html:38
+msgid "View"
+msgstr "Görüntüle"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release greylisted message"
+msgstr "Gri listedeki iletiyi serbest bırak"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release quarantined message"
+msgstr "Karantinadaki iletiyi serbest bırak"
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Re-inject this saved message through Mailu to the selected recipients "
+"now, without waiting for the sender to retry."
+msgstr ""
+"Kaydedilen bu iletiyi, göndericinin yeniden denemesini beklemeden şimdi "
+"Mailu üzerinden seçilen alıcılara yeniden teslim et."
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Choose which recipients should receive this quarantined message. Mailu "
+"will apply its normal delivery routing."
+msgstr ""
+"Karantinadaki bu iletiyi hangi alıcıların alacağını seçin. Mailu olağan "
+"teslim yönlendirmesini uygular."
+
+#: mailu/ui/templates/quarantine/release.html:17
+msgid "Release selected"
+msgstr "Seçilenleri serbest bırak"
+
+#: mailu/ui/templates/relay/create.html:4
+msgid "New relay domain"
+msgstr "Yeni aktarılan etki alanı"
+
+#: mailu/ui/templates/relay/edit.html:4
+msgid "Edit relayed domain"
+msgstr "Aktarılan etki alanını düzenle"
+
+#: mailu/ui/templates/relay/list.html:4
+msgid "Relayed domain list"
+msgstr "Aktarılan etki alanı listesi"
+
+#: mailu/ui/templates/relay/list.html:9
+msgid "New relayed domain"
+msgstr "Yeni aktarılan etki alanı"
+
+#: mailu/ui/templates/token/create.html:13
+msgid ""
+"Create one token per email app or device. Copy the token below before "
+"saving: it cannot be displayed again. Save it in your app's password "
+"field for both incoming and outgoing mail, then let the app remember it."
+msgstr ""
+"Her e-posta uygulaması ya da cihaz için bir belirteç oluşturun. "
+"Kaydetmeden önce aşağıdaki belirteci kopyalayın: yeniden görüntülenemez. "
+"Belirteci uygulamanızın hem gelen hem giden posta parola alanına kaydedin"
+" ve uygulamanın hatırlamasını sağlayın."
+
+#: mailu/ui/templates/token/list.html:12
+msgid "New token"
+msgstr "Yeni belirteç"
+
+#: mailu/ui/templates/token/list.html:17
+msgid ""
+"Authentication tokens are designed to be set once and forgotten in your "
+"email app (MUA). Create one per app or device, paste it into the app's "
+"incoming and outgoing mail password fields, and save it there. The app "
+"will reuse it automatically; you do not need to enter it each time."
+msgstr ""
+"Kimlik doğrulama belirteçleri, e-posta uygulamanıza (MUA) bir kez girilip"
+" unutulmak üzere tasarlanmıştır. Her uygulama ya da cihaz için bir tane "
+"oluşturun, uygulamanın gelen ve giden posta parola alanlarına yapıştırın "
+"ve orada kaydedin. Uygulama belirteci otomatik olarak yeniden kullanır; "
+"her seferinde yazmanız gerekmez."
+
+#: mailu/ui/templates/token/list.html:18
+msgid ""
+"Give each token a recognizable app or device name. Delete its token when "
+"you stop using that app or device, or if the token is exposed. Saved "
+"tokens cannot be displayed again."
+msgstr ""
+"Her belirtece tanınabilir bir uygulama ya da cihaz adı verin. O "
+"uygulamayı ya da cihazı kullanmayı bıraktığınızda veya belirteç ele "
+"geçirildiğinde belirteci silin. Kaydedilen belirteçler yeniden "
+"görüntülenemez."
+
+#: mailu/ui/templates/token/list.html:19
+msgid "Manage mail apps signed in with OAuth"
+msgstr "OAuth ile oturum açmış e-posta uygulamalarını yönet"
+
+#: mailu/ui/templates/token/list.html:25
+msgid "ID"
+msgstr "Kimlik"
+
+#: mailu/ui/templates/user/create.html:4
+msgid "New user"
+msgstr "Yeni kullanıcı"
+
+#: mailu/ui/templates/user/create.html:17
+msgid "General"
+msgstr "Genel"
+
+#: mailu/ui/templates/user/create.html:20
+msgid ""
+"A one-time account setup link will be generated after the account is "
+"created. The user can use it to choose a password or set up a passkey."
+msgstr ""
+"Hesap oluşturulduktan sonra tek kullanımlık bir hesap kurulum bağlantısı "
+"üretilir. Kullanıcı bu bağlantıyla bir parola belirleyebilir ya da geçiş "
+"anahtarı ayarlayabilir."
+
+#: mailu/ui/templates/user/create.html:34
+msgid "Account setup and recovery"
+msgstr "Hesap kurulumu ve kurtarma"
+
+#: mailu/ui/templates/user/create.html:37
+msgid "One-time account setup or recovery link, valid until"
+msgstr "Tek kullanımlık hesap kurulum ya da kurtarma bağlantısı; son geçerlilik:"
+
+#: mailu/ui/templates/user/create.html:38
+msgid "One-time account setup or recovery link"
+msgstr "Tek kullanımlık hesap kurulum ya da kurtarma bağlantısı"
+
+#: mailu/ui/templates/user/create.html:41
+msgid "Copy to clipboard"
+msgstr "Panoya kopyala"
+
+#: mailu/ui/templates/user/create.html:45
+msgid "Generate one-time setup or recovery link"
+msgstr "Tek kullanımlık kurulum ya da kurtarma bağlantısı üret"
+
+#: mailu/ui/templates/user/create.html:46
+msgid ""
+"The link expires after the configured lifetime and can be used once to "
+"set a password or add a passkey to this account."
+msgstr ""
+"Bağlantı, yapılandırılan süre sonunda geçersiz olur ve bu hesaba parola "
+"belirlemek ya da geçiş anahtarı eklemek için bir kez kullanılabilir."
+
+#: mailu/ui/templates/user/create.html:50
+msgid "Features and quotas"
+msgstr "Özellikler ve kotalar"
+
+#: mailu/ui/templates/user/edit.html:4
+msgid "Edit user"
+msgstr "Kullanıcıyı düzenle"
+
+#: mailu/ui/templates/user/list.html:4
+msgid "User list"
+msgstr "Kullanıcı listesi"
+
+#: mailu/ui/templates/user/list.html:12
+msgid "Add user"
+msgstr "Kullanıcı ekle"
+
+#: mailu/ui/templates/user/list.html:20 mailu/ui/templates/user/settings.html:4
+msgid "User settings"
+msgstr "Kullanıcı ayarları"
+
+#: mailu/ui/templates/user/list.html:22 mailu/ui/templates/user/passkeys.html:3
+msgid "Passkeys"
+msgstr "Geçiş anahtarları"
+
+#: mailu/ui/templates/user/list.html:23
+msgid "Features"
+msgstr "Özellikler"
+
+#: mailu/ui/templates/user/list.html:39
+msgid "OAuth sessions"
+msgstr "OAuth oturumları"
+
+#: mailu/ui/templates/user/passkey_create.html:3
+msgid "Add a passkey"
+msgstr "Geçiş anahtarı ekle"
+
+#: mailu/ui/templates/user/passkey_create.html:7
+msgid "Back to passkeys"
+msgstr "Geçiş anahtarlarına dön"
+
+#: mailu/ui/templates/user/passkey_create.html:17
+msgid "Choose a name to identify this device in your passkey list."
+msgstr "Geçiş anahtarı listenizde bu cihazı tanımak için bir ad seçin."
+
+#: mailu/ui/templates/user/passkey_create.html:20
+msgid "New passkey name (required)"
+msgstr "Yeni geçiş anahtarı adı (zorunlu)"
+
+#: mailu/ui/templates/user/passkey_create.html:25
+msgid "For example, your phone or laptop."
+msgstr "Örneğin telefonunuz ya da dizüstü bilgisayarınız."
+
+#: mailu/ui/templates/user/passkey_create.html:27
+msgid "Add passkey"
+msgstr "Geçiş anahtarı ekle"
+
+#: mailu/ui/templates/user/passkeys.html:14
+msgid ""
+"Your administrator requires a passkey before you can continue. Add one "
+"now to finish signing in."
+msgstr ""
+"Devam edebilmeniz için yöneticiniz bir geçiş anahtarı istiyor. Oturum "
+"açmayı tamamlamak için şimdi bir tane ekleyin."
+
+#: mailu/ui/templates/user/passkeys.html:17
+msgid ""
+"Details reflect the latest WebAuthn registration or sign-in. Older "
+"passkeys may not have all details recorded."
+msgstr ""
+"Ayrıntılar en son WebAuthn kaydını ya da oturum açmayı yansıtır. Eski "
+"geçiş anahtarlarının tüm ayrıntıları kaydedilmemiş olabilir."
+
+#: mailu/ui/templates/user/passkeys.html:22
+#: mailu/ui/templates/user/passkeys.html:42
+#: mailu/ui/templates/user/signup.html:29
+msgid "Passkey"
+msgstr "Geçiş anahtarı"
+
+#: mailu/ui/templates/user/passkeys.html:24
+msgid "Last used"
+msgstr "Son kullanım"
+
+#: mailu/ui/templates/user/passkeys.html:25
+msgid "User present"
+msgstr "Kullanıcı mevcut"
+
+#: mailu/ui/templates/user/passkeys.html:26
+msgid "User verified"
+msgstr "Kullanıcı doğrulandı"
+
+#: mailu/ui/templates/user/passkeys.html:27
+msgid "Device type"
+msgstr "Cihaz türü"
+
+#: mailu/ui/templates/user/passkeys.html:28
+msgid "Backup eligible"
+msgstr "Yedeklenebilir"
+
+#: mailu/ui/templates/user/passkeys.html:29
+msgid "Backed up"
+msgstr "Yedeklendi"
+
+#: mailu/ui/templates/user/passkeys.html:30
+msgid "Device-bound"
+msgstr "Cihaza bağlı"
+
+#: mailu/ui/templates/user/passkeys.html:31
+msgid "Attestation"
+msgstr "Onay beyanı (attestation)"
+
+#: mailu/ui/templates/user/passkeys.html:32
+msgid "Signature counter"
+msgstr "İmza sayacı"
+
+#: mailu/ui/templates/user/passkeys.html:33
+msgid "Authenticator ID (AAGUID)"
+msgstr "Kimlik doğrulayıcı kimliği (AAGUID)"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:47
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+#: mailu/ui/templates/user/passkeys.html:51
+msgid "Unknown"
+msgstr "Bilinmiyor"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "Yes"
+msgstr "Evet"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "No"
+msgstr "Hayır"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Single-device"
+msgstr "Tek cihazlı"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Multi-device"
+msgstr "Çok cihazlı"
+
+#: mailu/ui/templates/user/passkeys.html:56
+msgid "No passkeys registered"
+msgstr "Kayıtlı geçiş anahtarı yok"
+
+#: mailu/ui/templates/user/password.html:5
+msgid "Password update"
+msgstr "Parola güncelleme"
+
+#: mailu/ui/templates/user/reply.html:2 mailu/ui/templates/user/reply.html:37
+msgid "Automatic reply"
+msgstr "Otomatik yanıt"
+
+#: mailu/ui/templates/user/reply.html:3
+msgid "Saved status:"
+msgstr "Kayıtlı durum:"
+
+#: mailu/ui/templates/user/reply.html:10
+msgid ""
+"Turn on automatic reply to edit your message and choose when it is sent. "
+"Turning it off keeps your saved settings."
+msgstr ""
+"İletinizi düzenlemek ve ne zaman gönderileceğini seçmek için otomatik "
+"yanıtı açın. Kapatmak kayıtlı ayarlarınızı korur."
+
+#: mailu/ui/templates/user/reply.html:19
+msgid ""
+"Drag across the calendar to select your time away, or enter the dates "
+"below. On touch screens, press and hold to select."
+msgstr ""
+"Uzakta olacağınız süreyi seçmek için takvim üzerinde sürükleyin ya da "
+"tarihleri aşağıya yazın. Dokunmatik ekranlarda seçmek için basılı tutun."
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Away"
+msgstr "Uzakta"
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Today"
+msgstr "Bugün"
+
+#: mailu/ui/templates/user/reply.html:22
+msgid "Replies are sent on every selected day, including the last day."
+msgstr "Yanıtlar, son gün de dahil olmak üzere seçilen her gün gönderilir."
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Dates follow the mail server timezone:"
+msgstr "Tarihler e-posta sunucusunun saat dilimine göredir:"
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Replies stop at the end of the last day away."
+msgstr "Yanıtlar, uzakta olunan son günün sonunda durur."
+
+#: mailu/ui/templates/user/reply.html:29
+msgid "Your automatic reply"
+msgstr "Otomatik yanıtınız"
+
+#: mailu/ui/templates/user/reply.html:32
+msgid "Leave the subject empty to reply using the original message subject."
+msgstr "Özgün iletinin konusuyla yanıtlamak için konuyu boş bırakın."
+
+#: mailu/ui/templates/user/reply.html:41
+msgid "Could not load the preview. Try again."
+msgstr "Önizleme yüklenemedi. Yeniden deneyin."
+
+#: mailu/ui/templates/user/settings.html:14
+msgid ""
+"No authentication tokens are configured for this account. Create a token "
+"to connect your email app, and save it in the app's password fields for "
+"incoming and outgoing mail."
+msgstr ""
+"Bu hesap için yapılandırılmış kimlik doğrulama belirteci yok. E-posta "
+"uygulamanızı bağlamak için bir belirteç oluşturun ve uygulamanın gelen ve"
+" giden posta parola alanlarına kaydedin."
+
+#: mailu/ui/templates/user/settings.html:49
+msgid "Auto-forward"
+msgstr "Otomatik iletme"
+
+#: mailu/ui/templates/user/settings.html:59
+msgid "Advanced: OpenPGP"
+msgstr "Gelişmiş: OpenPGP"
+
+#: mailu/ui/templates/user/settings.html:60
+msgid ""
+"Upload your ASCII-armored public key to publish it through Web Key "
+"Directory (WKD). The key must include a user ID matching this email "
+"address. Active aliases currently routed to your mailbox are also "
+"published when the key includes a matching user ID for the alias."
+msgstr ""
+"Web Key Directory (WKD) üzerinden yayınlamak için ASCII zırhlı (ASCII-"
+"armored) genel anahtarınızı yükleyin. Anahtar, bu e-posta adresiyle "
+"eşleşen bir kullanıcı kimliği içermelidir. Şu anda e-posta kutunuza "
+"yönlendirilen etkin takma adlar da, anahtar o takma adla eşleşen bir "
+"kullanıcı kimliği içeriyorsa yayınlanır."
+
+#: mailu/ui/templates/user/signup.html:25
+msgid "This server requires passkeys. Create your account with a passkey."
+msgstr ""
+"Bu sunucuda geçiş anahtarı zorunlu. Hesabınızı bir geçiş anahtarıyla "
+"oluşturun."
+
+#: mailu/ui/templates/user/signup.html:26
+#: mailu/ui/templates/user/signup.html:34
+msgid "Sign up with a passkey"
+msgstr "Geçiş anahtarıyla kaydol"
+
+#: mailu/ui/templates/user/signup.html:28
+msgid "Signup method"
+msgstr "Kayıt yöntemi"
+
+#: mailu/ui/templates/user/signup.html:33
+msgid ""
+"Create your account with a passkey. You can use it to sign in without a "
+"password."
+msgstr ""
+"Hesabınızı bir geçiş anahtarıyla oluşturun. Onunla parola olmadan oturum "
+"açabilirsiniz."
+
+#: mailu/ui/templates/user/signup.html:37
+msgid "Create your account with a password."
+msgstr "Hesabınızı bir parolayla oluşturun."
+
+#: mailu/ui/templates/user/signup.html:39
+msgid "Sign up with a password"
+msgstr "Parolayla kaydol"
+
+#: mailu/ui/templates/user/signup_domain.html:8
+msgid "pick a domain for the new account"
+msgstr "yeni hesap için bir etki alanı seçin"
+
+#: mailu/ui/templates/user/signup_domain.html:16
+msgid "Available slots"
+msgstr "Boş yer"
+
+#: mailu/ui/views/admins.py:27
+#, python-format
+msgid "Added %(count)s global administrators."
+msgstr "%(count)s genel yönetici eklendi."
+
+#: mailu/ui/views/base.py:41
+msgid "This preview expired or was already sent. Preview your message again."
+msgstr ""
+"Bu önizlemenin süresi doldu ya da zaten gönderildi. İletinizi yeniden "
+"önizleyin."
+
+#: mailu/ui/views/base.py:48
+#, python-format
+msgid "%(sent)s delivered; %(failed)s failed."
+msgstr "%(sent)s teslim edildi; %(failed)s teslim edilemedi."
+
+#: mailu/ui/views/base.py:63
+#, python-format
+msgid "Test email sent to %(email)s."
+msgstr "Deneme e-postası %(email)s adresine gönderildi."
+
+#: mailu/ui/views/base.py:65
+msgid "The test email could not be delivered. Your draft is unchanged."
+msgstr "Deneme e-postası teslim edilemedi. Taslağınız değişmedi."
+
+#: mailu/ui/views/base.py:69
+msgid ""
+"This retry expired. Start a new announcement to choose all recipients "
+"again."
+msgstr ""
+"Bu yeniden denemenin süresi doldu. Tüm alıcıları yeniden seçmek için yeni"
+" bir duyuru başlatın."
+
+#: mailu/ui/views/domains.py:156
+#, python-format
+msgid "generate a DKIM key for %(domain)s"
+msgstr "%(domain)s için DKIM anahtarı üretmek"
+
+#: mailu/ui/views/domains.py:190
+#, python-format
+msgid "delete DKIM key hash %(selector)s"
+msgstr "%(selector)s DKIM anahtarını silmek"
+
+#: mailu/ui/views/domains.py:193
+#, python-format
+msgid "enable DKIM signing for DKIM key hash %(selector)s"
+msgstr "%(selector)s DKIM anahtarıyla DKIM imzalamayı etkinleştirmek"
+
+#: mailu/ui/views/domains.py:194
+#, python-format
+msgid "retire DKIM key hash %(selector)s"
+msgstr "%(selector)s DKIM anahtarını kullanımdan kaldırmak"
+
+#: mailu/ui/views/managers.py:29
+#, python-format
+msgid "Added %(count)s domain managers."
+msgstr "%(count)s etki alanı yöneticisi eklendi."
+
+#: mailu/ui/views/managers.py:92
+msgid ""
+"Access changed while you were editing. Review the selected accounts and "
+"try again."
+msgstr ""
+"Siz düzenlerken erişim değişti. Seçilen hesapları gözden geçirip yeniden "
+"deneyin."
+
+#: mailu/ui/views/managers.py:94
+#, python-format
+msgid "Granted access to %(count)s accounts."
+msgstr "%(count)s hesaba erişim verildi."
+
+#: mailu/ui/views/passkeys.py:212
+msgid "Passkey deleted"
+msgstr "Geçiş anahtarı silindi"
+
+#: mailu/ui/views/spam_settings.py:47
+msgid ""
+"No quarantined messages are available in your mailboxes for this period; "
+"no test email was sent."
+msgstr ""
+"Bu dönem için e-posta kutularınızda karantinaya alınmış ileti yok; deneme"
+" e-postası gönderilmedi."
+
+#: mailu/ui/views/spam_settings.py:55
+#, python-format
+msgid "A test summary was sent to %(email)s."
+msgstr "Deneme özeti %(email)s adresine gönderildi."
+
+#: mailu/ui/views/spam_settings.py:58
+msgid "The test summary could not be delivered."
+msgstr "Deneme özeti teslim edilemedi."
+
+#: mailu/ui/views/spam_settings.py:64
+msgid "Spam settings saved."
+msgstr "İstenmeyen e-posta ayarları kaydedildi."
+
+#: mailu/ui/views/tokens.py:127
+#, python-format
+msgid "revoke OAuth access for %(client)s (grant #%(grant_id)s)"
+msgstr "%(client)s için OAuth erişimini iptal etmek (izin #%(grant_id)s)"
+
+#: mailu/ui/views/tokens.py:136
+#, python-format
+msgid ""
+"force %(client)s (grant #%(grant_id)s) to authenticate again by expiring "
+"its OAuth tokens"
+msgstr ""
+"OAuth belirteçlerinin süresini doldurarak %(client)s uygulamasını (izin "
+"#%(grant_id)s) yeniden kimlik doğrulamaya zorlamak"
+
+#: mailu/ui/views/users.py:150
+msgid "Enter a valid OpenPGP public key for this email address."
+msgstr "Bu e-posta adresi için geçerli bir OpenPGP genel anahtarı girin."
+
+#: mailu/ui/views/users.py:156
+msgid "Destination email address is missing"
+msgstr "Hedef e-posta adresi eksik"
+
+#: mailu/ui/views/users.py:262
+msgid "Automatic reply is off. Your saved message and dates have been kept."
+msgstr "Otomatik yanıt kapalı. Kaydedilen iletiniz ve tarihleriniz korundu."
+
+#: mailu/ui/views/users.py:287
+#, python-format
+msgid "Auto-reply message updated for %(user)s"
+msgstr "%(user)s için otomatik yanıt iletisi güncellendi"
+
+#: mailu/ui/views/users.py:292
+msgid "Off"
+msgstr "Kapalı"
+
+#: mailu/ui/views/users.py:296
+msgid "Scheduled"
+msgstr "Zamanlandı"
+
+#: mailu/ui/views/users.py:298
+msgid "Ended"
+msgstr "Sona erdi"
+
+#: mailu/ui/views/users.py:310
+msgid "Your session expired. Reload the page and try again."
+msgstr "Oturumunuzun süresi doldu. Sayfayı yeniden yükleyip tekrar deneyin."
+
+#: mailu/ui/views/users.py:313
+msgid "The message is too long."
+msgstr "İleti çok uzun."
+

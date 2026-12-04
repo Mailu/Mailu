@@ -2,7 +2,7 @@ name: renovate
 
 on:
   schedule:
-    - cron: "0 20 * * 5"
+    - cron: "0 20 * * *"
   workflow_dispatch:
   push:
     branches:
@@ -36,11 +36,13 @@ jobs:
         env:
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_GIT_AUTHOR: Florent Daigniere <77500+nextgens@users.noreply.github.com>
           LOG_LEVEL: info
         run: |
           set -euo pipefail
           docker run --rm \
             -e RENOVATE_TOKEN \
             -e RENOVATE_REPOSITORIES \
+            -e RENOVATE_GIT_AUTHOR \
             -e LOG_LEVEL \
-            ghcr.io/renovatebot/renovate:45.4.0
+            ghcr.io/renovatebot/renovate:45.15.1

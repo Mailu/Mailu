@@ -6,7 +6,7 @@
     "group:all"
   ],
   "timezone": "Europe/Paris",
-  "schedule": ["every weekend"],
+  "schedule": ["every day"],
   "gitAuthor": "Florent Daigniere <77500+nextgens@users.noreply.github.com>",
   "prConcurrentLimit": 1,
   "branchConcurrentLimit": 1,

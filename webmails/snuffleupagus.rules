@@ -44,6 +44,7 @@ sp.disable_function.function("chmod").param("permissions").value("511").drop();
 # Uncommend the second rule if you're using php8.3+
 @condition PHP_VERSION_ID < 80300;
 sp.disable_function.function("mail").param("additional_parameters").value_r("\\-").drop();
+@end_condition;
 @condition PHP_VERSION_ID >= 80300;
 sp.disable_function.function("mail").param("additional_params").value_r("\\-").drop();
 sp.disable_function.function("mb_send_mail").param("additional_params").value_r("\\-").drop();

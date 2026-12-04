@@ -4,12 +4,16 @@ import sys
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 import ntpath
+import os
 from email.mime.base import MIMEBase
 from email import encoders
 from mail_utils import clear_inbox, connect_imap, wait_for_message
 
+inbound = os.environ.get("EMAIL_TEST_INBOUND") == "1"
+sender = "sender@example.org" if inbound else "admin@mailu.io"
+
 msg = MIMEMultipart()
-msg['From'] = "admin@mailu.io"
+msg['From'] = sender
 msg['To'] = "user@mailu.io"
 msg['Subject'] = "File Test"
 msg.attach(MIMEText(sys.argv[1], 'plain'))
@@ -25,13 +29,14 @@ for i in range(5):
     try:
         smtp_server = smtplib.SMTP('localhost')
         smtp_server.set_debuglevel(1)
-        smtp_server.connect('localhost', 587)
-        smtp_server.ehlo()
-        smtp_server.starttls()
-        smtp_server.ehlo()
-        smtp_server.login("admin@mailu.io", "password")
+        smtp_server.connect('localhost', 25 if inbound else 587)
+        if not inbound:
+            smtp_server.ehlo()
+            smtp_server.starttls()
+            smtp_server.ehlo()
+            smtp_server.login("admin@mailu.io", "password")
 
-        smtp_server.sendmail("admin@mailu.io", "user@mailu.io", msg.as_string())
+        smtp_server.sendmail(sender, "user@mailu.io", msg.as_string())
         smtp_server.quit()
     except smtplib.SMTPRecipientsRefused:
             sys.exit(25)

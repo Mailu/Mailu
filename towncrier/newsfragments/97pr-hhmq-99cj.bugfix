@@ -1,0 +1,1 @@
+Prevent authenticated users from obtaining DKIM or ARC signatures for another hosted domain by submitting messages with an empty SMTP envelope sender.

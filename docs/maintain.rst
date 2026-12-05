@@ -166,3 +166,44 @@ removing it would unnecessarily rerun the migration and rebuild indexes for
 every account. IMAP-to-IMAP transfers performed with a tool such as ``imapsync``
 can instead deliver directly through the new account and do not need this
 filesystem staging procedure.
+
+Monitoring security advisories
+------------------------------
+
+Mailu publishes security advisories on GitHub. The optional standalone
+``scripts/mailu-advisory-monitor.py`` polls those advisories and reports new,
+changed and missing entries. It runs outside Mailu and does not need the Docker
+socket. It checks repository advisories only: it does not determine whether a
+running image is affected, and it does not cover every vulnerability in Mailu's
+third-party images or packages.
+
+From a Mailu source checkout, create a private directory and preview the current
+advisories. Preview requires a writable private directory for its lock file, but
+never records a checkpoint::
+
+    mkdir -p -m 700 ~/.local/state/mailu-advisory
+    python3 scripts/mailu-advisory-monitor.py --state ~/.local/state/mailu-advisory/state.json
+
+To start without alerting on historical advisories, add ``--init`` once. A
+subsequent scheduled run can pass JSON on standard input to an operator-provided
+notifier using ``--exec /path/to/notifier``. The notifier must return zero only
+after accepting delivery. Without ``--init``, the first such run reports all
+published advisories. A successful delivery is recorded atomically; delivery
+may be repeated after a crash between notification and checkpointing.
+
+The state directory and file must be owned by the current user, and the directory
+must not be group/world writable. A missing advisory is reported as
+``missing_from_feed`` and is not classified as fixed or withdrawn. The report's
+coverage is limited to the public repository feed and applicability to a running
+installation remains unknown.
+
+``GITHUB_TOKEN`` is optional; ``--github-token-file`` reads a token from a regular,
+non-symlink file owned by root or the current user with no access for others and
+no group write permission. Group read access permits all group members to read the
+secret. Tokens read from files must not contain embedded whitespace. Supply an external
+process deadline, for example ``timeout 180``, when scheduling the command; DNS
+resolution and slow HTTP headers are not covered by the internal read deadline.
+Separately monitor job failures, since a failing notifier cannot report its own
+failure. GitHub API errors, incomplete pages and delivery failures do not advance
+the checkpoint. If directory synchronization fails after checkpoint replacement,
+the process exits 3 because state durability is uncertain.

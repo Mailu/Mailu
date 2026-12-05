@@ -1,0 +1,1 @@
+Restrict domain managers from editing or deleting aliases owned by higher-privileged users.

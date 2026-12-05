@@ -13,6 +13,8 @@ before the view body): 200 == access granted, 403 == denied. Without the fix the
 403 cases return 200.
 """
 
+import pytest
+
 from mailu import models
 
 
@@ -57,6 +59,81 @@ class TestDomainAdminPrivesc:
     def _get(self, app, client, path):
         prefix = app.config['WEB_ADMIN']
         return client.get(f'{prefix}{path}').status_code
+
+    def _owned_alias(self, owner_email, localpart='private'):
+        alias = models.Alias(
+            localpart=localpart, domain_name='example.com',
+            destination=['plain@example.com'], owner_email=owner_email,
+        )
+        models.db.session.add(alias)
+        models.db.session.commit()
+        return alias
+
+    @pytest.mark.parametrize('owner_key', ['admin', 'othermgr'])
+    def test_manager_cannot_edit_or_delete_higher_privileged_owner_alias(self, app, client, owner_key):
+        with app.app_context():
+            u = self._setup()
+            alias = self._owned_alias(u[owner_key].email)
+            self._login(client, u['mgr'])
+            app.config['WTF_CSRF_ENABLED'] = False
+            prefix = app.config['WEB_ADMIN']
+
+            assert self._get(app, client, f'/alias/edit/{alias.email}') == 403
+            assert self._get(app, client, f'/alias/delete/{alias.email}') == 403
+            assert client.post(f'{prefix}/alias/edit/{alias.email}', data={
+                'localpart': alias.localpart,
+                'destination': ['attacker@external.test'],
+                'submit': 'Save',
+            }).status_code == 403
+            assert client.post(f'{prefix}/alias/delete/{alias.email}', data={
+                'submit': 'Confirm',
+            }).status_code == 403
+
+            models.db.session.refresh(alias)
+            assert alias.destination == ['plain@example.com']
+            assert models.db.session.get(models.Alias, alias.email) is alias
+
+    def test_global_admin_can_edit_and_delete_owner_alias(self, app, client):
+        with app.app_context():
+            u = self._setup()
+            alias = self._owned_alias(u['admin'].email)
+            self._login(client, u['admin'])
+            app.config['WTF_CSRF_ENABLED'] = False
+            prefix = app.config['WEB_ADMIN']
+
+            assert self._get(app, client, f'/alias/edit/{alias.email}') == 200
+            assert self._get(app, client, f'/alias/delete/{alias.email}') == 200
+            assert client.post(f'{prefix}/alias/edit/{alias.email}', data={
+                'localpart': alias.localpart,
+                'destination': ['updated@example.net'],
+                'submit': 'Save',
+            }).status_code == 302
+            models.db.session.refresh(alias)
+            assert alias.destination == ['updated@example.net']
+
+            assert client.post(f'{prefix}/alias/delete/{alias.email}', data={
+                'submit': 'Confirm',
+            }).status_code == 302
+            assert models.db.session.get(models.Alias, alias.email) is None
+
+    def test_orphaned_owner_alias_is_global_admin_only(self, app, client):
+        with app.app_context():
+            u = self._setup()
+            alias = self._owned_alias('missing@example.com')
+            assert alias.owner is None
+            self._login(client, u['mgr'])
+            assert self._get(app, client, f'/alias/edit/{alias.email}') == 403
+            assert self._get(app, client, f'/alias/delete/{alias.email}') == 403
+
+            self._login(client, u['admin'])
+            assert self._get(app, client, f'/alias/edit/{alias.email}') == 200
+
+    def test_domain_manager_can_edit_unowned_domain_alias(self, app, client):
+        with app.app_context():
+            u = self._setup()
+            alias = self._owned_alias(None, localpart='shared')
+            self._login(client, u['mgr'])
+            assert self._get(app, client, f'/alias/edit/{alias.email}') == 200
 
     # --- privesc must be denied (403) -----------------------------------
 

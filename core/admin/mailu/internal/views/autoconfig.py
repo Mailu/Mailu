@@ -1,6 +1,7 @@
 from mailu.internal import internal
 
-from xml.etree import ElementTree as ET
+from defusedxml import ElementTree as ET
+from defusedxml.common import DefusedXmlException
 from xml.sax.saxutils import escape, quoteattr
 from flask import current_app as app
 import flask
@@ -57,7 +58,7 @@ def autoconfig_microsoft():
     hostname = escape(app.config["HOSTNAME"])
 
     try:
-        root = ET.fromstring(flask.request.data)
+        root = ET.fromstring(flask.request.data, forbid_dtd=True)
 
         # Autodiscover requests normally use this namespace, so strip
         # namespaces when looking for the two Request children we need.
@@ -116,7 +117,7 @@ def autoconfig_microsoft():
     </Response>
 </Autodiscover>"""
         return flask.Response(xml, mimetype="text/xml", status=200)
-    except (ET.ParseError, KeyError, StopIteration):
+    except (DefusedXmlException, ET.ParseError, KeyError, StopIteration):
         return flask.abort(400)
 
 @internal.route("/autoconfig/apple")

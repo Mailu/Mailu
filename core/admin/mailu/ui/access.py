@@ -67,18 +67,25 @@ def domain_admin(args, kwargs, model, key):
     """
     obj = model.query.get(kwargs[key])
     if obj:
+        actor = flask_login.current_user
+        if actor.global_admin:
+            return True
         domain = obj if type(obj) is models.Domain else obj.domain
+<<<<<<< HEAD
 <<<<<<< HEAD
         return domain in flask_login.current_user.get_managed_domains()
 =======
         if domain not in flask_login.current_user.get_managed_domains():
+=======
+        if domain not in actor.get_managed_domains():
+>>>>>>> 608a22e (Preserve global admin access to orphaned aliases)
             return False
         if isinstance(obj, models.User):
-            return _can_manage_user(flask_login.current_user, obj)
+            return _can_manage_user(actor, obj)
         if isinstance(obj, models.Alias) and obj.owner_email:
             if obj.owner is None:
-                return flask_login.current_user.global_admin
-            return _can_manage_user(flask_login.current_user, obj.owner)
+                return False
+            return _can_manage_user(actor, obj.owner)
         return True
 >>>>>>> d70361f (Protect owner-managed aliases from domain managers)
 

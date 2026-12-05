@@ -41,20 +41,17 @@ def login(target):
             _('After signing in, you will be redirected to approve this mail app’s requested access.'),
             'info',
         )
-    explicit_selection = target is not None or form.destination_explicit.data == '1'
-    selected = target or form.destination.data or signin.default_target()
+    selected = target or (
+        form.destination.data if flask.request.method == 'POST' and form.destination.data
+        else signin.default_target()
+    )
     if form.submitAdmin.data:
         selected = 'admin'
-        explicit_selection = True
     elif form.submitWebmail.data:
         selected = 'webmail'
-        explicit_selection = True
-    elif pending_destination and not explicit_selection:
-        selected = 'admin' if pending_destination.startswith(app.config['WEB_ADMIN']) else 'webmail'
     if target:
-        form.destination_explicit.data = '1'
-    if (flask.request.method != 'POST' or not explicit_selection
-            or 'destination' not in flask.request.form):
+        form.destination.data = selected
+    elif flask.request.method != 'POST' or 'destination' not in flask.request.form:
         form.destination.data = selected
     fields = []
     flask.session['passkey_login_redirect'] = signin.pending()
@@ -62,8 +59,7 @@ def login(target):
     if form.validate_on_submit():
         # Preserve old password form submissions while sharing destination policy.
         selected = target or ('admin' if form.submitAdmin.data else 'webmail' if form.submitWebmail.data else form.destination.data)
-        explicit_selection = target is not None or form.destination_explicit.data == '1' or form.submitAdmin.data or form.submitWebmail.data
-        destination = signin.resolve(selected if explicit_selection or not signin.pending() else None)
+        destination = signin.resolve(selected)
         device_cookie, device_cookie_username = utils.limiter.parse_device_cookie(flask.request.cookies.get('rate_limit'))
         username = form.email.data
         if username != device_cookie_username and utils.limiter.should_rate_limit_ip(client_ip):

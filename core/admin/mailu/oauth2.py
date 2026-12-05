@@ -144,9 +144,13 @@ def _oauth2_signing_key():
 
 
 def _derive_mail_token(kind, grant_id, generation):
-    key = hmac.digest(_oauth2_signing_key(), b'MAILU_OAUTH2_TOKEN_KEY', 'sha256')
-    payload = f'v1.{kind}.{grant_id}.{generation}'
-    mac = hmac.new(key, payload.encode('ascii'), hashlib.sha256).hexdigest()
+    version = 'v1'
+    key = hmac.digest(
+        _oauth2_signing_key(), b'MAILU_OAUTH2_TOKEN_KEY', 'sha512',
+    )
+    payload = f'{version}.{kind}.{grant_id}.{generation}'
+    digest = hashlib.sha512
+    mac = hmac.new(key, payload.encode('ascii'), digest).hexdigest()
     return f'{payload}.{mac}'
 
 
@@ -155,17 +159,21 @@ def _parse_mail_token(token, expected_kind=None):
         version, kind, grant_id, raw_generation, supplied_mac = token.split('.')
         generation = int(raw_generation)
         if (
-            version != 'v1' or kind not in ('access', 'refresh')
+            version != 'v1'
+            or kind not in ('access', 'refresh')
             or not re.fullmatch(r'[A-Za-z0-9_-]{22}', grant_id)
             or generation < 0
         ):
             return None
         if expected_kind and kind != expected_kind:
             return None
-        expected = _derive_mail_token(kind, grant_id, generation).rsplit('.', 1)[1]
-        if not hmac.compare_digest(supplied_mac, expected):
-            return None
-        return kind, grant_id, generation
+        key = hmac.digest(_oauth2_signing_key(), b'MAILU_OAUTH2_TOKEN_KEY', 'sha512')
+        digest = hashlib.sha512
+        payload = f'{version}.{kind}.{grant_id}.{generation}'
+        expected = hmac.new(key, payload.encode('ascii'), digest).hexdigest()
+        if hmac.compare_digest(supplied_mac, expected):
+            return kind, grant_id, generation
+        return None
     except (ValueError, TypeError):
         return None
 

@@ -116,6 +116,7 @@ if not args['WEBMAIL_AVAILABLE'] and args.get('WEBROOT_REDIRECT') == '/webmail':
     args['WEBROOT_REDIRECT'] = '/admin' if args.get('ADMIN') else ''
 
 args['TLS_PERMISSIVE'] = system.parse_bool(args.get('TLS_PERMISSIVE'), True)
+args['PQC_SAFE'] = system.parse_bool(args.get('PQC_SAFE'), False)
 
 # Get the first DNS server
 with open("/etc/resolv.conf") as handle:

@@ -14,7 +14,6 @@
   const status = document.getElementById('passkey-status');
   const destinationFields = [...document.querySelectorAll('[name="destination"]')];
   const selectedDestination = () => destinationFields.find(field => field.checked)?.value || 'webmail';
-  const explicitDestinationField = document.getElementById('destination_explicit');
   const emailField = document.getElementById('email');
   let passwordRequired = {{ config['PASSKEY_REQUIRED'] | tojson }};
   const form = document.querySelector('form.form');
@@ -116,8 +115,7 @@
     try {
       const startResponse = await fetch('{{ url_for("sso.passkey_authentication_options") }}', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({email: emailField.value.trim(), target: selectedDestination(),
-          explicit: explicitDestinationField.value === '1'}), signal: controller.signal
+        body: JSON.stringify({email: emailField.value.trim(), target: selectedDestination()}), signal: controller.signal
       });
       const options = await responseJson(startResponse, 'Could not start passkey sign-in');
       options.challenge = decode(options.challenge);
@@ -161,7 +159,7 @@
       const target = selectedDestination();
       const startResponse = await fetch('{{ url_for("sso.passkey_authentication_options") }}', {
         method: 'POST', headers: {'Content-Type': 'application/json'},
-        body: JSON.stringify({email: '', target, explicit: explicitDestinationField.value === '1'}), signal: controller.signal
+        body: JSON.stringify({email: '', target}), signal: controller.signal
       });
       const options = await responseJson(startResponse, 'Could not start passkey sign-in');
       options.challenge = decode(options.challenge);
@@ -195,7 +193,6 @@
   buttons.forEach(button => button.addEventListener('click', () => beginPasskeyLogin(button)));
   form.addEventListener('submit', cancelAttempt);
   destinationFields.forEach(destinationField => destinationField.addEventListener('change', () => {
-    explicitDestinationField.value = '1';
     cancelAttempt();
     clearStatus();
     beginConditionalLogin();

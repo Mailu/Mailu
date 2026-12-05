@@ -5,6 +5,7 @@ import hashlib
 import re
 import uuid
 
+import cbor2
 from flask import current_app, request
 from flask_babel import lazy_gettext as _
 from webauthn import generate_registration_options, verify_registration_response
@@ -13,13 +14,34 @@ from webauthn.helpers import (
     parse_registration_credential_json, parse_authenticator_data,
     parse_attestation_object,
 )
+from webauthn.helpers.cose import COSEAlgorithmIdentifier, COSEKey, COSEKTY
 from webauthn.helpers.structs import (
     AttestationConveyancePreference, AuthenticatorSelectionCriteria,
     PublicKeyCredentialDescriptor, ResidentKeyRequirement, UserVerificationRequirement,
 )
+from mailu.webauthn_compat import ES384_COSE_ALGORITHM, enable_es384_support
+
+
+enable_es384_support()
 
 
 PASSWORD_NUDGE_MARKER = 'data-flash-id="password-passkey-nudge"'
+PQC_ALGORITHMS = [
+    COSEAlgorithmIdentifier.ML_DSA_87,
+    COSEAlgorithmIdentifier.ML_DSA_65,
+    COSEAlgorithmIdentifier.ML_DSA_44,
+]
+CLASSICAL_ALGORITHMS = [
+    COSEAlgorithmIdentifier.EDDSA,
+    COSEAlgorithmIdentifier.ECDSA_SHA_256,
+]
+RSA_ALGORITHM = COSEAlgorithmIdentifier.RSASSA_PKCS1_v1_5_SHA_256
+PQC_SAFE_ALGORITHMS = [
+    *PQC_ALGORITHMS,
+    COSEAlgorithmIdentifier.ECDSA_SHA_512,  # P-521
+    ES384_COSE_ALGORITHM,
+    RSA_ALGORITHM,
+]
 
 
 @dataclass
@@ -61,7 +83,55 @@ def registration_options(user):
             if domain.passkey_attestation_policy == 'require'
             else AttestationConveyancePreference.NONE
         ),
+        supported_pub_key_algs=registration_algorithms(),
     )
+
+
+def registration_algorithms():
+    """Return the ordered public-key algorithms allowed for new passkeys."""
+    if current_app.config.get('PQC_SAFE', False):
+        return PQC_SAFE_ALGORITHMS
+    return [*PQC_SAFE_ALGORITHMS[:-1], *CLASSICAL_ALGORITHMS, RSA_ALGORITHM]
+
+
+def rsa_key_size(public_key):
+    """Return the modulus size in bits for an RSA COSE public key."""
+    try:
+        cose_key = cbor2.loads(public_key)
+        if (not isinstance(cose_key, dict)
+                or cose_key.get(COSEKey.KTY) != COSEKTY.RSA
+                or cose_key.get(COSEKey.ALG) != RSA_ALGORITHM):
+            return None
+        modulus = cose_key.get(COSEKey.N)
+        return int.from_bytes(modulus, 'big').bit_length() if isinstance(modulus, bytes) else 0
+    except (cbor2.CBORDecodeError, TypeError, ValueError):
+        return 0
+
+
+def credential_algorithm(public_key):
+    """Return a readable algorithm name for an encoded COSE credential key."""
+    try:
+        cose_key = cbor2.loads(public_key)
+        if not isinstance(cose_key, dict):
+            return 'Unknown'
+        algorithm = cose_key[3]
+    except (cbor2.CBORDecodeError, KeyError, TypeError, ValueError):
+        return 'Unknown'
+
+    names = {
+        -7: 'ECDSA P-256 (ES256)',
+        -35: 'ECDSA P-384 (ES384)',
+        -36: 'ECDSA P-521 (ES512)',
+        -257: 'RSA (RS256)',
+        -48: 'ML-DSA-44',
+        -49: 'ML-DSA-65',
+        -50: 'ML-DSA-87',
+    }
+    if algorithm == -8:
+        return {6: 'EdDSA (Ed25519)', 7: 'EdDSA (Ed448)'}.get(
+            cose_key.get(-1), 'EdDSA',
+        )
+    return names.get(algorithm, f'Unknown ({algorithm})')
 
 
 def register_credential(user, payload, challenge):
@@ -78,9 +148,18 @@ def register_credential(user, payload, challenge):
             expected_rp_id=rp_id(),
             expected_origin=origin(),
             require_user_verification=domain.passkey_require_uv,
+            supported_pub_key_algs=registration_algorithms(),
         )
     except Exception as exc:
         raise PasskeyRegistrationError('Passkey registration could not be verified.') from exc
+
+    if (current_app.config.get('PQC_SAFE', False)
+            and credential_algorithm(verification.credential_public_key) == 'RSA (RS256)'
+            and (rsa_key_size(verification.credential_public_key) or 0) < 3072):
+        raise PasskeyRegistrationError(
+            str(_('PQC_SAFE requires RSA passkeys to use at least 3072-bit keys.')),
+            reason='algorithm_policy',
+        )
 
     attestation_format = enum_value(verification.fmt)
     flags = authenticator_flags(payload, registration=True)

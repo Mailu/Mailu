@@ -19,14 +19,15 @@ def _challenge_key():
 def passkey_list(user_email):
     user_email = user_email or flask_login.current_user.email
     user = models.db.session.get(models.User, user_email) or flask.abort(404)
-    restricted_navigation = (
-        user.email == flask_login.current_user.email
-        and (
-            user.change_pw_next_login
-            or 'password_change' in flask.session.get(auth_flow.SESSION_ACTIONS, [])
-        )
+    is_current_user = user.email == flask_login.current_user.email
+    pending_actions = (
+        flask.session.get(auth_flow.SESSION_ACTIONS, []) if is_current_user else []
     )
-    return _render_passkey_list(user, restricted_navigation=restricted_navigation)
+    return _render_passkey_list(
+        user,
+        required_enrollment='passkey_enrollment' in pending_actions,
+        restricted_navigation=bool(pending_actions),
+    )
 
 
 @ui.route('/user/passkeys/create', methods=['GET'], defaults={'user_email': None})
@@ -79,7 +80,10 @@ def passkey_required():
 def _render_passkey_list(user, required_enrollment=False, restricted_navigation=False):
     return flask.render_template(
         'user/passkeys.html', user=user,
-        passkeys=[(key, bytes_to_base64url(key.credential_id)) for key in user.passkeys],
+        passkeys=[(
+            key, bytes_to_base64url(key.credential_id),
+            webauthn_config.credential_algorithm(key.public_key),
+        ) for key in user.passkeys],
         required_enrollment=required_enrollment,
         restricted_navigation=restricted_navigation,
         demo_account_email=utils.DEMO_ACCOUNT_EMAIL,

@@ -35,6 +35,7 @@ command = [
     "--preferred-challenges", "http", "--http-01-port", "8008",
     "--keep-until-expiring",
     "--key-type", "rsa",
+    "--rsa-key-size", "3072",
     "--renew-with-new-domains",
     "--config-dir", "/certs/letsencrypt",
     "--deploy-hook", f"touch {renewed_marker}"
@@ -49,6 +50,7 @@ command2 = [
     "--preferred-challenges", "http", "--http-01-port", "8008",
     "--keep-until-expiring",
     "--key-type", "ecdsa",
+    "--elliptic-curve", "secp384r1",
     "--renew-with-new-domains",
     "--config-dir", "/certs/letsencrypt",
     "--deploy-hook", f"touch {renewed_marker}"

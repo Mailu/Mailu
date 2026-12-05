@@ -68,6 +68,7 @@ def test_config_cli_round_trips_binary_keys_and_durable_oauth_state(app, tmp_pat
             domain,
             user,
             models.Config(name='oauth2_signing_key', value=signing_key_hex),
+            models.Config(name='oauth2_pqc_signing_key', value='ef' * 64),
             models.Config(name=spam_settings.CONFIG_KEY, value=spam_config),
         ])
         models.db.session.commit()
@@ -111,11 +112,14 @@ def test_config_cli_round_trips_binary_keys_and_durable_oauth_state(app, tmp_pat
         config_data = {item['name']: item['value'] for item in data['config']}
         assert config_data['oauth2_signing_key'] == base64.b64encode(
             bytes.fromhex(signing_key_hex)).decode('ascii')
+        assert config_data['oauth2_pqc_signing_key'] == base64.b64encode(
+            bytes.fromhex('ef' * 64)).decode('ascii')
         assert config_data[spam_settings.CONFIG_KEY] == spam_config
 
         # Ensure the import restores the exported key rather than merely
         # leaving the current database value untouched.
         models.db.session.get(models.Config, 'oauth2_signing_key').value = 'cd' * 32
+        models.db.session.get(models.Config, 'oauth2_pqc_signing_key').value = 'ab' * 64
         models.db.session.get(models.Config, spam_settings.CONFIG_KEY).value = {
             'greylist_ips': '198.51.100.10',
         }
@@ -142,5 +146,6 @@ def test_config_cli_round_trips_binary_keys_and_durable_oauth_state(app, tmp_pat
             key for key in expected_dkim_keys
         }
         assert models.db.session.get(models.Config, 'oauth2_signing_key').value == signing_key_hex
+        assert models.db.session.get(models.Config, 'oauth2_pqc_signing_key').value == 'ef' * 64
         assert models.db.session.get(models.Config, spam_settings.CONFIG_KEY).value == spam_config
         assert oauth2._oauth2_signing_key() == oauth2_key_before

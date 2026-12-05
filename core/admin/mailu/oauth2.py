@@ -488,8 +488,12 @@ def force_reauthentication(grant, reason, actor='system', peer_ip=None):
 
 
 def force_user_reauthentication(user, reason):
-    """Expire every OAuth grant belonging to a user."""
-    for grant in list(user.oauth2_grants):
+    """Revoke pending codes and expire every OAuth grant for a user."""
+    models.OAuth2AuthorizationCode.query.filter_by(
+        user_email=user.email,
+    ).delete(synchronize_session=False)
+    grants = models.OAuth2Grant.query.filter_by(user_email=user.email).all()
+    for grant in grants:
         force_reauthentication(grant, reason)
 
 

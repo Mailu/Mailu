@@ -1,0 +1,1 @@
+Reject DTDs and entity declarations in unauthenticated Microsoft Autodiscover XML requests to prevent entity expansion.

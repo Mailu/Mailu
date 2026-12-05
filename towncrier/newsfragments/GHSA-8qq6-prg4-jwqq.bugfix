@@ -1,0 +1,1 @@
+Prevent new mailbox registrations from claiming addresses reserved by an existing mailbox's recipient-delimiter subaddresses.

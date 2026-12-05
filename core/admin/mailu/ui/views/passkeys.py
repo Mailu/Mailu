@@ -26,7 +26,9 @@ def passkey_list(user_email):
     return _render_passkey_list(
         user,
         required_enrollment='passkey_enrollment' in pending_actions,
-        restricted_navigation=bool(pending_actions),
+        restricted_navigation=bool(pending_actions) or (
+            is_current_user and user.change_pw_next_login
+        ),
     )
 
 

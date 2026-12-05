@@ -41,9 +41,12 @@ def login(target):
             _('After signing in, you will be redirected to approve this mail app’s requested access.'),
             'info',
         )
+    destination_submitted = 'destination' in flask.request.form
+    pending_target = signin.target_for_destination(pending_destination)
     selected = target or (
-        form.destination.data if flask.request.method == 'POST' and form.destination.data
-        else signin.default_target()
+        form.destination.data
+        if flask.request.method == 'POST' and destination_submitted and form.destination.data
+        else pending_target or signin.default_target()
     )
     if form.submitAdmin.data:
         selected = 'admin'
@@ -51,7 +54,7 @@ def login(target):
         selected = 'webmail'
     if target:
         form.destination.data = selected
-    elif flask.request.method != 'POST' or 'destination' not in flask.request.form:
+    elif flask.request.method != 'POST' or not destination_submitted:
         form.destination.data = selected
     fields = []
     flask.session['passkey_login_redirect'] = signin.pending()
@@ -59,7 +62,7 @@ def login(target):
     if form.validate_on_submit():
         # Preserve old password form submissions while sharing destination policy.
         selected = target or ('admin' if form.submitAdmin.data else 'webmail' if form.submitWebmail.data else form.destination.data)
-        destination = signin.resolve(selected)
+        destination = signin.resolve_selected(selected)
         device_cookie, device_cookie_username = utils.limiter.parse_device_cookie(flask.request.cookies.get('rate_limit'))
         username = form.email.data
         if username != device_cookie_username and utils.limiter.should_rate_limit_ip(client_ip):

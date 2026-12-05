@@ -93,7 +93,7 @@ def test_password_change_passkey_escape_uses_logout_only_menu(client, users):
     assert b'My account' not in response.data
     assert b'Auto-reply' not in response.data
 
-def test_passkey_options_keep_destination_after_retry(client, users):
+def test_passkey_options_follow_selected_destination_after_retry(client, users):
     client.get('/admin/user/password?x=1')
     client.get('/sso/login')
     for _ in range(2):
@@ -101,7 +101,7 @@ def test_passkey_options_keep_destination_after_retry(client, users):
         assert response.status_code == 200
         assert 'allowCredentials' not in response.json
         with client.session_transaction() as session:
-            assert session['passkey_login_destination'] == '/admin/user/password?x=1'
+            assert session['passkey_login_destination'] == '/webmail'
 
 def test_alias_destination_search_excludes_anonymous_aliases(client, users):
     authenticate(client, users[0])

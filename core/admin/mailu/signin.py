@@ -51,6 +51,28 @@ def pending():
     flask.session.pop(KEY, None)
     return None
 
+def target_for_destination(destination):
+    if not destination:
+        return None
+    path = urlsplit(destination).path
+    config = flask.current_app.config
+    for target, base in (
+        ('admin', config['WEB_ADMIN']),
+        ('webmail', config['WEB_WEBMAIL']),
+    ):
+        base_path = urlsplit(base).path.rstrip('/')
+        if base_path and (path == base_path or path.startswith(base_path + '/')):
+            return target
+    return None
+
+def resolve_selected(target):
+    """Resolve the selected app while retaining a pending URL for that app."""
+    destination = target_path(target)
+    pending_destination = pending()
+    if target_for_destination(pending_destination) == target:
+        return pending_destination
+    return destination
+
 def resolve(target=None):
     return target_path(target) if target else pending() or target_path(default_target())
 

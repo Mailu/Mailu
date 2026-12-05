@@ -7,6 +7,7 @@ import base64
 import hashlib
 import secrets
 import secrets
+import unicodedata
 
 from datetime import date, datetime, timedelta, timezone
 from email.mime import text, multipart
@@ -33,6 +34,14 @@ from sqlalchemy.orm import validates
 from werkzeug.utils import cached_property
 
 from mailu import dkim, utils
+
+
+def snappymail_storage_localpart(localpart):
+    """Return the localpart SnappyMail uses as its storage directory name."""
+    return ''.join(
+        '-' if char in '|\\?*<":>+[]/&' or unicodedata.category(char).startswith('C') else char
+        for char in localpart.lower()
+    )
 
 
 # silence AttributeError: module 'bcrypt' has no attribute '__about__'
@@ -382,11 +391,38 @@ class Domain(Base):
         self.dkim_keys.append(key)
         return key
 
-    def has_email(self, localpart):
-        """ checks if localpart is configured for domain """
+    def has_email(self, localpart, safe=True):
+        """Check whether an address is used or reserved in this domain."""
         localpart = localpart.lower()
         for email in chain(self.users, self.aliases):
             if email.localpart.lower() == localpart:
+                return True
+        if not safe:
+            return False
+
+        storage_localpart = snappymail_storage_localpart(localpart)
+        if any(
+            snappymail_storage_localpart(user.localpart) == storage_localpart
+            for user in self.users
+        ):
+            return True
+
+        delimiters = os.environ.get('RECIPIENT_DELIMITER', '')
+        if not delimiters:
+            return False
+
+        def base_localpart(value):
+            return next(
+                (value[:index] for index, char in enumerate(value) if char in delimiters),
+                None,
+            )
+
+        requested_base = base_localpart(localpart)
+        for user in self.users:
+            existing = user.localpart.lower()
+            existing_base = base_localpart(existing)
+            if ((requested_base is not None and requested_base == existing)
+                    or existing_base == localpart):
                 return True
         return False
 
@@ -610,7 +646,8 @@ class Email(object):
         return f'{localpart}{detail}@{domain_name}'
 
     @classmethod
-    def resolve_destination(cls, localpart, domain_name, ignore_forward_keep=False):
+    def resolve_destination(cls, localpart, domain_name, ignore_forward_keep=False,
+                            include_forwarding=True):
         """ return destination for email address localpart@domain_name """
 
         localpart_stripped = None
@@ -632,7 +669,7 @@ class Email(object):
         if user:
             email = f'{localpart}@{domain_name}'
 
-            if not user.forward_enabled:
+            if not user.forward_enabled or not include_forwarding:
                 return [email]
 
             destination = user.forward_destination

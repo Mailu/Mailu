@@ -22,6 +22,7 @@ import hmac
 import secrets
 import string
 import time
+from threading import Lock
 from tld import get_tld
 from tld import exceptions as tld_exceptions
 
@@ -257,6 +258,11 @@ class RedisStore:
         else:
             self.redis.set(key, value)
 
+    def put_if_exists(self, key, value, ttl=None):
+        """ Update an item only if it has not been deleted. """
+        options = {'ex': int(ttl)} if ttl else {}
+        return self.redis.set(key, value, xx=True, **options)
+
     def delete(self, key):
         """ delete item from store. """
         self.redis.delete(key)
@@ -272,6 +278,7 @@ class DictStore:
 
     def __init__(self):
         self.dict = {}
+        self.lock = Lock()
 
     @staticmethod
     def _key(key):
@@ -288,7 +295,18 @@ class DictStore:
 
     def delete(self, key):
         """ delete item from store. """
-        self.dict.pop(self._key(key), None)
+        key = self._key(key)
+        with self.lock:
+            self.dict.pop(key, None)
+
+    def put_if_exists(self, key, value, ttl=None):
+        """ Update an item only if it has not been deleted. """
+        key = self._key(key)
+        with self.lock:
+            if key not in self.dict:
+                return False
+            self.dict[key] = value
+            return True
 
     def list(self, prefix=None):
         """ return list of keys starting with prefix """
@@ -403,12 +421,16 @@ class MailuSession(CallbackDict, SessionMixin):
         if key != self._key:
             self.delete()
 
-        # save session
-        self.app.session_store.put(
-            key,
-            pickle.dumps(dict(self)),
-            app.config['SESSION_TIMEOUT'],
-        )
+        # A concurrent revocation may have deleted this key since it was
+        # loaded. Do not recreate it when this response finishes.
+        value = pickle.dumps(dict(self))
+        if key == self._key:
+            if not self.app.session_store.put_if_exists(
+                key, value, app.config['SESSION_TIMEOUT']
+            ):
+                return False
+        else:
+            self.app.session_store.put(key, value, app.config['SESSION_TIMEOUT'])
 
         self._key = key
 

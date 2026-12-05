@@ -1,0 +1,1 @@
+Prevent in-flight requests from restoring web sessions after they have been revoked.

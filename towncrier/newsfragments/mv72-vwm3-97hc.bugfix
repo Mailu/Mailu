@@ -1,0 +1,1 @@
+Revoke pending native OAuth authorization codes when a user's grants are invalidated, including after a password change.

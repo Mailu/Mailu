@@ -354,7 +354,8 @@ def user_signup(domain_name=None):
         form.pw2.validators = []
 
     if form.validate_on_submit():
-        if domain.has_email(form.localpart.data) or models.Alias.resolve(form.localpart.data, domain_name):
+        if (domain.has_email(form.localpart.data)
+                or models.Alias.resolve(form.localpart.data, domain_name)):
             flask.flash('Email is already used', 'error')
             return flask.render_template(
                 'user/signup.html', domain=domain, form=form,

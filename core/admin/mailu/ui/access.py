@@ -55,11 +55,32 @@ def domain_admin(args, kwargs, model, key):
     based on the query parameter named after the key. The model may
     either be Domain or an Email subclass (or any class with a
     ``domain`` attribute which stores a related Domain instance).
+<<<<<<< HEAD
+=======
+
+    When the resource is a User, the manager must additionally outrank the
+    target (see ``_can_manage_user``) so a domain manager cannot take over a
+    higher-privileged account that owns a mailbox in the managed domain (#2685).
+    Owner-managed aliases use the same rank check; orphaned owner aliases are
+    restricted to global administrators.
+>>>>>>> d70361f (Protect owner-managed aliases from domain managers)
     """
     obj = model.query.get(kwargs[key])
     if obj:
         domain = obj if type(obj) is models.Domain else obj.domain
+<<<<<<< HEAD
         return domain in flask_login.current_user.get_managed_domains()
+=======
+        if domain not in flask_login.current_user.get_managed_domains():
+            return False
+        if isinstance(obj, models.User):
+            return _can_manage_user(flask_login.current_user, obj)
+        if isinstance(obj, models.Alias) and obj.owner_email:
+            if obj.owner is None:
+                return flask_login.current_user.global_admin
+            return _can_manage_user(flask_login.current_user, obj.owner)
+        return True
+>>>>>>> d70361f (Protect owner-managed aliases from domain managers)
 
 
 @permissions_wrapper

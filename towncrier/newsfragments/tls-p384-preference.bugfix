@@ -1,0 +1,1 @@
+Prefer the P-384 and ML-KEM-1024 hybrid TLS key exchange over the other configured groups in Nginx and Dovecot. Clients that support it but initially send a different key share may receive a TLS 1.3 HelloRetryRequest.

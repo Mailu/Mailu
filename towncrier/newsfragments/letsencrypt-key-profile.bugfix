@@ -1,0 +1,1 @@
+On startup, the front container now detects Let's Encrypt certificates that do not meet Mailu's configured RSA 3072-bit and ECDSA P-384 key profiles, and forces renewal of only the affected certificate.

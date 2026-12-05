@@ -273,20 +273,22 @@ class DictStore:
     def __init__(self):
         self.dict = {}
 
+    @staticmethod
+    def _key(key):
+        """ Keys are bytes, as Redis returns them. """
+        return key.encode() if isinstance(key, str) else key
+
     def get(self, key):
         """ load item from store. """
-        return self.dict[key]
+        return self.dict[self._key(key)]
 
     def put(self, key, value, ttl=None):
         """ save item to store. """
-        self.dict[key] = value
+        self.dict[self._key(key)] = value
 
     def delete(self, key):
         """ delete item from store. """
-        try:
-            del self.dict[key]
-        except KeyError:
-            pass
+        self.dict.pop(self._key(key), None)
 
     def list(self, prefix=None):
         """ return list of keys starting with prefix """

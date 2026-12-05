@@ -3,6 +3,7 @@
 
 import os
 import json
+import unicodedata
 
 from datetime import date
 from email.mime import text
@@ -182,6 +183,14 @@ def _get_managers():
     return managers
 
 
+def snappymail_storage_localpart(localpart):
+    """Return the localpart SnappyMail uses as its storage directory name."""
+    return ''.join(
+        '-' if char in '|\\?*<":>+[]/&' or unicodedata.category(char).startswith('C') else char
+        for char in localpart.lower()
+    )
+
+
 class Domain(Base):
     """ A DNS domain that has mail addresses associated to it.
     """
@@ -330,6 +339,14 @@ class Domain(Base):
             if email.localpart == localpart:
                 return True
         return False
+
+    def has_snappymail_storage_collision(self, localpart):
+        """Check whether a mailbox uses the same SnappyMail storage directory."""
+        storage_localpart = snappymail_storage_localpart(localpart)
+        return any(
+            snappymail_storage_localpart(user.localpart) == storage_localpart
+            for user in self.users
+        )
 
     def check_mx(self):
         """ checks if MX record for domain points to mailu host """

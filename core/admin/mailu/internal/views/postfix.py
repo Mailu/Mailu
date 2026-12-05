@@ -215,7 +215,9 @@ def postfix_sender_login(sender):
     if localpart is None:
         return flask.jsonify(",".join(wildcard_senders)) if wildcard_senders else flask.abort(404)
     localpart = localpart[:next((i for i, ch in enumerate(localpart) if ch in flask.current_app.config.get('RECIPIENT_DELIMITER')), None)]
-    destinations = set(models.Email.resolve_destination(localpart, domain_name, True) or [])
+    destinations = set(models.Email.resolve_destination(
+        localpart, domain_name, ignore_forward_keep=True, include_forwarding=False
+    ) or [])
     destinations.update(wildcard_senders)
     # allow_spoofing lets a user authenticate as other senders, but only within
     # their own domain — scoping the lookup to the sender's domain prevents a

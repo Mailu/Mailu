@@ -66,12 +66,8 @@ def target_for_destination(destination):
     return None
 
 def resolve_selected(target):
-    """Resolve the selected app while retaining a pending URL for that app."""
-    destination = target_path(target)
-    pending_destination = pending()
-    if target_for_destination(pending_destination) == target:
-        return pending_destination
-    return destination
+    """Prefer a pending URL; otherwise resolve the selected app."""
+    return pending() or target_path(target)
 
 def resolve(target=None):
     return target_path(target) if target else pending() or target_path(default_target())

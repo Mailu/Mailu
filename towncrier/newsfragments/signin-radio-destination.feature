@@ -1,1 +1,2 @@
-Use the selected sign-in destination for password and passkey authentication, even when a pending return destination exists.
+When no return URL is pending, password and passkey sign-in use the selected
+destination. A pending return URL takes precedence.

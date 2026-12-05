@@ -46,7 +46,7 @@ def test_explicit_route_overrides_pending_link(client, users):
     client.get('/sso/login/webmail')
     assert password_login(client, '/sso/login/webmail').location == '/webmail'
 
-def test_explicit_destination_selection_overrides_pending_link(client, users):
+def test_pending_link_takes_precedence_over_destination_selection(client, users):
     client.get(
         '/sso/login',
         query_string={'url': 'http://localhost/webmail/?return=mail'},
@@ -54,9 +54,8 @@ def test_explicit_destination_selection_overrides_pending_link(client, users):
     response = password_login(
         client,
         destination='admin',
-        destination_explicit='1',
     )
-    assert response.location == '/admin'
+    assert response.location == '/webmail/?return=mail'
 
 @pytest.mark.parametrize('url', ['https://evil.example/', '//evil.example/', 'https://localhost.evil.example/', '/sso/login', '/\\evil.example/'])
 def test_legacy_external_redirect_rejected(client, users, url):
@@ -93,7 +92,7 @@ def test_password_change_passkey_escape_uses_logout_only_menu(client, users):
     assert b'My account' not in response.data
     assert b'Auto-reply' not in response.data
 
-def test_passkey_options_follow_selected_destination_after_retry(client, users):
+def test_passkey_options_keep_destination_after_retry(client, users):
     client.get('/admin/user/password?x=1')
     client.get('/sso/login')
     for _ in range(2):
@@ -101,7 +100,7 @@ def test_passkey_options_follow_selected_destination_after_retry(client, users):
         assert response.status_code == 200
         assert 'allowCredentials' not in response.json
         with client.session_transaction() as session:
-            assert session['passkey_login_destination'] == '/webmail'
+            assert session['passkey_login_destination'] == '/admin/user/password?x=1'
 
 def test_alias_destination_search_excludes_anonymous_aliases(client, users):
     authenticate(client, users[0])

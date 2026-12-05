@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from cryptography import x509
 from cryptography.exceptions import UnsupportedAlgorithm
+from cryptography.hazmat.primitives.asymmetric import ec, rsa
 from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat, load_pem_private_key
 
 log.basicConfig(stream=sys.stderr, level="WARNING")
@@ -62,7 +63,10 @@ required_files = (
     "/certs/letsencrypt/live/mailu-ecdsa/fullchain.pem",
     "/certs/letsencrypt/live/mailu-ecdsa/privkey.pem",
 )
-keypairs = (required_files[0], required_files[1]), (required_files[2], required_files[3])
+keypairs = {
+    "mailu": (required_files[0], required_files[1]),
+    "mailu-ecdsa": (required_files[2], required_files[3]),
+}
 renewal_configs = (
     "/certs/letsencrypt/renewal/mailu.conf",
     "/certs/letsencrypt/renewal/mailu-ecdsa.conf",
@@ -89,17 +93,26 @@ def remove_legacy_post_hooks():
 
 def certificate_state():
     now = datetime.now(timezone.utc)
+    valid = True
     due = False
-    for fullchain, private_key in keypairs:
+    key_policy_mismatches = set()
+    for certificate_name, (fullchain, private_key) in keypairs.items():
         if not os.path.exists(fullchain) or not os.path.exists(private_key):
-            return False, True
+            valid = False
+            due = True
+            key_policy_mismatches.add(certificate_name)
+            continue
         try:
             with open(fullchain, "rb") as chain_file:
                 certificate = x509.load_pem_x509_certificates(chain_file.read())[0]
             with open(private_key, "rb") as key_file:
                 key = load_pem_private_key(key_file.read(), password=None)
         except (OSError, ValueError, IndexError, TypeError, UnsupportedAlgorithm):
-            return False, True
+            valid = False
+            due = True
+            key_policy_mismatches.add(certificate_name)
+            continue
+        public_key = certificate.public_key()
         certificate_key = certificate.public_key().public_bytes(
             Encoding.DER, PublicFormat.SubjectPublicKeyInfo
         )
@@ -107,13 +120,37 @@ def certificate_state():
             Encoding.DER, PublicFormat.SubjectPublicKeyInfo
         )
         if certificate_key != private_public_key:
-            return False, True
+            valid = False
+            due = True
+            key_policy_mismatches.add(certificate_name)
+            continue
+        key_policy_matches = (
+            isinstance(public_key, rsa.RSAPublicKey) and public_key.key_size >= 3072
+            if certificate_name == "mailu"
+            else isinstance(public_key, ec.EllipticCurvePublicKey)
+            and public_key.curve.name == "secp384r1"
+        )
+        if not key_policy_matches:
+            key_policy_mismatches.add(certificate_name)
+            due = True
         if certificate.not_valid_after_utc <= now:
-            return False, True
+            valid = False
+            due = True
+            continue
         lifetime = certificate.not_valid_after_utc - certificate.not_valid_before_utc
         if now >= certificate.not_valid_after_utc - lifetime / 3:
             due = True
-    return True, due
+    return valid, due, key_policy_mismatches
+
+
+def certbot_command(base_command, domains, force_renewal=False):
+    """Prepare a Certbot command, forcing renewal for outdated key profiles."""
+    result = base_command.copy()
+    result[result.index("-d") + 1] = domains
+    if force_renewal:
+        result[result.index("--keep-until-expiring")] = "--force-renewal"
+        result.append("--no-reuse-key")
+    return result
 
 
 def reachable_hostnames():
@@ -223,7 +260,7 @@ time.sleep(5)
 while True:
     certificates_ready = all(os.path.exists(path) for path in required_files)
     if os.path.exists(deploy_marker) and certificates_ready:
-        certificates_valid, _ = certificate_state()
+        certificates_valid, _, _ = certificate_state()
         if not certificates_valid:
             os.remove(deploy_marker)
         elif subprocess.call(["/config.py"]) == 0:
@@ -251,18 +288,25 @@ while True:
         )
         time.sleep(60)
 
-    certificates_valid, renewal_due = certificate_state()
+    certificates_valid, renewal_due, key_policy_mismatches = certificate_state()
     if len(reachable) != len(hostname_list) and certificates_valid and not renewal_due:
         log.error("Keeping the current certificates until all hostnames are reachable or renewal is due")
         time.sleep(3600)
         continue
 
     domains = ','.join(reachable)
-    command[command.index("-d") + 1] = domains
-    command2[command2.index("-d") + 1] = domains
     try:
-        rsa_status = subprocess.call(command, timeout=3600)
-        ecdsa_status = subprocess.call(command2, timeout=3600)
+        for certificate_name in key_policy_mismatches:
+            log.warning(
+                "Forcing renewal of %s because its key does not meet Mailu's configured profile",
+                certificate_name,
+            )
+        rsa_status = subprocess.call(
+            certbot_command(command, domains, "mailu" in key_policy_mismatches), timeout=3600
+        )
+        ecdsa_status = subprocess.call(
+            certbot_command(command2, domains, "mailu-ecdsa" in key_policy_mismatches), timeout=3600
+        )
     except subprocess.TimeoutExpired:
         log.exception("Certbot did not finish within one hour")
         time.sleep(3600)
@@ -275,7 +319,7 @@ while True:
         try:
             subprocess.run(["/config.py"], check=True)
         except subprocess.CalledProcessError:
-            certificates_valid, _ = certificate_state()
+            certificates_valid, _, _ = certificate_state()
             if os.path.exists(renewed_marker) or certificates_valid:
                 with open(deploy_marker, "a"):
                     pass

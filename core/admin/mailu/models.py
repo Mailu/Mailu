@@ -339,21 +339,40 @@ class Domain(Base):
         """ generate new DKIM key """
         self.dkim_key = dkim.gen_key()
 
-    def has_email(self, localpart):
-        """ checks if localpart is configured for domain """
+    def has_email(self, localpart, safe=True):
+        """Check whether an address is used or reserved in this domain."""
         localpart = localpart.lower()
         for email in chain(self.users, self.aliases):
             if email.localpart == localpart:
                 return True
-        return False
+        if not safe:
+            return False
 
-    def has_snappymail_storage_collision(self, localpart):
-        """Check whether a mailbox uses the same SnappyMail storage directory."""
         storage_localpart = snappymail_storage_localpart(localpart)
-        return any(
+        if any(
             snappymail_storage_localpart(user.localpart) == storage_localpart
             for user in self.users
-        )
+        ):
+            return True
+
+        delimiters = os.environ.get('RECIPIENT_DELIMITER', '')
+        if not delimiters:
+            return False
+
+        def base_localpart(value):
+            return next(
+                (value[:index] for index, char in enumerate(value) if char in delimiters),
+                None,
+            )
+
+        requested_base = base_localpart(localpart)
+        for user in self.users:
+            existing = user.localpart.lower()
+            existing_base = base_localpart(existing)
+            if ((requested_base is not None and requested_base == existing)
+                    or existing_base == localpart):
+                return True
+        return False
 
     def check_mx(self):
         """ checks if MX record for domain points to mailu host """

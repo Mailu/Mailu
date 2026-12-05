@@ -1,0 +1,1 @@
+Reject new email addresses whose localparts collide after SnappyMail converts them to storage directory names.

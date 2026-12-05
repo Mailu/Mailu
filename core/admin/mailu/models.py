@@ -3,6 +3,14 @@
 
 import os
 import json
+<<<<<<< HEAD
+=======
+import base64
+import hashlib
+import secrets
+import secrets
+import unicodedata
+>>>>>>> b4b81b9 (Reject SnappyMail mailbox path collisions)
 
 from datetime import date
 from email.mime import text
@@ -29,6 +37,14 @@ from sqlalchemy.orm.attributes import flag_modified
 from werkzeug.utils import cached_property
 
 from mailu import dkim, utils
+
+
+def snappymail_storage_localpart(localpart):
+    """Return the localpart SnappyMail uses as its storage directory name."""
+    return ''.join(
+        '-' if char in '|\\?*<":>+[]/&' or unicodedata.category(char).startswith('C') else char
+        for char in localpart.lower()
+    )
 
 
 # silence AttributeError: module 'bcrypt' has no attribute '__about__'
@@ -330,6 +346,14 @@ class Domain(Base):
             if email.localpart == localpart:
                 return True
         return False
+
+    def has_snappymail_storage_collision(self, localpart):
+        """Check whether a mailbox uses the same SnappyMail storage directory."""
+        storage_localpart = snappymail_storage_localpart(localpart)
+        return any(
+            snappymail_storage_localpart(user.localpart) == storage_localpart
+            for user in self.users
+        )
 
     def check_mx(self):
         """ checks if MX record for domain points to mailu host """

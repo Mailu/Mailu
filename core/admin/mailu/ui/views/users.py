@@ -31,11 +31,15 @@ def user_create(domain_name):
         if form.quota_bytes.default > domain.max_quota_bytes:
             form.quota_bytes.default = domain.max_quota_bytes
     if form.validate_on_submit():
+<<<<<<< HEAD
         if msg := utils.isBadOrPwned(form):
             flask.flash(msg, "error")
             return flask.render_template('user/create.html',
                 domain=domain, form=form)
         if domain.has_email(form.localpart.data):
+=======
+        if domain.has_email(form.localpart.data) or domain.has_snappymail_storage_collision(form.localpart.data):
+>>>>>>> b4b81b9 (Reject SnappyMail mailbox path collisions)
             flask.flash('Email is already used', 'error')
         else:
             user = models.User(domain=domain)
@@ -187,7 +191,9 @@ def user_signup(domain_name=None):
         form = forms.UserSignupFormCaptcha()
 
     if form.validate_on_submit():
-        if domain.has_email(form.localpart.data) or models.Alias.resolve(form.localpart.data, domain_name):
+        if (domain.has_email(form.localpart.data)
+                or domain.has_snappymail_storage_collision(form.localpart.data)
+                or models.Alias.resolve(form.localpart.data, domain_name)):
             flask.flash('Email is already used', 'error')
         else:
             if msg := utils.isBadOrPwned(form):

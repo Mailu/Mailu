@@ -117,6 +117,8 @@ class Users(Resource):
         domain_found = models.Domain.query.get(domain_name)
         if not domain_found:
             return { 'code': 404, 'message': f'Domain {domain_name} does not exist'}, 404
+        if domain_found.has_email(localpart):
+            return { 'code': 409, 'message': f'Email address {data["email"]} conflicts with an existing address'}, 409
         if not domain_found.max_users == -1 and len(domain_found.users) >= domain_found.max_users:
             return { 'code': 409, 'message': f'Too many users for domain {domain_name}'}, 409
         email_found = models.User.query.filter_by(email=data['email']).first()

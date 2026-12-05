@@ -77,7 +77,7 @@ def admin(localpart, domain_name, password, mode):
         else:
             raise click.ClickException(f'user {email!r} exists, not created')
     else:
-        if domain.has_email(localpart) or domain.has_snappymail_storage_collision(localpart):
+        if domain.has_email(localpart):
             raise click.ClickException(f'email address {email!r} conflicts with an existing address')
         user = models.User(
             localpart=localpart,
@@ -102,7 +102,7 @@ def user(localpart, domain_name, password):
     if not domain:
         domain = models.Domain(name=domain_name)
         db.session.add(domain)
-    if domain.has_email(localpart) or domain.has_snappymail_storage_collision(localpart):
+    if domain.has_email(localpart):
         email = f'{localpart}@{domain_name}'
         raise click.ClickException(f'email address {email!r} conflicts with an existing address')
     user = models.User(
@@ -163,7 +163,7 @@ def user_import(localpart, domain_name, password_hash):
     if not domain:
         domain = models.Domain(name=domain_name)
         db.session.add(domain)
-    if domain.has_email(localpart) or domain.has_snappymail_storage_collision(localpart):
+    if domain.has_email(localpart):
         email = f'{localpart}@{domain_name}'
         raise click.ClickException(f'email address {email!r} conflicts with an existing address')
     user = models.User(
@@ -237,7 +237,7 @@ def config_update(verbose=False, delete_objects=False):
         tracked_users.add(email)
         tracked_domains.add(domain_name)
         if not user:
-            if domain.has_email(localpart) or domain.has_snappymail_storage_collision(localpart):
+            if domain.has_email(localpart):
                 raise click.ClickException(f'email address {email!r} conflicts with an existing address')
             user = models.User(
                 localpart=localpart,

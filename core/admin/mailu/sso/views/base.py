@@ -166,7 +166,7 @@ def _proxy():
         flask.current_app.logger.error('Error creating a new user via proxy for %s from %s: %s' % (email, client_ip, str(e)), e)
         return flask.abort(500, 'You don\'t exist. Go away! (%s)' % email)
     domain = models.Domain.query.get(desireddomain) or flask.abort(500, 'You don\'t exist. Go away! (domain=%s)' % desireddomain)
-    if domain.has_email(localpart) or domain.has_snappymail_storage_collision(localpart):
+    if domain.has_email(localpart):
         flask.abort(409, 'This address conflicts with an existing address')
     if not domain.max_users == -1 and len(domain.users) >= domain.max_users:
         flask.current_app.logger.warning('Too many users for domain %s' % domain)

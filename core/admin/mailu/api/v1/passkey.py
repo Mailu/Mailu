@@ -141,6 +141,7 @@ class UserPasskeyRegistrationOptions(Resource):
                 if domain.passkey_attestation_policy == 'require'
                 else AttestationConveyancePreference.NONE
             ),
+            supported_pub_key_algs=passkey_utils.registration_algorithms(),
         )
         request_id = secrets.token_urlsafe(32)
         flask.current_app.session_store.put(
@@ -200,6 +201,7 @@ class UserPasskeyRegistration(Resource):
                 expected_rp_id=passkey_utils.rp_id(),
                 expected_origin=passkey_utils.origin(),
                 require_user_verification=user.domain.passkey_require_uv,
+                supported_pub_key_algs=passkey_utils.registration_algorithms(),
             )
         except Exception as exc:
             flask.current_app.logger.warning(

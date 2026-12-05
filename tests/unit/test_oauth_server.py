@@ -178,6 +178,19 @@ def test_deleted_grant_identifier_is_not_reused(app, create_user_and_token):
     )
 
 
+def test_tokens_use_sha512_v1(app, create_user_and_token):
+    user, _ = create_user_and_token(email='oauth-pqc@example.org')
+    app.config.update(PQC_SAFE=False, OAUTH2_ACCESS_TOKEN_TTL=300)
+    with app.test_request_context(headers={'User-Agent': 'Thunderbird/161.0'}):
+        oauth2._oauth2_signing_key = lambda: bytes([108]) * 32
+        tokens = oauth2._issue_tokens(user.email, 'mailu', 'imap offline_access')
+        assert tokens['access_token'].startswith('v1.access.')
+        assert len(tokens['access_token'].rsplit('.', 1)[1]) == 128
+        assert oauth2._parse_mail_token(tokens['access_token'], 'access') == (
+            'access', models.OAuth2Grant.query.one().grant_id, 0,
+        )
+
+
 def test_oauth_cleanup_removes_expired_codes_and_retains_recently_expired_grants(
     app, create_user_and_token,
 ):

@@ -20,6 +20,7 @@
   <tr>
     <th data-orderable="false">{% trans %}Actions{% endtrans %}</th>
     <th>{% trans %}Passkey{% endtrans %}</th>
+    <th>{% trans %}Public key algorithm{% endtrans %}</th>
     <th>{% trans %}Created{% endtrans %}</th>
     <th>{% trans %}Last used{% endtrans %}</th>
     <th>{% trans %}User present{% endtrans %}</th>
@@ -34,12 +35,13 @@
   </tr>
 </thead>
 <tbody>
-  {%- for passkey, credential_id in passkeys %}
+  {%- for passkey, credential_id, algorithm in passkeys %}
   <tr>
     <td>
       <a href="{{ url_for('.passkey_delete', user_email=user.email, credential_id=credential_id) }}" title="{% trans %}Delete{% endtrans %}" aria-label="{% trans %}Delete{% endtrans %}"><i class="fa-solid fa-trash" aria-hidden="true"></i></a>
     </td>
     <th scope="row">{{ passkey.name or _('Passkey') }}</th>
+    <td class="text-nowrap">{{ algorithm }}</td>
     <td class="text-nowrap">{{ passkey.created_at | format_date }}</td>
     <td class="text-nowrap">{{ passkey.last_used_at | format_datetime if passkey.last_used_at else _('Never') }}</td>
     <td>{% if passkey.user_present is none %}{% trans %}Unknown{% endtrans %}{% elif passkey.user_present %}{% trans %}Yes{% endtrans %}{% else %}{% trans %}No{% endtrans %}{% endif %}</td>
@@ -53,7 +55,7 @@
     <td class="font-monospace small text-break">{{ passkey.aaguid }}</td>
   </tr>
   {%- else %}
-  <tr><td colspan="13" class="text-body-secondary">{% trans %}No passkeys registered{% endtrans %}</td></tr>
+  <tr><td colspan="14" class="text-body-secondary">{% trans %}No passkeys registered{% endtrans %}</td></tr>
   {%- endfor %}
 </tbody>
 {%- endcall %}

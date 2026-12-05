@@ -86,6 +86,38 @@ def test_signature_counter_enforcement_is_off_by_default():
     assert not sign_count_allowed(policy, 8, 0)
 
 
+def test_registration_algorithms_default_to_pqc_preference_with_classical_fallback(app):
+    from mailu.passkeys import registration_algorithms
+    from webauthn.helpers.cose import COSEAlgorithmIdentifier as Alg
+
+    assert registration_algorithms() == [
+        Alg.ML_DSA_87, Alg.ML_DSA_65, Alg.ML_DSA_44,
+        Alg.ECDSA_SHA_512, -35, Alg.EDDSA, Alg.ECDSA_SHA_256,
+        Alg.RSASSA_PKCS1_v1_5_SHA_256,
+    ]
+
+
+def test_pqc_safe_registration_offers_strong_classical_fallbacks(app):
+    from mailu.passkeys import registration_algorithms
+    from webauthn.helpers.cose import COSEAlgorithmIdentifier as Alg
+
+    app.config['PQC_SAFE'] = True
+
+    assert registration_algorithms() == [
+        Alg.ML_DSA_87, Alg.ML_DSA_65, Alg.ML_DSA_44,
+        Alg.ECDSA_SHA_512, -35, Alg.RSASSA_PKCS1_v1_5_SHA_256,
+    ]
+
+
+def test_credential_algorithm_reads_cose_key_algorithm():
+    import cbor2
+    from mailu.passkeys import credential_algorithm
+
+    assert credential_algorithm(cbor2.dumps({1: 2, 3: -36, -1: 3})) == 'ECDSA P-521 (ES512)'
+    assert credential_algorithm(cbor2.dumps({1: 7, 3: -48})) == 'ML-DSA-44'
+    assert credential_algorithm(b'invalid') == 'Unknown'
+
+
 def test_successful_passkey_login_removes_only_the_password_nudge():
     from mailu.passkeys import PASSWORD_NUDGE_MARKER
 

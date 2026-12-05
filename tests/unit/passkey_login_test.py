@@ -134,10 +134,10 @@ def test_login_page_supports_conditional_passkeys_and_destination_changes(client
     assert b"submitButtons.forEach" in response.data
 
 
-def test_explicit_destination_overrides_pending_webmail_return(app, client):
+def test_pending_webmail_return_takes_precedence_over_selected_target(app, client):
     with app.test_request_context('/sso/login'):
         signin.remember('/webmail/?homepage')
-        assert signin.resolve('admin') == app.config['WEB_ADMIN']
+        assert signin.resolve_selected('admin') == '/webmail/?homepage'
 
     with client.session_transaction() as session:
         session[signin.KEY] = {
@@ -145,10 +145,10 @@ def test_explicit_destination_overrides_pending_webmail_return(app, client):
             'expires': time.time() + 1800,
         }
 
-    response = client.post('/sso/passkey/options', json={'target': 'admin', 'explicit': True})
+    response = client.post('/sso/passkey/options', json={'target': 'admin'})
     assert response.status_code == 200
     with client.session_transaction() as session:
-        assert session['passkey_login_destination'] == app.config['WEB_ADMIN']
+        assert session['passkey_login_destination'] == '/webmail/?homepage'
 
 
 def test_password_login_redirects_after_nudge_flash(client, user):

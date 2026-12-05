@@ -308,6 +308,25 @@ and the login form only offers passkey sign-in. Accounts without a passkey need
 a one-time account setup link from their domain administrator before they can
 sign in. This is a server-wide passwordless policy.
 
+The ``PQC_SAFE`` setting (default: ``False``) selects strong algorithms for
+new passkey registrations and TLS connections accepted by the front container.
+When enabled, passkey registration offers all supported ML-DSA algorithms,
+P-521, P-384, and RSA keys of at least 3072 bits. OAuth access and refresh
+tokens use HMAC-SHA-512 derived from the existing OAuth signing key. Front TLS
+requires TLS 1.3, one of the supported hybrid ML-KEM groups, and AES-256-GCM.
+This mode requires OpenSSL 3.5 or later and clients that support hybrid groups.
+Existing supported passkeys remain usable until an administrator deletes them
+from the passkey management page.
+
+When disabled, Mailu also allows RSA keys below 3072 bits, EdDSA (Ed25519 and
+Ed448), and ES256 for passkey compatibility. Front TLS permits classical
+key-exchange fallbacks. Deploying the HMAC-SHA-512 token change invalidates
+existing OAuth access and refresh tokens, so clients must authorize again.
+OAuth authorization codes and PKCE continue to use the standard S256 method.
+TLS server certificates also remain classical, so this setting protects key
+agreement and transport encryption but does not provide post-quantum TLS
+authentication.
+
 Domain managers can instead enable **Require all users to enroll a passkey** in
 the domain's passkey policy. This requires users without a passkey to set one up
 after signing in, while allowing them to use their existing password to sign in.
@@ -342,6 +361,8 @@ the ECDSA chain includes the Root YE certificate signed by ISRG Root X2 but
 omits X2 itself. This keeps the transmitted chain ECC-only and shorter; clients
 must already trust ISRG Root X2. SMTP port 25 continues to serve the RSA and
 ECDSA DANE chains, including their DNS-published ISRG trust anchors.
+Certbot generates a 3072-bit RSA key and a P-384 ECDSA key for these certificates;
+existing certificates switch to these parameters when Certbot renews them.
 
 The ``TLS_PERMISSIVE`` (default: true) setting controls whether ciphers and protocols offered on port 25
 for STARTTLS are optimized for maximum compatibility. We **strongly recommend** that you do **not** change

@@ -46,7 +46,7 @@ def test_explicit_route_overrides_pending_link(client, users):
     client.get('/sso/login/webmail')
     assert password_login(client, '/sso/login/webmail').location == '/webmail'
 
-def test_explicit_destination_selection_overrides_pending_link(client, users):
+def test_pending_link_takes_precedence_over_destination_selection(client, users):
     client.get(
         '/sso/login',
         query_string={'url': 'http://localhost/webmail/?return=mail'},
@@ -54,9 +54,8 @@ def test_explicit_destination_selection_overrides_pending_link(client, users):
     response = password_login(
         client,
         destination='admin',
-        destination_explicit='1',
     )
-    assert response.location == '/admin'
+    assert response.location == '/webmail/?return=mail'
 
 @pytest.mark.parametrize('url', ['https://evil.example/', '//evil.example/', 'https://localhost.evil.example/', '/sso/login', '/\\evil.example/'])
 def test_legacy_external_redirect_rejected(client, users, url):

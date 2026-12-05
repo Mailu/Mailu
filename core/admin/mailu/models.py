@@ -493,7 +493,8 @@ class Email(object):
         return (localpart, domain_name)
 
     @classmethod
-    def resolve_destination(cls, localpart, domain_name, ignore_forward_keep=False):
+    def resolve_destination(cls, localpart, domain_name, ignore_forward_keep=False,
+                            include_forwarding=True):
         """ return destination for email address localpart@domain_name """
 
         localpart_stripped = None
@@ -515,7 +516,7 @@ class Email(object):
         if user:
             email = f'{localpart}@{domain_name}'
 
-            if not user.forward_enabled:
+            if not user.forward_enabled or not include_forwarding:
                 return [email]
 
             destination = user.forward_destination

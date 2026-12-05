@@ -121,12 +121,17 @@ class TestDomainAdminPrivesc:
             u = self._setup()
             alias = self._owned_alias('missing@example.com')
             assert alias.owner is None
+            alias_email = alias.email
+            admin_email = u['admin'].email
             self._login(client, u['mgr'])
             assert self._get(app, client, f'/alias/edit/{alias.email}') == 403
             assert self._get(app, client, f'/alias/delete/{alias.email}') == 403
 
-            self._login(client, u['admin'])
-            assert self._get(app, client, f'/alias/edit/{alias.email}') == 200
+        # Use a fresh app context so Flask-Login does not reuse the manager
+        # cached in ``g`` from the requests above.
+        with app.app_context():
+            self._login(client, models.db.session.get(models.User, admin_email))
+            assert self._get(app, client, f'/alias/edit/{alias_email}') == 200
 
     def test_domain_manager_can_edit_unowned_domain_alias(self, app, client):
         with app.app_context():

@@ -131,7 +131,7 @@ class Users(Resource):
         domain_found = models.db.session.get(models.Domain, domain_name)
         if not domain_found:
             return { 'code': 404, 'message': f'Domain {domain_name} does not exist'}, 404
-        if domain_found.has_email(localpart) or domain_found.has_snappymail_storage_collision(localpart):
+        if domain_found.has_email(localpart):
             return { 'code': 409, 'message': f'Email address {data["email"]} conflicts with an existing address'}, 409
         if not domain_found.max_users == -1 and len(domain_found.users) >= domain_found.max_users:
             return { 'code': 409, 'message': f'Too many users for domain {domain_name}'}, 409

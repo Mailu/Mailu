@@ -171,7 +171,7 @@ Monitoring security advisories
 ------------------------------
 
 Mailu publishes security advisories on GitHub. The optional standalone
-``scripts/mailu-advisory-monitor.py`` polls those advisories and reports new,
+``core/admin/mailu/advisory_monitor.py`` polls those advisories and reports new,
 changed and missing entries. It runs outside Mailu and does not need the Docker
 socket. It checks repository advisories only: it does not determine whether a
 running image is affected, and it does not cover every vulnerability in Mailu's
@@ -182,7 +182,7 @@ advisories. Preview requires a writable private directory for its lock file, but
 never records a checkpoint::
 
     mkdir -p -m 700 ~/.local/state/mailu-advisory
-    python3 scripts/mailu-advisory-monitor.py --state ~/.local/state/mailu-advisory/state.json
+    python3 core/admin/mailu/advisory_monitor.py --state ~/.local/state/mailu-advisory/state.json
 
 To start without alerting on historical advisories, add ``--init`` once. A
 subsequent scheduled run can pass JSON on standard input to an operator-provided

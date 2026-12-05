@@ -15,8 +15,11 @@ from pathlib import Path
 import unittest
 from unittest.mock import patch
 
-HERE = Path(__file__).resolve().parents[2] / 'scripts'
-spec = importlib.util.spec_from_file_location('monitor', HERE / 'mailu-advisory-monitor.py')
+ROOT = Path(__file__).resolve().parents[2]
+MONITOR = ROOT / 'core/admin/mailu/advisory_monitor.py'
+if not MONITOR.exists():
+    MONITOR = ROOT / 'mailu/advisory_monitor.py'
+spec = importlib.util.spec_from_file_location('monitor', MONITOR)
 monitor = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(monitor)
 

@@ -47,7 +47,7 @@ def user_create(domain_name):
         wtforms.validators.NumberRange(min=0, max=max_quota_bytes)]
     form.quota_bytes.default = min(int(app.config['DEFAULT_QUOTA']), max_quota_bytes)
     if form.validate_on_submit():
-        if domain.has_email(form.localpart.data):
+        if domain.has_email(form.localpart.data) or domain.has_snappymail_storage_collision(form.localpart.data):
             flask.flash('Email is already used', 'error')
         else:
             user = models.User(domain=domain)
@@ -354,7 +354,9 @@ def user_signup(domain_name=None):
         form.pw2.validators = []
 
     if form.validate_on_submit():
-        if domain.has_email(form.localpart.data) or models.Alias.resolve(form.localpart.data, domain_name):
+        if (domain.has_email(form.localpart.data)
+                or domain.has_snappymail_storage_collision(form.localpart.data)
+                or models.Alias.resolve(form.localpart.data, domain_name)):
             flask.flash('Email is already used', 'error')
             return flask.render_template(
                 'user/signup.html', domain=domain, form=form,

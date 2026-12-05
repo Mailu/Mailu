@@ -122,7 +122,9 @@ def _pending_passkey_signup(token):
 
 def _signup_address_conflict(user):
     domain = user.domain
-    if domain.has_email(user.localpart) or models.Alias.resolve(user.localpart, domain.name):
+    if (domain.has_email(user.localpart)
+            or domain.has_snappymail_storage_collision(user.localpart)
+            or models.Alias.resolve(user.localpart, domain.name)):
         return True
     return domain.max_users != -1 and len(domain.users) >= domain.max_users
 

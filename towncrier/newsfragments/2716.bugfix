@@ -1,0 +1,1 @@
+A user and an alias can no longer have the same address. The database upgrade stops and lists the addresses that are both, so they can be fixed first.

@@ -19,6 +19,7 @@ COPY provision_mailbox.py /
 COPY rebuild_fts.py /
 COPY fts_settings.py /
 COPY supervisor-healthcheck /usr/local/bin/supervisor-healthcheck
+COPY index-rebuild-status /usr/local/bin/index-rebuild-status
 
 RUN echo $VERSION >/version
 

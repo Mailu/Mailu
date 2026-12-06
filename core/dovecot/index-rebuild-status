@@ -1,0 +1,12 @@
+#!/bin/sh
+# Separate index completion from service readiness for monitoring.
+set -eu
+if [ ! -e /mail/.fts-rebuild-pending ] && [ ! -e /mail/.index-rebuild-pending ]; then
+    echo 'Index rebuild complete'
+    exit 0
+fi
+status=$(supervisorctl status mail-index-rebuild 2>/dev/null || true)
+case "$status" in
+    *' RUNNING '*) echo 'Index rebuild in progress'; exit 1 ;;
+    *) echo 'Index rebuild pending but worker is not running'; exit 2 ;;
+esac

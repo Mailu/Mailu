@@ -119,6 +119,41 @@ class DovecotMigrationTests(TestCase):
             self.assertEqual(pending.read_text(), "pending\n")
             self.assertEqual(config_file.read_text(), "fr\n")
 
+    def test_tika_wait_applies_only_when_attachment_indexing_is_enabled(self):
+        with patch.object(rebuild.urllib.request, "urlopen") as request:
+            with patch.dict("os.environ", {"FULL_TEXT_SEARCH": "en", "FULL_TEXT_SEARCH_ATTACHMENTS": "false"}):
+                rebuild.wait_for_tika()
+            request.assert_not_called()
+            with patch.dict("os.environ", {"FULL_TEXT_SEARCH": "off", "FULL_TEXT_SEARCH_ATTACHMENTS": "true"}):
+                rebuild.wait_for_tika()
+            request.assert_not_called()
+            with patch.dict("os.environ", {"FULL_TEXT_SEARCH": "en", "FULL_TEXT_SEARCH_ATTACHMENTS": "true"}):
+                rebuild.wait_for_tika()
+            request.assert_called_once()
+
+    def test_quota_readiness_requires_successful_accounting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ready = Path(directory) / ".index-quota-ready"
+            with patch.object(rebuild, "INDEX_READY", str(ready)):
+                with patch.object(rebuild.subprocess, "run") as command:
+                    rebuild.prepare_mailbox_accounting({"alice@example.test"})
+                    self.assertTrue(ready.is_file())
+                    self.assertEqual(command.call_count, 2)
+                ready.unlink()
+                with patch.object(rebuild.subprocess, "run", side_effect=RuntimeError("failure")):
+                    with self.assertRaises(RuntimeError):
+                        rebuild.prepare_mailbox_accounting({"alice@example.test"})
+                self.assertFalse(ready.exists())
+
+    def test_new_migration_clears_previous_quota_readiness(self):
+        with tempfile.TemporaryDirectory() as directory:
+            ready = Path(directory) / ".index-quota-ready"
+            ready.touch()
+            with patch.object(migration, "INDEX_READY", str(ready)):
+                migration.clear_quota_ready()
+                migration.clear_quota_ready()
+            self.assertFalse(ready.exists())
+
     def test_index_rebuild_queue_persists_remaining_mailboxes(self):
         with tempfile.TemporaryDirectory() as directory:
             queue = Path(directory) / ".fts-rebuild-pending"

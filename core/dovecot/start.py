@@ -7,8 +7,6 @@ import pwd
 import shutil
 import stat
 import subprocess
-import time
-import urllib.request
 
 from socrate import system, conf, supervisor
 from fts_settings import normalize_languages
@@ -34,20 +32,6 @@ if context["FULL_TEXT_SEARCH_ENABLED"]:
         raise RuntimeError("Expected exactly one ICU data archive")
     # ICU needs the directory containing the archive, not its parent.
     context["ICU_DATA_PATH"] = os.path.dirname(icu_data_files[0]) + "/"
-
-def wait_for_tika():
-    if not context["FULL_TEXT_SEARCH_ENABLED"] or not context["FULL_TEXT_SEARCH_ATTACHMENTS"]:
-        return
-    address = context.get("FTS_ATTACHMENTS_ADDRESS", "fts_attachments")
-    url = f"http://{address}:9998/tika"
-    while True:
-        try:
-            with urllib.request.urlopen(url, timeout=3):
-                return
-        except Exception as error:
-            print(f"Waiting for Tika at {url} before mailbox migration/indexing: {error}", flush=True)
-            time.sleep(5)
-
 
 for dovecot_file in glob.glob("/conf/*.conf"):
     conf.jinja(dovecot_file, context, os.path.join("/etc/dovecot", os.path.basename(dovecot_file)))
@@ -223,8 +207,6 @@ for name in ("spam", "ham", "provision-mailbox"):
 subprocess.run(["python3", "/migrate_mail.py"], check=True)
 # Upgrade existing parents once; provisioning and imports protect new ones.
 harden_parents_once(lambda: [user["home"] for user in fetch_users()])
-if os.path.exists("/mail/.fts-rebuild-pending"):
-    wait_for_tika()
 
 programs = [
     {"name": "podop", "command": ["python3", "-m", "podop.run_server", "dovecot"], "priority": 10},

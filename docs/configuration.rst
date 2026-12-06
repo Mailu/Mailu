@@ -193,6 +193,14 @@ be disabled (e.g. for performance reasons) by setting the variable to ``off``.
 Legacy boolean values such as ``on``, ``true``, ``yes``, and ``1`` enable
 English indexing; ``off``, ``false``, ``no``, and ``0`` disable indexing.
 
+During a mailbox migration, Mailu recalculates message sizes and quota before
+reporting the IMAP service ready. Full-text indexes are then rebuilt in the
+background. Searches may be slower or time out while indexes are unavailable;
+attachment content may not be searchable until indexing has completed.
+Run ``docker compose exec imap index-rebuild-status`` to distinguish a
+completed rebuild (exit 0), a running rebuild (exit 1), and pending work with
+a stopped worker (exit 2). Monitor the command separately from container health.
+
 The domain's **Maximum user quota** sets a limit for each mailbox. **Maximum
 domain storage** sets an additional best-effort limit across its mailboxes. The
 Admin interface reports current aggregate usage from Dovecot's quota data, and

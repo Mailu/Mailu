@@ -230,6 +230,16 @@ Web settings
   webmail root redirect falls back to ``/admin`` if the admin interface is
   enabled. The setup wizard can also omit the webmail service entirely.
 
+  .. warning::
+
+     When upgrading, inspect any custom bind mount at
+     ``/conf/nginx-webmail.conf`` in the webmail service. A configuration from
+     a previous webmail image can replace the new image's routing rules and
+     break the ``/roundcube`` and ``/snappymail`` paths or SSO redirects.
+     Compare the mount with the new image's configuration and migrate any
+     required customizations before removing or replacing it. Test webmail
+     sign-in and mail access after the change.
+
 - ``WEBROOT_REDIRECT`` redirects all non-found queries to the set path.
   An empty ``WEBROOT_REDIRECT`` value disables redirecting and enables
   classic behavior of a 404 result when not found.
@@ -279,6 +289,15 @@ Advanced settings
 
 
 The ``AUTH_REQUIRE_TOKENS`` (default: True) setting requires email clients to authenticate using authentication tokens (application-specific passwords). Create one token per app or device and save it in the client's incoming and outgoing password fields. Web sign-in continues to support account passwords and passkeys. Installations that need legacy password authentication for email clients can explicitly set ``AUTH_REQUIRE_TOKENS=False``.
+
+.. note::
+
+   Before upgrading, check the effective setting in your current installation.
+   If it relies on a previous default that allowed account passwords, the new
+   default can prevent IMAP and SMTP clients from signing in. Prefer migrating
+   clients to application tokens; explicitly setting
+   ``AUTH_REQUIRE_TOKENS=False`` retains password authentication while a
+   migration is planned. Test existing clients after upgrading.
 
 The ``API_TOKEN`` (default: None) setting configures the authentication token.
 The minimum length is 3 characters.

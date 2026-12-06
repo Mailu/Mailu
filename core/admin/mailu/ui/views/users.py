@@ -360,7 +360,7 @@ def user_signup(domain_name=None):
             return flask.render_template(
                 'user/signup.html', domain=domain, form=form,
                 signup_method=signup_method,
-            )
+            ), 409
         else:
             if signup_method != 'passkey' and app.config.get('PASSKEY_REQUIRED', False):
                 flask.flash('Password sign-up is disabled because passkeys are required.', 'error')

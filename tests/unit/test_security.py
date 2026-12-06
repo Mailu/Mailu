@@ -1,5 +1,6 @@
 from urllib.parse import quote
 
+import pytest
 import srslib
 
 from mailu import models, quarantine, utils
@@ -29,6 +30,62 @@ def test_public_signup_rejects_slash_localpart(app, client):
 
     assert response.status_code == 200
     assert models.User.query.count() == 0
+
+
+@pytest.mark.parametrize(('existing', 'requested'), [
+    ('admin&1', 'admin-1'),
+    ('admin-1', 'admin&1'),
+])
+def test_public_signup_rejects_snappymail_storage_collision(
+    app, client, existing, requested,
+):
+    app.config['WTF_CSRF_ENABLED'] = False
+    domain = models.Domain(name='signup-collision.example', signup_enabled=True)
+    user = models.User(localpart=existing, domain=domain)
+    user.set_password('existing-password')
+    models.db.session.add_all([domain, user])
+    models.db.session.commit()
+
+    signup_url = (
+        f'{app.config["WEB_ADMIN"].rstrip("/")}'
+        '/user/signup/signup-collision.example'
+    )
+    response = client.post(signup_url, data={
+        'localpart': requested,
+        'pw': 'new-password-123',
+        'pw2': 'new-password-123',
+        'signup_method': 'password',
+    })
+
+    assert response.status_code == 409
+    assert b'Email is already used' in response.data
+    assert models.User.query.count() == 1
+    assert models.User.query.filter_by(localpart=requested).first() is None
+
+
+def test_public_signup_allows_noncolliding_mailbox_localpart(app, client, monkeypatch):
+    app.config['WTF_CSRF_ENABLED'] = False
+    domain = models.Domain(name='signup-collision.example', signup_enabled=True)
+    existing = models.User(localpart='admin', domain=domain)
+    existing.set_password('existing-password')
+    models.db.session.add_all([domain, existing])
+    models.db.session.commit()
+    monkeypatch.setattr(models.User, 'send_welcome', lambda self: None)
+
+    signup_url = (
+        f'{app.config["WEB_ADMIN"].rstrip("/")}'
+        '/user/signup/signup-collision.example'
+    )
+    response = client.post(signup_url, data={
+        'localpart': 'admin&1',
+        'pw': 'new-password-123',
+        'pw2': 'new-password-123',
+        'signup_method': 'password',
+    })
+
+    assert response.status_code == 302
+    assert models.User.query.count() == 2
+    assert models.User.query.filter_by(localpart='admin&1').first() is not None
 
 
 def test_postfix_recipient_map_rejects_short_srs_hash(app, client):

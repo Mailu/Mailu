@@ -5,7 +5,7 @@ from socrate.system import parse_bool
 
 def normalize_languages(value):
     """Normalize FULL_TEXT_SEARCH to a language list or ``off``."""
-    config = str(value or "en").strip() or "en"
+    config = str("en" if value is None else value).strip() or "en"
     enabled = parse_bool(config)
     if enabled is True:
         return "en"

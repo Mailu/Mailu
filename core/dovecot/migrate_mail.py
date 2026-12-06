@@ -22,7 +22,6 @@ MARKER = "/mail/.mail-layout-v1"
 FTS_MARKER = "/mail/.fts-rebuild-pending"
 FTS_PREPARED_MARKER = "/mail/.fts-rebuild-prepared"
 INDEX_MARKER = "/mail/.index-rebuild-pending"
-INDEX_READY = "/mail/.index-quota-ready"
 FTS_CONFIG = "/mail/.fts-config"
 INDEX_FILES = {
     "dovecot.index", "dovecot.index.log", "dovecot.index.log.2",
@@ -412,18 +411,10 @@ def update_fts_indexes(force_rebuild=False, mailbox_emails=None):
     os.replace(temporary, FTS_CONFIG)
 
 
-def clear_quota_ready():
-    try:
-        os.unlink(INDEX_READY)
-    except FileNotFoundError:
-        pass
-
-
 def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
     layout_migrated = not os.path.exists(MARKER)
     if layout_migrated:
-        clear_quota_ready()
         users = fetch_users()
         LOG.warning("Migrating mailbox storage and rebuilding indexes; this can take a long time.")
         for user in users:
@@ -451,7 +442,6 @@ def main():
                 "this can take a long time.",
                 len(staged),
             )
-            clear_quota_ready()
             enqueue_mailboxes(INDEX_MARKER, [user["email"] for user in staged])
             # Record pending FTS work before moving data so a restart can
             # resume indexing even if migration is interrupted after the

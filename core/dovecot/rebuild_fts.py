@@ -9,13 +9,10 @@ import subprocess
 import urllib.request
 import urllib.error
 
-from socrate.system import mailbox_shard, parse_bool
-from fts_settings import normalize_languages
+from socrate.system import mailbox_shard
 
 MARKER = "/mail/.fts-rebuild-pending"
 INDEX_MARKER = "/mail/.index-rebuild-pending"
-INDEX_READY = "/mail/.index-quota-ready"
-INDEX_ERROR = "/mail/.index-rebuild-error"
 FTS_PREPARED_MARKER = "/mail/.fts-rebuild-prepared"
 ADMIN_ADDRESS = os.environ.get("ADMIN_ADDRESS", "admin")
 REPORT_INTERVAL = 30
@@ -300,44 +297,6 @@ def mailbox_message_count(email):
     return int(result.stdout.strip().split("=", 1)[1])
 
 
-def wait_for_tika():
-    if normalize_languages(os.environ.get("FULL_TEXT_SEARCH", "en")) == "off":
-        return
-    if not parse_bool(os.environ.get("FULL_TEXT_SEARCH_ATTACHMENTS"), False):
-        return
-    address = os.environ.get("FTS_ATTACHMENTS_ADDRESS", "fts_attachments")
-    url = f"http://{address}:9998/tika"
-    while True:
-        try:
-            with urllib.request.urlopen(url, timeout=3):
-                try:
-                    os.unlink(INDEX_ERROR)
-                except FileNotFoundError:
-                    pass
-                return
-        except (urllib.error.URLError, TimeoutError) as error:
-            with open(INDEX_ERROR, "w", encoding="ascii") as marker:
-                marker.write("tika unavailable\n")
-            log(f"Waiting for Tika before indexing: {error}")
-            time.sleep(5)
-
-
-def prepare_mailbox_accounting(emails):
-    """Complete accounting before declaring mail ready; leave index work queued."""
-    for email in sorted(emails):
-        log(f"Indexing virtual message sizes for {email}.")
-        subprocess.run(
-            ["doveadm", "mailbox", "status", "-u", email, "vsize", "*"],
-            check=True,
-        )
-        log(f"Recalculating quota for {email}.")
-        subprocess.run(["doveadm", "quota", "recalc", "-u", email], check=True)
-    temporary = INDEX_READY + ".tmp"
-    with open(temporary, "w", encoding="ascii") as marker:
-        marker.write("ready\n")
-    os.replace(temporary, INDEX_READY)
-
-
 if os.path.exists(MARKER) or os.path.exists(INDEX_MARKER):
     # Supervisord starts this after the Dovecot daemon has initialized.
     time.sleep(2)
@@ -369,10 +328,6 @@ if os.path.exists(MARKER) or os.path.exists(INDEX_MARKER):
     work = fts_queue | index_queue
     log(f"Rebuilding indexes for {len(work)} mailbox(es). This may take hours for large mailboxes.")
     work_users = [user for user in mailbox_users if user["email"] in work]
-    if pending_indexes:
-        prepare_mailbox_accounting(index_queue)
-    if pending_fts:
-        wait_for_tika()
     message_counts = {
         user["email"]: mailbox_message_count(user["email"])
         for user in work_users
@@ -403,6 +358,14 @@ if os.path.exists(MARKER) or os.path.exists(INDEX_MARKER):
 
     for index, user in enumerate(work_users, start=1):
         email = user["email"]
+        if email in index_queue:
+            log(f"Indexing virtual message sizes for {email}.")
+            subprocess.run(
+                ["doveadm", "mailbox", "status", "-u", email, "vsize", "*"],
+                check=True,
+            )
+            log(f"Recalculating quota for {email}.")
+            subprocess.run(["doveadm", "quota", "recalc", "-u", email], check=True)
         if email not in failed_emails:
             fts_queue.discard(email)
             index_queue.discard(email)

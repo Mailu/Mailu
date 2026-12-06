@@ -1,1 +1,1 @@
-Reject new email addresses whose localparts collide after SnappyMail converts them to storage directory names.
+Reject new email addresses whose localparts collide after SnappyMail converts them to storage directory names. Public signup reports these conflicts with HTTP 409.

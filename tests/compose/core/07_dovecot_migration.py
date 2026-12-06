@@ -5,6 +5,7 @@ import sys
 import tempfile
 import types
 from unittest import TestCase, main
+import unittest.mock
 from unittest.mock import patch
 
 
@@ -130,6 +131,17 @@ class DovecotMigrationTests(TestCase):
             with patch.dict("os.environ", {"FULL_TEXT_SEARCH": "en", "FULL_TEXT_SEARCH_ATTACHMENTS": "true"}):
                 rebuild.wait_for_tika()
             request.assert_called_once()
+
+    def test_tika_failure_is_reported_until_recovery(self):
+        with tempfile.TemporaryDirectory() as directory:
+            marker = Path(directory) / ".index-rebuild-error"
+            successful = unittest.mock.MagicMock()
+            with patch.object(rebuild, "INDEX_ERROR", str(marker)):
+                with patch.dict("os.environ", {"FULL_TEXT_SEARCH": "en", "FULL_TEXT_SEARCH_ATTACHMENTS": "true"}):
+                    with patch.object(rebuild.urllib.request, "urlopen", side_effect=[rebuild.urllib.error.URLError("test"), successful]):
+                        with patch.object(rebuild.time, "sleep", side_effect=lambda _: self.assertTrue(marker.exists())):
+                            rebuild.wait_for_tika()
+            self.assertFalse(marker.exists())
 
     def test_quota_readiness_requires_successful_accounting(self):
         with tempfile.TemporaryDirectory() as directory:

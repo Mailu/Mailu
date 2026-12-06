@@ -15,6 +15,7 @@ from fts_settings import normalize_languages
 MARKER = "/mail/.fts-rebuild-pending"
 INDEX_MARKER = "/mail/.index-rebuild-pending"
 INDEX_READY = "/mail/.index-quota-ready"
+INDEX_ERROR = "/mail/.index-rebuild-error"
 FTS_PREPARED_MARKER = "/mail/.fts-rebuild-prepared"
 ADMIN_ADDRESS = os.environ.get("ADMIN_ADDRESS", "admin")
 REPORT_INTERVAL = 30
@@ -309,8 +310,14 @@ def wait_for_tika():
     while True:
         try:
             with urllib.request.urlopen(url, timeout=3):
+                try:
+                    os.unlink(INDEX_ERROR)
+                except FileNotFoundError:
+                    pass
                 return
         except (urllib.error.URLError, TimeoutError) as error:
+            with open(INDEX_ERROR, "w", encoding="ascii") as marker:
+                marker.write("tika unavailable\n")
             log(f"Waiting for Tika before indexing: {error}")
             time.sleep(5)
 

@@ -5,6 +5,10 @@ if [ ! -e /mail/.fts-rebuild-pending ] && [ ! -e /mail/.index-rebuild-pending ];
     echo 'Index rebuild complete'
     exit 0
 fi
+if [ -e /mail/.index-rebuild-error ]; then
+    echo 'Index rebuild is waiting for Tika'
+    exit 2
+fi
 status=$(supervisorctl status mail-index-rebuild 2>/dev/null || true)
 case "$status" in
     *' RUNNING '*) echo 'Index rebuild in progress'; exit 1 ;;

@@ -46,3 +46,5 @@ def test_index_status_distinguishes_complete_active_and_failed(tmp_path):
     (mail / ".fts-rebuild-pending").touch()
     assert run_script(tmp_path, "index-rebuild-status").returncode == 1
     assert run_script(tmp_path, "index-rebuild-status", "EXITED").returncode == 2
+    (mail / ".index-rebuild-error").touch()
+    assert run_script(tmp_path, "index-rebuild-status").returncode == 2

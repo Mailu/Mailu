@@ -19,5 +19,7 @@ spec.loader.exec_module(fts_settings)
         ("en, da", "en,da"), ("", "en"), (None, "en"),
     ],
 )
-def test_fts_languages_after_environment_coercion(raw, expected):
+def test_fts_languages_match_migration_and_startup(raw, expected):
+    # Migration reads the raw environment; startup reads the coerced value.
+    assert fts_settings.normalize_languages(raw) == expected
     assert fts_settings.normalize_languages(_coerce_value(raw)) == expected

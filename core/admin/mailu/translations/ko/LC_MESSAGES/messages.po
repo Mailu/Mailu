@@ -1,0 +1,2595 @@
+# Korean translations for Mailu.
+# Copyright (C) 2026 Mailu contributors
+# This file is distributed under the same license as the Mailu project.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Mailu\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 17:43+0300\n"
+"PO-Revision-Date: 2026-12-06 00:00+0000\n"
+"Last-Translator: \n"
+"Language: ko\n"
+"Language-Team: Korean\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: mailu/oauth2.py:43
+msgid "Read and manage mail with IMAP"
+msgstr "IMAP으로 메일 읽기 및 관리"
+
+#: mailu/oauth2.py:44
+msgid "Retrieve mail with POP3"
+msgstr "POP3로 메일 가져오기"
+
+#: mailu/oauth2.py:45
+msgid "Send mail with SMTP"
+msgstr "SMTP로 메일 보내기"
+
+#: mailu/oauth2.py:46
+msgid "Manage server-side mail filters with Sieve"
+msgstr "Sieve로 서버 측 메일 필터 관리"
+
+#: mailu/oauth2.py:48
+msgid "Allow this app to refresh access without asking you to sign in again"
+msgstr "다시 로그인하지 않아도 앱이 접근 토큰을 갱신하도록 허용"
+
+#: mailu/oauth2.py:60
+msgid "Allow access"
+msgstr "접근 허용"
+
+#: mailu/oauth2.py:61 mailu/ui/templates/confirm.html:16
+#: mailu/ui/templates/macros.html:122
+#: mailu/ui/templates/quarantine/confirm_delete.html:19
+#: mailu/ui/templates/quarantine/release.html:18
+msgid "Cancel"
+msgstr "취소"
+
+#: mailu/oauth2.py:345
+msgid "Choose at least one mail access scope."
+msgstr "메일 접근 범위를 하나 이상 선택하세요."
+
+#: mailu/passkeys.py:89
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask the domain"
+" administrator to allow its AAGUID."
+msgstr "이 인증 장치는 도메인의 AAGUID 정책에 따라 차단되었습니다. 도메인 관리자에게 해당 AAGUID를 허용해 달라고 요청하세요."
+
+#: mailu/passkeys.py:97
+msgid ""
+"This domain only allows device-bound passkeys, but this authenticator is "
+"synced, backed up, or reports a multi-device credential."
+msgstr ""
+"이 도메인은 기기에 귀속된 패스키만 허용합니다. 이 인증 장치의 패스키는 동기화되었거나 백업되었거나 여러 기기에서 사용할 수 있는 것으로 "
+"보고되었습니다."
+
+#: mailu/passkeys.py:103
+#, python-format
+msgid "This passkey does not meet the domain backup policy: %(reasons)s."
+msgstr "이 패스키는 도메인의 백업 정책을 충족하지 않습니다. 사유: %(reasons)s."
+
+#: mailu/passkeys.py:109
+msgid ""
+"the domain requires an attestation statement, but this authenticator "
+"provided none"
+msgstr "도메인에서 증명 정보를 요구하지만 이 인증 장치가 증명 정보를 제공하지 않았습니다"
+
+#: mailu/passkeys.py:111
+msgid ""
+"the domain denies attestation statements, but this authenticator provided"
+" one"
+msgstr "도메인에서 증명 정보를 허용하지 않지만 이 인증 장치가 증명 정보를 제공했습니다"
+
+#: mailu/passkeys.py:113
+#, python-format
+msgid "Attestation policy rejected this passkey: %(detail)s."
+msgstr "증명 정책에 따라 이 패스키가 거부되었습니다(사유: %(detail)s)."
+
+#: mailu/passkeys.py:218
+msgid ""
+"the domain requires a backup-eligible passkey, but this passkey is not "
+"backup-eligible"
+msgstr "도메인에서 백업 가능한 패스키를 요구하지만 이 패스키는 백업할 수 없습니다"
+
+#: mailu/passkeys.py:220
+msgid ""
+"the domain denies backup-eligible passkeys, but this passkey is backup-"
+"eligible"
+msgstr "도메인에서 백업 가능한 패스키를 허용하지 않지만 이 패스키는 백업할 수 있습니다"
+
+#: mailu/passkeys.py:222
+msgid ""
+"the domain requires a currently backed-up passkey, but this passkey is "
+"not backed up"
+msgstr "도메인에서 현재 백업된 패스키를 요구하지만 이 패스키는 백업되지 않았습니다"
+
+#: mailu/passkeys.py:224
+msgid ""
+"the domain denies currently backed-up passkeys, but this passkey is "
+"backed up"
+msgstr "도메인에서 현재 백업된 패스키를 허용하지 않지만 이 패스키는 백업되어 있습니다"
+
+#: mailu/sso/forms.py:6 mailu/ui/forms.py:224
+msgid "E-mail"
+msgstr "이메일"
+
+#: mailu/sso/forms.py:7 mailu/ui/forms.py:239 mailu/ui/forms.py:262
+#: mailu/ui/forms.py:269 mailu/ui/forms.py:363
+#: mailu/ui/templates/client.html:82 mailu/ui/templates/user/signup.html:30
+msgid "Password"
+msgstr "비밀번호"
+
+#: mailu/sso/forms.py:8
+msgid "After sign-in"
+msgstr "로그인 후 이동할 화면"
+
+#: mailu/sso/forms.py:8 mailu/ui/templates/sidebar.html:145
+#: mailu/ui/templates/user/settings.html:26
+msgid "Webmail"
+msgstr "웹메일"
+
+#: mailu/sso/forms.py:8
+msgid "Account settings"
+msgstr "계정 설정"
+
+#: mailu/sso/forms.py:10 mailu/sso/forms.py:12 mailu/sso/forms.py:13
+#: mailu/sso/templates/base_sso.html:7 mailu/sso/templates/base_sso.html:19
+#: mailu/sso/templates/login.html:4 mailu/sso/templates/sidebar_sso.html:50
+#: mailu/ui/templates/sidebar.html:196
+msgid "Sign in"
+msgstr "로그인"
+
+#: mailu/sso/forms.py:16 mailu/ui/forms.py:268
+msgid "Current password"
+msgstr "현재 비밀번호"
+
+#: mailu/sso/forms.py:17 mailu/sso/forms.py:24
+msgid "New password"
+msgstr "새 비밀번호"
+
+#: mailu/sso/forms.py:18 mailu/sso/forms.py:25
+msgid "New password (again)"
+msgstr "새 비밀번호 확인"
+
+#: mailu/sso/forms.py:20 mailu/sso/templates/base_sso.html:7
+#: mailu/sso/templates/base_sso.html:19
+msgid "Change password"
+msgstr "비밀번호 변경"
+
+#: mailu/sso/forms.py:29
+msgid "Set password"
+msgstr "비밀번호 설정"
+
+#: mailu/sso/templates/account_setup.html:3
+msgid "Set up your account"
+msgstr "계정 설정"
+
+#: mailu/sso/templates/account_setup.html:6
+msgid "Set up sign-in for"
+msgstr "로그인 설정 대상 계정:"
+
+#: mailu/sso/templates/account_setup.html:10
+#: mailu/sso/templates/pw_change.html:7
+#: mailu/ui/templates/user/passkey_create.html:14
+#: mailu/ui/templates/user/passkeys.html:62
+#: mailu/ui/templates/user/password.html:16
+msgid ""
+"Password changes and passkey creation are disabled for this user on the "
+"demo server. You can create other users to try these features."
+msgstr "데모 서버에서 이 사용자의 비밀번호 변경과 패스키 생성이 비활성화되어 있습니다. 다른 사용자 계정을 만들어 이 기능을 사용해 볼 수 있습니다."
+
+#: mailu/sso/templates/account_setup.html:15
+msgid "Set a password"
+msgstr "비밀번호 설정"
+
+#: mailu/sso/templates/account_setup.html:25
+msgid "Or set up a passkey"
+msgstr "또는 패스키 설정"
+
+#: mailu/sso/templates/account_setup.html:29
+msgid "A passkey is required for this account. Set one up to continue."
+msgstr "이 계정에는 패스키가 필요합니다. 계속하려면 패스키를 설정하세요."
+
+#: mailu/sso/templates/account_setup.html:36
+msgid "Passkey name"
+msgstr "패스키 이름"
+
+#: mailu/sso/templates/account_setup.html:37
+#: mailu/ui/templates/user/passkey_create.html:23
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "New passkey"
+msgstr "새 패스키"
+
+#: mailu/sso/templates/account_setup.html:39
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "Set up a passkey"
+msgstr "패스키 설정"
+
+#: mailu/sso/templates/account_setup.html:64
+msgid "This browser does not support passkey registration."
+msgstr "이 브라우저는 패스키 등록을 지원하지 않습니다."
+
+#: mailu/sso/templates/account_setup.html:88
+msgid "Passkey registration succeeded but no login redirect was returned."
+msgstr "패스키가 등록되었지만 로그인 후 이동할 주소가 반환되지 않았습니다."
+
+#: mailu/sso/templates/account_setup.html:91
+msgid ""
+"Passkey setup was cancelled or timed out. Start again and complete the "
+"prompt on your device."
+msgstr "패스키 설정이 취소되었거나 시간이 초과되었습니다. 다시 시작한 후 기기의 안내에 따라 설정을 완료하세요."
+
+#: mailu/sso/templates/account_setup.html:92
+msgid "Passkey registration failed."
+msgstr "패스키 등록에 실패했습니다."
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Show password"
+msgstr "비밀번호 표시"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copied"
+msgstr "복사되었습니다"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copy failed. Select and copy the text."
+msgstr "복사하지 못했습니다. 텍스트를 선택한 후 복사하세요."
+
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:9
+#: mailu/ui/templates/client.html:4 mailu/ui/templates/sidebar.html:90
+#: mailu/ui/templates/sidebar.html:153
+msgid "Client setup"
+msgstr "클라이언트 설정"
+
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:22
+#: mailu/ui/templates/sidebar.html:174
+msgid "Help"
+msgstr "도움말"
+
+#: mailu/sso/templates/base_sso.html:25 mailu/sso/templates/sidebar_sso.html:64
+#: mailu/ui/forms.py:242 mailu/ui/templates/sidebar.html:203
+#: mailu/ui/templates/user/signup.html:4
+#: mailu/ui/templates/user/signup_domain.html:4
+msgid "Sign up"
+msgstr "회원가입"
+
+#: mailu/sso/templates/base_sso.html:26 mailu/sso/templates/sidebar_sso.html:35
+#: mailu/ui/templates/domain/signup.html:4 mailu/ui/templates/sidebar.html:181
+msgid "Register a domain"
+msgstr "도메인 등록"
+
+#: mailu/sso/templates/base_sso.html:27 mailu/sso/templates/sidebar_sso.html:43
+#: mailu/ui/templates/sidebar.html:8 mailu/ui/templates/sidebar.html:189
+msgid "Sign out"
+msgstr "로그아웃"
+
+#: mailu/sso/templates/base_sso.html:30 mailu/ui/templates/base.html:39
+msgid "change language"
+msgstr "언어 변경"
+
+#: mailu/sso/templates/login.html:8
+msgid "or"
+msgstr "또는"
+
+#: mailu/sso/templates/login.html:9
+msgid "Use a passkey"
+msgstr "패스키 사용"
+
+#: mailu/sso/templates/login.html:71
+msgid ""
+"This server requires passkey sign-in. Use a supported browser or device; "
+"accounts without a passkey need an account setup link from an "
+"administrator."
+msgstr ""
+"이 서버에서는 패스키로 로그인해야 합니다. 지원되는 브라우저나 기기를 사용하세요. 패스키가 없는 계정은 관리자에게 계정 설정 링크를 "
+"받아야 합니다."
+
+#: mailu/sso/templates/login.html:79
+msgid "Waiting for passkey..."
+msgstr "패스키 인증 대기 중…"
+
+#: mailu/sso/templates/login.html:106
+msgid ""
+"This browser does not support passkey sign-in. Use a supported browser or"
+" device."
+msgstr "이 브라우저는 패스키 로그인을 지원하지 않습니다. 지원되는 브라우저나 기기를 사용하세요."
+
+#: mailu/sso/templates/login.html:107
+msgid ""
+"This browser does not support passkey sign-in. Use your email and "
+"password instead."
+msgstr "이 브라우저는 패스키 로그인을 지원하지 않습니다. 이메일과 비밀번호로 로그인하세요."
+
+#: mailu/sso/templates/login.html:129
+msgid "No passkey was selected. Try again."
+msgstr "패스키를 선택하지 않았습니다. 다시 시도하세요."
+
+#: mailu/sso/templates/login.html:130
+msgid "No passkey was selected. Try again or sign in with your password."
+msgstr "패스키를 선택하지 않았습니다. 다시 시도하거나 비밀번호로 로그인하세요."
+
+#: mailu/sso/templates/login.html:136 mailu/sso/templates/login.html:179
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again."
+msgstr "패스키를 선택하지 않았거나, 사용할 수 없거나, 요청 시간이 초과되었습니다. 다시 시도하세요."
+
+#: mailu/sso/templates/login.html:137 mailu/sso/templates/login.html:180
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again, or sign in with your email and password."
+msgstr "패스키를 선택하지 않았거나, 사용할 수 없거나, 요청 시간이 초과되었습니다. 다시 시도하거나 이메일과 비밀번호로 로그인하세요."
+
+#: mailu/sso/templates/login.html:139 mailu/sso/templates/login.html:182
+msgid ""
+"Passkey sign-in is blocked for this site. Check that you are using the "
+"configured Mailu hostname over HTTPS."
+msgstr "이 사이트의 패스키 로그인이 차단되어 있습니다. 설정된 Mailu 호스트 이름으로 HTTPS를 통해 접속하고 있는지 확인하세요."
+
+#: mailu/sso/templates/login.html:142 mailu/sso/templates/login.html:185
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or device."
+msgstr "이 브라우저나 기기는 패스키 로그인을 지원하지 않습니다. 지원되는 브라우저나 기기를 사용하세요."
+
+#: mailu/sso/templates/login.html:143 mailu/sso/templates/login.html:186
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or sign in with your password."
+msgstr "이 브라우저나 기기는 패스키 로그인을 지원하지 않습니다. 지원되는 브라우저를 사용하거나 비밀번호로 로그인하세요."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again."
+msgstr "패스키 로그인에 실패했습니다. 다시 시도하세요."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again or use your password."
+msgstr "패스키 로그인에 실패했습니다. 다시 시도하거나 비밀번호로 로그인하세요."
+
+#: mailu/sso/templates/login.html:188
+msgid "Passkey autofill sign-in failed. Select “Use a passkey” to try again."
+msgstr "패스키 자동 완성을 통한 로그인에 실패했습니다. 다시 시도하려면 “패스키 사용”을 선택하세요."
+
+#: mailu/sso/templates/pw_change.html:18
+msgid "Set up a passkey instead"
+msgstr "대신 패스키 설정"
+
+#: mailu/sso/templates/sidebar_sso.html:4 mailu/ui/templates/sidebar.html:140
+msgid "Go to"
+msgstr "바로 가기"
+
+#: mailu/sso/templates/sidebar_sso.html:16 mailu/ui/templates/sidebar.html:168
+msgid "Website"
+msgstr "웹사이트"
+
+#: mailu/sso/templates/oauth2/authorize.html:4
+msgid "Authorize mail access"
+msgstr "메일 접근 승인"
+
+#: mailu/sso/templates/oauth2/authorize.html:8
+#, python-format
+msgid ""
+"%(sitename)s is asking you to allow the mail application identified by "
+"public client ID <code>mailu</code> to access the mailbox for %(email)s."
+msgstr ""
+"%(sitename)s에서 공개 클라이언트 ID가 <code>mailu</code>인 메일 앱이 %(email)s의 메일함에 접근하도록 "
+"허용해 달라고 요청합니다."
+
+#: mailu/sso/templates/oauth2/authorize.html:9
+msgid ""
+"This public client ID does not verify the name or identity of the "
+"application requesting access."
+msgstr "이 공개 클라이언트 ID로는 접근을 요청하는 앱의 이름이나 신원을 확인할 수 없습니다."
+
+#: mailu/sso/templates/oauth2/authorize.html:13
+msgid "Choose what this app can access"
+msgstr "이 앱의 접근 범위 선택"
+
+#: mailu/sso/templates/oauth2/authorize.html:14
+msgid "Mail access scopes"
+msgstr "메일 접근 범위"
+
+#: mailu/sso/templates/oauth2/authorize.html:24
+msgid ""
+"Offline access lets the app refresh its access token without asking you "
+"to sign in again. If you turn it off, you will need to authorize the app "
+"again after the access token expires."
+msgstr ""
+"오프라인 접근을 허용하면 다시 로그인하지 않아도 앱이 접근 토큰을 갱신할 수 있습니다. 이 기능을 끄면 접근 토큰이 만료된 후 앱을 다시"
+" 승인해야 합니다."
+
+#: mailu/sso/views/base.py:41
+msgid ""
+"After signing in, you will be redirected to approve this mail app’s "
+"requested access."
+msgstr "로그인 후 이 메일 앱이 요청한 접근 권한을 승인하는 페이지로 이동합니다."
+
+#: mailu/sso/views/base.py:70
+msgid "Too many attempts from your IP (rate-limit)"
+msgstr "현재 IP에서 너무 많이 시도했습니다(요청 횟수 제한)."
+
+#: mailu/sso/views/base.py:73
+msgid "Too many attempts for this user (rate-limit)"
+msgstr "이 사용자 계정에 대한 시도가 너무 많습니다(요청 횟수 제한)."
+
+#: mailu/sso/views/base.py:82
+#, python-brace-format
+msgid ""
+"For phishing-resistant sign-in, use a passkey next time. <a "
+"href=\"{}\">Manage passkeys</a>."
+msgstr "피싱 공격에 강한 인증 방식으로 로그인하려면 다음부터 패스키를 사용하세요. <a href=\"{}\">패스키 관리</a>."
+
+#: mailu/sso/views/base.py:108
+msgid "This account uses passkeys. Select “Use a passkey” to sign in."
+msgstr "이 계정은 패스키를 사용합니다. 로그인하려면 “패스키 사용”을 선택하세요."
+
+#: mailu/sso/views/base.py:111
+msgid "Wrong e-mail or password"
+msgstr "이메일 또는 비밀번호가 올바르지 않습니다."
+
+#: mailu/sso/views/base.py:123 mailu/ui/views/users.py:211
+msgid "Password sign-in is disabled because passkeys are required."
+msgstr "패스키가 필수이므로 비밀번호 로그인이 비활성화되어 있습니다."
+
+#: mailu/sso/views/base.py:135
+msgid "The new password can't be the same as the old password"
+msgstr "새 비밀번호는 기존 비밀번호와 달라야 합니다."
+
+#: mailu/sso/views/base.py:138
+msgid "The new passwords don't match"
+msgstr "새 비밀번호가 서로 일치하지 않습니다."
+
+#: mailu/sso/views/base.py:149
+msgid "The current password is incorrect!"
+msgstr "현재 비밀번호가 올바르지 않습니다!"
+
+#: mailu/sso/views/passkeys.py:137
+msgid ""
+"That email address is no longer available. Start signup again with a "
+"different address."
+msgstr "해당 이메일 주소는 더 이상 사용할 수 없습니다. 다른 주소로 회원가입을 다시 시작하세요."
+
+#: mailu/sso/views/passkeys.py:197
+msgid "Your account is ready. You can now sign in with your passkey."
+msgstr "계정 설정이 완료되었습니다. 이제 패스키로 로그인할 수 있습니다."
+
+#: mailu/sso/views/passkeys.py:253
+msgid "Passkey added. You can now sign in."
+msgstr "패스키가 추가되었습니다. 이제 로그인할 수 있습니다."
+
+#: mailu/sso/views/passkeys.py:271 mailu/ui/forms.py:19
+msgid "Passwords should not start or end with whitespaces"
+msgstr "비밀번호의 앞뒤에는 공백을 넣을 수 없습니다."
+
+#: mailu/sso/views/passkeys.py:283
+msgid "Password set. You can now sign in."
+msgstr "비밀번호가 설정되었습니다. 이제 로그인할 수 있습니다."
+
+#: mailu/sso/views/passkeys.py:370
+msgid ""
+"This passkey is not available for an enabled account. Check the email "
+"address and choose a passkey registered to that account."
+msgstr "이 패스키를 사용할 수 있는 활성 계정이 없습니다. 이메일 주소를 확인하고 해당 계정에 등록된 패스키를 선택하세요."
+
+#: mailu/sso/views/passkeys.py:383
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask your "
+"domain administrator to allow this authenticator."
+msgstr "이 인증 장치는 도메인의 AAGUID 정책에 따라 차단되었습니다. 도메인 관리자에게 이 인증 장치를 허용해 달라고 요청하세요."
+
+#: mailu/sso/views/passkeys.py:412
+msgid ""
+"This domain requires user verification. Retry and complete PIN, "
+"biometric, or device verification on your passkey."
+msgstr "이 도메인에서는 사용자 본인 확인이 필요합니다. 다시 시도한 후 PIN 입력, 생체 인식 또는 기기 인증으로 본인 확인을 완료하세요."
+
+#: mailu/sso/views/passkeys.py:417 mailu/sso/views/passkeys.py:449
+msgid ""
+"This domain requires the passkey signature counter to increase, but it "
+"did not. Use another passkey or ask your domain administrator to change "
+"this requirement."
+msgstr ""
+"이 도메인에서는 패스키 서명 카운터가 증가해야 하지만 증가하지 않았습니다. 다른 패스키를 사용하거나 도메인 관리자에게 이 요구 사항을 "
+"변경해 달라고 요청하세요."
+
+#: mailu/sso/views/passkeys.py:422
+msgid ""
+"The passkey response could not be verified. Its signature, site, or sign-"
+"in challenge did not match; check the Mailu hostname and try again."
+msgstr ""
+"패스키 응답을 검증하지 못했습니다. 서명, 사이트 또는 로그인 인증 요청이 일치하지 않습니다. Mailu 호스트 이름을 확인하고 다시 "
+"시도하세요."
+
+#: mailu/sso/views/passkeys.py:437
+#, python-format
+msgid ""
+"This passkey does not meet the domain backup policy: %(reasons)s. Change "
+"the backup eligibility or backup state policy, or use a passkey that "
+"meets it."
+msgstr ""
+"이 패스키는 도메인의 백업 정책을 충족하지 않습니다. 사유: %(reasons)s. 백업 가능 여부 또는 백업 상태 정책을 변경하거나 정책을 "
+"충족하는 패스키를 사용하세요."
+
+#: mailu/sso/views/passkeys.py:466
+msgid ""
+"This domain only allows device-bound passkeys. This passkey is synced, "
+"backed up, or reported as a multi-device credential; use a device-bound "
+"passkey or ask your domain administrator to change this requirement."
+msgstr ""
+"이 도메인은 기기에 귀속된 패스키만 허용합니다. 이 패스키는 동기화되었거나 백업되었거나 여러 기기에서 사용하는 인증 정보로 "
+"보고되었습니다. 기기에 귀속된 패스키를 사용하거나 도메인 관리자에게 이 요구 사항을 변경해 달라고 요청하세요."
+
+#: mailu/ui/forms.py:24 mailu/ui/forms.py:42 mailu/ui/forms.py:45
+msgid "Invalid email address."
+msgstr "올바르지 않은 이메일 주소입니다."
+
+#: mailu/ui/forms.py:55
+msgid "Invalid list of folders."
+msgstr "올바르지 않은 폴더 목록입니다."
+
+#: mailu/ui/forms.py:64
+msgid "Confirm"
+msgstr "확인"
+
+#: mailu/ui/forms.py:69
+msgid "Trusted ARC signer domains"
+msgstr "신뢰하는 ARC 서명자 도메인"
+
+#: mailu/ui/forms.py:70
+msgid "Greylist whitelist IPs and CIDRs"
+msgstr "그레이리스트 적용 제외 IP 및 CIDR"
+
+#: mailu/ui/forms.py:71
+msgid "Greylist whitelist domains"
+msgstr "그레이리스트 적용 제외 도메인"
+
+#: mailu/ui/forms.py:72
+msgid "URL patterns to reject"
+msgstr "거부할 URL 패턴"
+
+#: mailu/ui/forms.py:73
+msgid "Blacklisted sender domains"
+msgstr "차단할 발신자 도메인"
+
+#: mailu/ui/forms.py:74
+msgid "Whitelisted sender domains"
+msgstr "허용할 발신자 도메인"
+
+#: mailu/ui/forms.py:75
+msgid "URL redirector domains"
+msgstr "URL 리디렉터 도메인"
+
+#: mailu/ui/forms.py:76
+msgid "Enable quarantine summary emails"
+msgstr "격리 메일 요약 이메일 사용"
+
+#: mailu/ui/forms.py:77
+msgid "Summary frequency"
+msgstr "요약 이메일 발송 주기"
+
+#: mailu/ui/forms.py:78
+msgid "Every day"
+msgstr "매일"
+
+#: mailu/ui/forms.py:79
+msgid "Every week"
+msgstr "매주"
+
+#: mailu/ui/forms.py:80
+msgid "Every month"
+msgstr "매월"
+
+#: mailu/ui/forms.py:82
+msgid "Summary email subject"
+msgstr "요약 이메일 제목"
+
+#: mailu/ui/forms.py:84 mailu/ui/forms.py:373
+msgid "Enter a subject on one line."
+msgstr "제목을 한 줄로 입력하세요."
+
+#: mailu/ui/forms.py:86
+msgid "Summary email template (HTML)"
+msgstr "요약 이메일 템플릿(HTML)"
+
+#: mailu/ui/forms.py:89
+msgid "Send me a test"
+msgstr "나에게 테스트 이메일 보내기"
+
+#: mailu/ui/forms.py:90
+msgid "Save spam settings"
+msgstr "스팸 설정 저장"
+
+#: mailu/ui/forms.py:98 mailu/ui/forms.py:202
+#: mailu/ui/templates/domain/details.html:20
+#: mailu/ui/templates/domain/list.html:19 mailu/ui/templates/relay/list.html:18
+msgid "Domain name"
+msgstr "도메인 이름"
+
+#: mailu/ui/forms.py:99
+msgid "Maximum user count"
+msgstr "최대 사용자 수"
+
+#: mailu/ui/forms.py:100
+msgid "Maximum alias count"
+msgstr "최대 별칭 수"
+
+#: mailu/ui/forms.py:101
+msgid "Maximum user quota"
+msgstr "사용자별 최대 할당량"
+
+#: mailu/ui/forms.py:102
+msgid "Maximum domain storage"
+msgstr "도메인 최대 저장 용량"
+
+#: mailu/ui/forms.py:103 mailu/ui/templates/domain/list.html:24
+msgid "Enable sign-up"
+msgstr "회원가입 허용"
+
+#: mailu/ui/forms.py:104
+msgid "Enable Global Anonymous Email Service"
+msgstr "전역 익명 이메일 서비스 사용"
+
+#: mailu/ui/forms.py:105 mailu/ui/forms.py:152
+msgid "Require all users to enroll a passkey"
+msgstr "모든 사용자의 패스키 등록 필수"
+
+#: mailu/ui/forms.py:106 mailu/ui/forms.py:153
+msgid "Enforce AAGUID restrictions"
+msgstr "AAGUID 제한 적용"
+
+#: mailu/ui/forms.py:107 mailu/ui/forms.py:154
+msgid "AAGUID list behavior"
+msgstr "AAGUID 목록 적용 방식"
+
+#: mailu/ui/forms.py:108 mailu/ui/forms.py:155
+msgid "Allow only listed AAGUIDs"
+msgstr "목록에 있는 AAGUID만 허용"
+
+#: mailu/ui/forms.py:109 mailu/ui/forms.py:156
+msgid "Block listed AAGUIDs"
+msgstr "목록에 있는 AAGUID 차단"
+
+#: mailu/ui/forms.py:111 mailu/ui/forms.py:158
+msgid "AAGUIDs (one UUID per line)"
+msgstr "AAGUID(한 줄에 UUID 하나씩)"
+
+#: mailu/ui/forms.py:112 mailu/ui/forms.py:159
+msgid "Require user verification (PIN or biometrics)"
+msgstr "사용자 본인 확인 필수(PIN 또는 생체 인식)"
+
+#: mailu/ui/forms.py:113 mailu/ui/forms.py:160
+msgid "Backup eligibility policy"
+msgstr "백업 가능 여부 정책"
+
+#: mailu/ui/forms.py:114 mailu/ui/forms.py:119 mailu/ui/forms.py:125
+#: mailu/ui/forms.py:161 mailu/ui/forms.py:166 mailu/ui/forms.py:172
+msgid "Optional"
+msgstr "선택 사항"
+
+#: mailu/ui/forms.py:115 mailu/ui/forms.py:162
+msgid "Require backup-eligible passkeys"
+msgstr "백업 가능한 패스키 필수"
+
+#: mailu/ui/forms.py:116 mailu/ui/forms.py:163
+msgid "Deny backup-eligible passkeys"
+msgstr "백업 가능한 패스키 거부"
+
+#: mailu/ui/forms.py:118 mailu/ui/forms.py:165
+msgid "Backup state policy"
+msgstr "백업 상태 정책"
+
+#: mailu/ui/forms.py:120 mailu/ui/forms.py:167
+msgid "Require passkeys to be currently backed up"
+msgstr "현재 백업된 상태인 패스키 필수"
+
+#: mailu/ui/forms.py:121 mailu/ui/forms.py:168
+msgid "Deny currently backed-up passkeys"
+msgstr "현재 백업된 상태인 패스키 거부"
+
+#: mailu/ui/forms.py:123 mailu/ui/forms.py:170
+msgid "Require signature counter to increase at every login"
+msgstr "로그인할 때마다 서명 카운터 증가 필수"
+
+#: mailu/ui/forms.py:124 mailu/ui/forms.py:171
+msgid "Authenticator attestation policy"
+msgstr "인증 장치 증명 정책"
+
+#: mailu/ui/forms.py:126 mailu/ui/forms.py:173
+msgid "Require an attestation statement"
+msgstr "증명 정보 필수"
+
+#: mailu/ui/forms.py:127 mailu/ui/forms.py:174
+msgid "Deny an attestation statement"
+msgstr "증명 정보 거부"
+
+#: mailu/ui/forms.py:129 mailu/ui/forms.py:176
+msgid "Only allow device-bound passkeys"
+msgstr "기기에 귀속된 패스키만 허용"
+
+#: mailu/ui/forms.py:131 mailu/ui/forms.py:177
+msgid "Resident passkey preference"
+msgstr "상주 패스키 사용 선호도"
+
+#: mailu/ui/forms.py:132 mailu/ui/forms.py:178
+msgid "Discouraged"
+msgstr "권장하지 않음"
+
+#: mailu/ui/forms.py:133 mailu/ui/forms.py:179
+msgid "Preferred"
+msgstr "가능하면 사용"
+
+#: mailu/ui/forms.py:134 mailu/ui/forms.py:180
+msgid "Required"
+msgstr "필수"
+
+#: mailu/ui/forms.py:137 mailu/ui/forms.py:219 mailu/ui/forms.py:230
+#: mailu/ui/forms.py:309 mailu/ui/forms.py:329
+#: mailu/ui/templates/alias/list.html:22
+#: mailu/ui/templates/domain/details.html:23
+#: mailu/ui/templates/domain/list.html:23 mailu/ui/templates/relay/list.html:20
+#: mailu/ui/templates/token/list.html:26 mailu/ui/templates/user/list.html:25
+msgid "Comment"
+msgstr "설명"
+
+#: mailu/ui/forms.py:138 mailu/ui/forms.py:182 mailu/ui/forms.py:213
+#: mailu/ui/forms.py:220 mailu/ui/forms.py:234 mailu/ui/forms.py:330
+msgid "Save"
+msgstr "저장"
+
+#: mailu/ui/forms.py:198
+msgid "Enter valid AAGUID UUIDs, one per line."
+msgstr "올바른 AAGUID UUID를 한 줄에 하나씩 입력하세요."
+
+#: mailu/ui/forms.py:203
+msgid "Initial admin"
+msgstr "초기 관리자"
+
+#: mailu/ui/forms.py:204
+msgid "Admin password"
+msgstr "관리자 비밀번호"
+
+#: mailu/ui/forms.py:205 mailu/ui/forms.py:240
+msgid "Confirm password"
+msgstr "비밀번호 확인"
+
+#: mailu/ui/forms.py:208
+msgid "Create"
+msgstr "생성"
+
+#: mailu/ui/forms.py:212
+msgid "Alternative name"
+msgstr "대체 이름"
+
+#: mailu/ui/forms.py:217
+msgid "Relayed domain name"
+msgstr "중계 도메인 이름"
+
+#: mailu/ui/forms.py:218 mailu/ui/templates/relay/list.html:19
+msgid "Remote host"
+msgstr "원격 호스트"
+
+#: mailu/ui/forms.py:225 mailu/ui/templates/domain/list.html:22
+#: mailu/ui/templates/user/list.html:24
+#: mailu/ui/templates/user/signup_domain.html:17
+msgid "Quota"
+msgstr "할당량"
+
+#: mailu/ui/forms.py:226
+msgid "Allow IMAP access"
+msgstr "IMAP 접근 허용"
+
+#: mailu/ui/forms.py:227
+msgid "Allow POP3 access"
+msgstr "POP3 접근 허용"
+
+#: mailu/ui/forms.py:228
+msgid "Allow the user to spoof the sender (send email as anyone)"
+msgstr "발신자 주소 위조 허용(임의의 주소를 발신자로 사용)"
+
+#: mailu/ui/forms.py:229 mailu/ui/forms.py:249
+#: mailu/ui/templates/user/settings.html:21
+msgid "Displayed name"
+msgstr "표시 이름"
+
+#: mailu/ui/forms.py:231
+msgid "Enabled"
+msgstr "활성화"
+
+#: mailu/ui/forms.py:232
+msgid "Force password change at next login"
+msgstr "다음 로그인 시 비밀번호 변경 필수"
+
+#: mailu/ui/forms.py:233
+msgid "Require passkey"
+msgstr "패스키 필수"
+
+#: mailu/ui/forms.py:238
+msgid "Email address"
+msgstr "이메일 주소"
+
+#: mailu/ui/forms.py:248
+msgid "Preferred webmail"
+msgstr "선호하는 웹메일"
+
+#: mailu/ui/forms.py:250
+msgid "OpenPGP public key"
+msgstr "OpenPGP 공개 키"
+
+#: mailu/ui/forms.py:251
+msgid "Publish OpenPGP key"
+msgstr "OpenPGP 키 공개"
+
+#: mailu/ui/forms.py:252
+msgid "Enable spam filter"
+msgstr "스팸 필터 사용"
+
+#: mailu/ui/forms.py:253
+msgid "Enable marking spam mails as read"
+msgstr "스팸 메일을 읽음으로 표시"
+
+#: mailu/ui/forms.py:254
+msgid "Spam filter tolerance"
+msgstr "스팸 판정 임계값"
+
+#: mailu/ui/forms.py:255
+msgid "Enable forwarding"
+msgstr "자동 전달 사용"
+
+#: mailu/ui/forms.py:256
+msgid "Keep a copy of the emails"
+msgstr "이메일 사본 보관"
+
+#: mailu/ui/forms.py:257 mailu/ui/forms.py:328
+#: mailu/ui/templates/alias/anonaliases.html:29
+#: mailu/ui/templates/alias/list.html:21
+msgid "Destination"
+msgstr "전달 대상"
+
+#: mailu/ui/forms.py:258
+msgid "Save settings"
+msgstr "설정 저장"
+
+#: mailu/ui/forms.py:263 mailu/ui/forms.py:270
+msgid "Password check"
+msgstr "비밀번호 확인"
+
+#: mailu/ui/forms.py:265 mailu/ui/forms.py:272
+#: mailu/ui/templates/sidebar.html:44
+msgid "Update password"
+msgstr "비밀번호 변경"
+
+#: mailu/ui/forms.py:275
+msgid "Enable automatic reply"
+msgstr "자동 응답 사용"
+
+#: mailu/ui/forms.py:276
+msgid "Reply subject"
+msgstr "응답 제목"
+
+#: mailu/ui/forms.py:277
+msgid "Message"
+msgstr "메시지"
+
+#: mailu/ui/forms.py:279 mailu/ui/templates/user/reply.html:15
+msgid "When to reply"
+msgstr "응답 시기"
+
+#: mailu/ui/forms.py:279
+msgid "On selected dates"
+msgstr "지정한 기간"
+
+#: mailu/ui/forms.py:279
+msgid "Until I turn it off"
+msgstr "직접 끌 때까지"
+
+#: mailu/ui/forms.py:280
+msgid "First day away"
+msgstr "부재 시작일"
+
+#: mailu/ui/forms.py:281
+msgid "Last day away"
+msgstr "부재 종료일"
+
+#: mailu/ui/forms.py:282
+msgid "Save automatic reply"
+msgstr "자동 응답 저장"
+
+#: mailu/ui/forms.py:296
+msgid "Choose both the first and last day away."
+msgstr "부재 시작일과 종료일을 모두 선택하세요."
+
+#: mailu/ui/forms.py:299
+msgid "The last day away must be on or after the first day."
+msgstr "부재 종료일은 시작일보다 빠를 수 없습니다."
+
+#: mailu/ui/forms.py:306
+msgid "Authentication token (shown once)"
+msgstr "인증 토큰(한 번만 표시)"
+
+#: mailu/ui/forms.py:311 mailu/ui/templates/token/list.html:27
+msgid "Authorized IP"
+msgstr "허용된 IP"
+
+#: mailu/ui/forms.py:313
+msgid "Create and activate token"
+msgstr "토큰 생성 및 활성화"
+
+#: mailu/ui/forms.py:325 mailu/ui/templates/alias/anonaliases.html:27
+msgid "Alias"
+msgstr "별칭"
+
+#: mailu/ui/forms.py:327
+msgid "Use SQL LIKE Syntax (e.g. for catch-all aliases)"
+msgstr "SQL LIKE 구문 사용(예: 모든 주소를 수신하는 별칭)"
+
+#: mailu/ui/forms.py:334 mailu/ui/forms.py:339 mailu/ui/forms.py:344
+msgid "Accounts"
+msgstr "계정"
+
+#: mailu/ui/forms.py:335 mailu/ui/forms.py:340 mailu/ui/forms.py:368
+msgid "Submit"
+msgstr "제출"
+
+#: mailu/ui/forms.py:345 mailu/ui/templates/manager/access_create.html:18
+#: mailu/ui/templates/manager/access_list.html:12
+msgid "Grant access"
+msgstr "접근 권한 부여"
+
+#: mailu/ui/forms.py:349 mailu/ui/templates/alias/anonaliases.html:28
+#: mailu/ui/templates/user/signup_domain.html:15
+msgid "Domain"
+msgstr "도메인"
+
+#: mailu/ui/forms.py:350
+msgid "Hostname (optional)"
+msgstr "호스트 이름(선택 사항)"
+
+#: mailu/ui/forms.py:351
+msgid "Note (optional)"
+msgstr "메모(선택 사항)"
+
+#: mailu/ui/forms.py:352 mailu/ui/templates/alias/anonaliases.html:13
+msgid "Generate alias"
+msgstr "별칭 생성"
+
+#: mailu/ui/forms.py:356
+msgid "Protocol"
+msgstr "프로토콜"
+
+#: mailu/ui/forms.py:359
+msgid "Hostname or IP"
+msgstr "호스트 이름 또는 IP"
+
+#: mailu/ui/forms.py:360 mailu/ui/templates/client.html:24
+#: mailu/ui/templates/client.html:49
+msgid "TCP port"
+msgstr "TCP 포트"
+
+#: mailu/ui/forms.py:361
+msgid "Enable TLS"
+msgstr "TLS 사용"
+
+#: mailu/ui/forms.py:362 mailu/ui/templates/client.html:32
+#: mailu/ui/templates/client.html:57 mailu/ui/templates/client.html:78
+#: mailu/ui/templates/fetch/list.html:21
+msgid "Username"
+msgstr "사용자 이름"
+
+#: mailu/ui/forms.py:364
+msgid "Keep emails on the server"
+msgstr "서버에 이메일 보관"
+
+#: mailu/ui/forms.py:365
+msgid "Rescan emails locally"
+msgstr "로컬에서 이메일 다시 검사"
+
+#: mailu/ui/forms.py:366
+msgid "Keep original metadata"
+msgstr "원본 메타데이터 유지"
+
+#: mailu/ui/forms.py:367
+msgid "Folders to fetch on the server"
+msgstr "서버에서 가져올 폴더"
+
+#: mailu/ui/forms.py:372
+msgid "Announcement subject"
+msgstr "공지 제목"
+
+#: mailu/ui/forms.py:374
+msgid "Announcement body"
+msgstr "공지 본문"
+
+#: mailu/ui/forms.py:376
+msgid "Send"
+msgstr "보내기"
+
+#: mailu/ui/user_picker.py:37
+msgid "Already has access"
+msgstr "이미 접근 권한이 있습니다"
+
+#: mailu/ui/user_picker.py:69
+msgid "Search by email or name; select one or more accounts"
+msgstr "이메일 또는 이름으로 검색한 후 계정을 하나 이상 선택하세요"
+
+#: mailu/ui/user_picker.py:70
+msgid "No matching accounts"
+msgstr "일치하는 계정이 없습니다"
+
+#: mailu/ui/templates/alias/create.html:21 mailu/ui/user_picker.py:71
+msgid "Searching…"
+msgstr "검색 중…"
+
+#: mailu/ui/user_picker.py:72
+msgid "Could not load accounts. Try searching again."
+msgstr "계정을 불러오지 못했습니다. 다시 검색하세요."
+
+#: mailu/ui/user_picker.py:73
+msgid "More than 50 matches. Keep typing to narrow the search."
+msgstr "검색 결과가 50개를 초과합니다. 검색어를 더 입력해 범위를 좁히세요."
+
+#: mailu/ui/user_picker.py:74
+msgid "_COUNT_ accounts selected"
+msgstr "계정 _COUNT_개 선택됨"
+
+#: mailu/ui/user_picker.py:84
+msgid "Some selected accounts are unavailable or outside your permissions."
+msgstr "선택한 계정 중 일부를 사용할 수 없거나 해당 계정에 접근할 권한이 없습니다."
+
+#: mailu/ui/templates/announcement.html:2 mailu/ui/templates/sidebar.html:116
+msgid "Announcement"
+msgstr "공지"
+
+#: mailu/ui/templates/announcement.html:3
+msgid "Send an email to all mailboxes"
+msgstr "모든 메일함에 이메일 보내기"
+
+#: mailu/ui/templates/announcement.html:5
+msgid ""
+"Delivery failed for these mailboxes. Preview again to retry only these "
+"recipients."
+msgstr "다음 메일함으로 전달하지 못했습니다. 해당 수신자에게만 다시 보내려면 미리보기를 다시 생성하세요."
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Review announcement"
+msgstr "공지 검토"
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Compose announcement"
+msgstr "공지 작성"
+
+#: mailu/ui/templates/announcement.html:13
+#: mailu/ui/templates/quarantine/detail.html:7
+msgid "From"
+msgstr "보내는 사람"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "To"
+msgstr "받는 사람"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "Failed deliveries only"
+msgstr "전달에 실패한 수신자만"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "All mailboxes"
+msgstr "모든 메일함"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "recipients"
+msgstr "명"
+
+#: mailu/ui/templates/announcement.html:18
+msgid "Plain-text version"
+msgstr "일반 텍스트 버전"
+
+#: mailu/ui/templates/announcement.html:22
+msgid "Confirm to send this message to the recipients shown above."
+msgstr "위에 표시된 수신자에게 이 메시지를 보내려면 확인하세요."
+
+#: mailu/ui/templates/announcement.html:26
+msgid ""
+"Send a test copy to yourself to check how the message appears in your "
+"mail client."
+msgstr "메일 클라이언트에서 메시지가 어떻게 표시되는지 확인하려면 본인에게 테스트 메일을 보내세요."
+
+#: mailu/ui/templates/announcement.html:31
+msgid "Send announcement"
+msgstr "공지 보내기"
+
+#: mailu/ui/templates/announcement.html:32
+#: mailu/ui/templates/user/reply.html:39
+msgid "Back to editing"
+msgstr "편집으로 돌아가기"
+
+#: mailu/ui/templates/announcement.html:34
+#: mailu/ui/templates/user/reply.html:34
+msgid "Preview"
+msgstr "미리보기"
+
+#: mailu/ui/templates/announcement.html:35
+msgid "Send me a test email"
+msgstr "나에게 테스트 이메일 보내기"
+
+#: mailu/ui/templates/antispam.html:4 mailu/ui/templates/sidebar.html:134
+#: mailu/ui/templates/user/settings.html:41
+msgid "Antispam"
+msgstr "스팸 방지"
+
+#: mailu/ui/templates/antispam.html:8 mailu/ui/templates/antispam.html:12
+msgid "RSPAMD status page"
+msgstr "RSPAMD 상태 페이지"
+
+#: mailu/ui/templates/base.html:8
+msgid "Admin page for"
+msgstr "관리 페이지:"
+
+#: mailu/ui/templates/base.html:21
+msgid "toggle sidebar"
+msgstr "사이드바 열기/닫기"
+
+#: mailu/ui/templates/base.html:76
+msgid "You are managing another account:"
+msgstr "다른 계정을 관리하고 있습니다:"
+
+#: mailu/ui/templates/client.html:8
+msgid "configure your email client"
+msgstr "이메일 클라이언트 설정"
+
+#: mailu/ui/templates/client.html:13
+msgid ""
+"Create a separate authentication token for each email app or device. "
+"Enter the token in the app's password field for both incoming (IMAP) and "
+"outgoing (SMTP) mail, and let the app remember it."
+msgstr ""
+"이메일 앱이나 기기마다 별도의 인증 토큰을 만드세요. 받는 메일(IMAP)과 보내는 메일(SMTP)의 비밀번호 입력란에 토큰을 입력하고 "
+"앱에 저장하세요."
+
+#: mailu/ui/templates/client.html:14 mailu/ui/templates/token/create.html:4
+#: mailu/ui/templates/user/settings.html:15
+msgid "Create an authentication token"
+msgstr "인증 토큰 생성"
+
+#: mailu/ui/templates/client.html:15
+msgid "Download Thunderbird OAuth2 add-on (.xpi)"
+msgstr "Thunderbird OAuth2 부가 기능 다운로드(.xpi)"
+
+#: mailu/ui/templates/client.html:17
+msgid "Incoming mail"
+msgstr "받는 메일"
+
+#: mailu/ui/templates/client.html:20 mailu/ui/templates/client.html:45
+msgid "Mail protocol"
+msgstr "메일 프로토콜"
+
+#: mailu/ui/templates/client.html:28 mailu/ui/templates/client.html:53
+msgid "Server name"
+msgstr "서버 이름"
+
+#: mailu/ui/templates/client.html:36 mailu/ui/templates/client.html:61
+msgid "Authentication token"
+msgstr "인증 토큰"
+
+#: mailu/ui/templates/client.html:42
+msgid "Outgoing mail"
+msgstr "보내는 메일"
+
+#: mailu/ui/templates/client.html:67 mailu/ui/templates/sidebar.html:161
+msgid "Contacts and calendars"
+msgstr "연락처 및 캘린더"
+
+#: mailu/ui/templates/client.html:70
+msgid "Protocols"
+msgstr "프로토콜"
+
+#: mailu/ui/templates/client.html:74
+msgid "Server URL"
+msgstr "서버 URL"
+
+#: mailu/ui/templates/client.html:83
+msgid "Use an authentication token for this device."
+msgstr "이 기기용 인증 토큰을 사용하세요."
+
+#: mailu/ui/templates/client.html:87
+msgid "Manage contacts and calendars"
+msgstr "연락처 및 캘린더 관리"
+
+#: mailu/ui/templates/client.html:90
+msgid "If you use an Apple device,"
+msgstr "Apple 기기를 사용한다면"
+
+#: mailu/ui/templates/client.html:91
+msgid "click here to auto-configure it."
+msgstr "여기를 클릭해 자동으로 설정하세요."
+
+#: mailu/ui/templates/confirm.html:4
+msgid "Confirm action"
+msgstr "작업 확인"
+
+#: mailu/ui/templates/confirm.html:13
+#, python-format
+msgid "You are about to %(action)s. Please confirm your action."
+msgstr "다음 작업을 진행할지 확인하세요: %(action)s."
+
+#: mailu/ui/templates/docker-error.html:4
+msgid "Docker error"
+msgstr "Docker 오류"
+
+#: mailu/ui/templates/docker-error.html:12
+msgid "An error occurred while talking to the Docker server."
+msgstr "Docker 서버와 통신하는 중 오류가 발생했습니다."
+
+#: mailu/ui/templates/macros.html:20
+msgid "Appearance"
+msgstr "화면 테마"
+
+#: mailu/ui/templates/macros.html:24
+msgid "Light"
+msgstr "밝은 테마"
+
+#: mailu/ui/templates/macros.html:25
+msgid "Dark"
+msgstr "어두운 테마"
+
+#: mailu/ui/templates/macros.html:26
+msgid "System"
+msgstr "시스템 설정"
+
+#: mailu/ui/templates/macros.html:98
+msgid "Quota unit"
+msgstr "할당량 단위"
+
+#: mailu/ui/templates/macros.html:106
+msgid "Quota amount; enter 0 for unlimited"
+msgstr "할당량(0을 입력하면 무제한)"
+
+#: mailu/ui/templates/macros.html:110
+msgid "0 means unlimited."
+msgstr "0은 무제한을 의미합니다."
+
+#: mailu/ui/templates/macros.html:157
+msgid "Search"
+msgstr "검색"
+
+#: mailu/ui/templates/macros.html:158
+msgid "Show _MENU_ entries"
+msgstr "_MENU_개씩 표시"
+
+#: mailu/ui/templates/macros.html:159
+msgid "No matching records found"
+msgstr "일치하는 항목이 없습니다"
+
+#: mailu/ui/templates/macros.html:160
+msgid "No records yet"
+msgstr "아직 항목이 없습니다"
+
+#: mailu/ui/templates/macros.html:161
+msgid "Clear search"
+msgstr "검색어 지우기"
+
+#: mailu/ui/templates/macros.html:162
+msgid "_START_–_END_ of _TOTAL_ records"
+msgstr "전체 _TOTAL_개 중 _START_–_END_번째"
+
+#: mailu/ui/templates/macros.html:163
+msgid "Previous"
+msgstr "이전"
+
+#: mailu/ui/templates/macros.html:164
+msgid "Next"
+msgstr "다음"
+
+#: mailu/ui/templates/macros.html:187
+msgid "copy to clipboard"
+msgstr "클립보드에 복사"
+
+#: mailu/ui/templates/oauth2_tokens.html:4 mailu/ui/templates/sidebar.html:77
+msgid "Authorized mail apps"
+msgstr "승인된 메일 앱"
+
+#: mailu/ui/templates/oauth2_tokens.html:9
+msgid ""
+"These OAuth sessions let mail apps connect without storing an app token. "
+"Revoke a session if you no longer use that device. Your existing "
+"authentication tokens are managed separately."
+msgstr ""
+"이 OAuth 세션을 사용하면 앱 토큰을 저장하지 않고 메일 앱을 연결할 수 있습니다. 기기를 더 이상 사용하지 않으면 해당 세션의 접근 권한을 "
+"취소하세요. 기존 인증 토큰은 별도로 관리됩니다."
+
+#: mailu/ui/templates/admin/list.html:17
+#: mailu/ui/templates/alias/anonaliases.html:26
+#: mailu/ui/templates/alias/list.html:19
+#: mailu/ui/templates/alternative/list.html:19
+#: mailu/ui/templates/domain/list.html:17 mailu/ui/templates/fetch/list.html:19
+#: mailu/ui/templates/manager/access_list.html:19
+#: mailu/ui/templates/manager/list.html:19
+#: mailu/ui/templates/oauth2_tokens.html:14
+#: mailu/ui/templates/quarantine/list.html:18
+#: mailu/ui/templates/relay/list.html:17 mailu/ui/templates/token/list.html:24
+#: mailu/ui/templates/user/list.html:19
+#: mailu/ui/templates/user/passkeys.html:21
+msgid "Actions"
+msgstr "작업"
+
+#: mailu/ui/templates/oauth2_tokens.html:15
+msgid "Mail app"
+msgstr "메일 앱"
+
+#: mailu/ui/templates/alias/anonaliases.html:32
+#: mailu/ui/templates/alias/list.html:23
+#: mailu/ui/templates/alternative/list.html:21
+#: mailu/ui/templates/domain/details.html:24
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/list.html:26 mailu/ui/templates/fetch/list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:16
+#: mailu/ui/templates/relay/list.html:21 mailu/ui/templates/token/list.html:28
+#: mailu/ui/templates/user/list.html:26
+#: mailu/ui/templates/user/passkeys.html:23
+msgid "Created"
+msgstr "생성일"
+
+#: mailu/ui/templates/oauth2_tokens.html:17
+msgid "Last re-authentication"
+msgstr "마지막 재인증 일시"
+
+#: mailu/ui/templates/oauth2_tokens.html:18
+msgid "Last token rotation"
+msgstr "마지막 토큰 교체 일시"
+
+#: mailu/ui/templates/oauth2_tokens.html:19
+msgid "Permissions"
+msgstr "권한"
+
+#: mailu/ui/templates/oauth2_tokens.html:26
+msgid "Force re-authentication"
+msgstr "재인증 요구"
+
+#: mailu/ui/templates/manager/access_list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:27
+msgid "Revoke"
+msgstr "접근 권한 취소"
+
+#: mailu/ui/templates/oauth2_tokens.html:31
+#: mailu/ui/templates/user/passkeys.html:44
+msgid "Never"
+msgstr "기록 없음"
+
+#: mailu/ui/templates/sidebar.html:27
+msgid "My account"
+msgstr "내 계정"
+
+#: mailu/ui/templates/sidebar.html:31 mailu/ui/templates/user/list.html:37
+msgid "Settings"
+msgstr "설정"
+
+#: mailu/ui/templates/quarantine/list.html:2 mailu/ui/templates/sidebar.html:37
+msgid "Quarantine"
+msgstr "격리 메일"
+
+#: mailu/ui/templates/sidebar.html:51 mailu/ui/templates/user/list.html:38
+#: mailu/ui/templates/user/list.html:49
+msgid "Manage passkeys"
+msgstr "패스키 관리"
+
+#: mailu/ui/templates/sidebar.html:57 mailu/ui/templates/user/list.html:41
+msgid "Auto-reply"
+msgstr "자동 응답"
+
+#: mailu/ui/templates/fetch/list.html:4 mailu/ui/templates/sidebar.html:64
+#: mailu/ui/templates/user/list.html:43
+msgid "Fetched accounts"
+msgstr "외부 메일 계정"
+
+#: mailu/ui/templates/sidebar.html:71 mailu/ui/templates/token/list.html:4
+#: mailu/ui/templates/user/list.html:40
+msgid "Authentication tokens"
+msgstr "인증 토큰"
+
+#: mailu/ui/templates/alias/anonaliases.html:4
+#: mailu/ui/templates/sidebar.html:83
+msgid "Anonymous Aliases"
+msgstr "익명 별칭"
+
+#: mailu/ui/templates/sidebar.html:96
+msgid "Administration"
+msgstr "관리"
+
+#: mailu/ui/templates/sidebar.html:102
+msgid "Mail domains"
+msgstr "메일 도메인"
+
+#: mailu/ui/templates/sidebar.html:108 mailu/ui/templates/spam_settings.html:4
+msgid "Spam settings"
+msgstr "스팸 설정"
+
+#: mailu/ui/templates/sidebar.html:122
+msgid "Administrators"
+msgstr "관리자"
+
+#: mailu/ui/templates/sidebar.html:128
+msgid "Relayed domains"
+msgstr "중계 도메인"
+
+#: mailu/ui/templates/spam_settings.html:5
+msgid "Shared Rspamd maps"
+msgstr "공유 Rspamd 맵"
+
+#: mailu/ui/templates/spam_settings.html:11
+msgid ""
+"These settings apply to every domain. Enter one map value per line; blank"
+" lines and lines starting with # are ignored. Updates are picked up by "
+"Rspamd maps without restarting the service."
+msgstr ""
+"이 설정은 모든 도메인에 적용됩니다. 맵 값을 한 줄에 하나씩 입력하세요. 빈 줄과 #으로 시작하는 줄은 무시됩니다. 변경 사항은 "
+"서비스를 다시 시작하지 않아도 Rspamd 맵에 반영됩니다."
+
+#: mailu/ui/templates/spam_settings.html:13
+msgid "Trusted ARC signers"
+msgstr "신뢰하는 ARC 서명자"
+
+#: mailu/ui/templates/spam_settings.html:14
+msgid ""
+"ARC signatures from these domains may be trusted when evaluating "
+"forwarded mail."
+msgstr "전달된 메일을 평가할 때 이 도메인의 ARC 서명을 신뢰할 수 있습니다."
+
+#: mailu/ui/templates/spam_settings.html:18
+msgid "Greylist allowlists"
+msgstr "그레이리스트 적용 제외 목록"
+
+#: mailu/ui/templates/spam_settings.html:19
+msgid ""
+"The built-in IP and domain feeds remain enabled. Add local IPs or CIDRs "
+"and domains below. The configured greylist whitelist domain file is also "
+"kept in the map sources."
+msgstr ""
+"기본 제공 IP 및 도메인 피드는 계속 사용됩니다. 아래에 로컬 IP 또는 CIDR과 도메인을 추가하세요. 설정된 그레이리스트 적용 제외"
+" 도메인 파일도 맵 소스로 유지됩니다."
+
+#: mailu/ui/templates/spam_settings.html:26
+msgid "Local URL and sender rules"
+msgstr "로컬 URL 및 발신자 규칙"
+
+#: mailu/ui/templates/spam_settings.html:27
+msgid ""
+"URL entries are regular expressions in Rspamd map format, such as "
+"/example\\\\.invalid/i. Sender allowlist and denylist entries are "
+"domains."
+msgstr ""
+"URL 항목은 /example\\\\.invalid/i와 같은 Rspamd 맵 형식의 정규식입니다. 발신자 허용 및 차단 목록에는 도메인을 "
+"입력합니다."
+
+#: mailu/ui/templates/spam_settings.html:35
+msgid "URL redirectors"
+msgstr "URL 리디렉터"
+
+#: mailu/ui/templates/spam_settings.html:36
+msgid ""
+"The upstream Rspamd redirector list remains enabled; add local redirector"
+" hostnames here."
+msgstr "Rspamd에서 제공하는 리디렉터 목록은 계속 사용됩니다. 여기에 로컬 리디렉터 호스트 이름을 추가하세요."
+
+#: mailu/ui/templates/spam_settings.html:40
+msgid "Quarantine email summaries"
+msgstr "격리 메일 요약 이메일"
+
+#: mailu/ui/templates/spam_settings.html:41
+msgid ""
+"Send each mailbox a summary of messages addressed to it. Items are linked"
+" directly to that mailbox's quarantine view. The Admin job checks hourly "
+"and sends summaries when their selected interval is due."
+msgstr ""
+"각 메일함 앞으로 온 메시지의 요약을 해당 메일함으로 보냅니다. 각 항목은 해당 메일함의 격리 메일 화면으로 바로 연결됩니다. "
+"관리 작업이 매시간 발송 여부를 확인하고 설정된 주기가 되면 요약을 보냅니다."
+
+#: mailu/ui/templates/spam_settings.html:60
+msgid ""
+"Available placeholders: mailbox, period, quarantine_url, and "
+"quarantine_table. Include quarantine_table exactly once. HTML is "
+"sanitized before sending."
+msgstr ""
+"사용 가능한 자리 표시자: mailbox, period, quarantine_url, quarantine_table. "
+"quarantine_table은 정확히 한 번 포함하세요. 전송 전에 HTML에서 안전하지 않은 요소가 제거됩니다."
+
+#: mailu/ui/templates/working.html:4
+msgid "We are still working on this feature!"
+msgstr "이 기능은 아직 개발 중입니다!"
+
+#: mailu/ui/templates/admin/create.html:4
+msgid "Add a global administrator"
+msgstr "전역 관리자 추가"
+
+#: mailu/ui/templates/admin/create.html:11
+#: mailu/ui/templates/manager/create.html:15
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"add them together."
+msgstr "이메일 또는 표시 이름으로 계정을 검색하세요. 여러 계정을 선택하면 한 번에 추가할 수 있습니다."
+
+#: mailu/ui/templates/admin/list.html:4
+msgid "Global administrators"
+msgstr "전역 관리자"
+
+#: mailu/ui/templates/admin/list.html:9
+msgid "Add administrator"
+msgstr "관리자 추가"
+
+#: mailu/ui/templates/admin/list.html:18 mailu/ui/templates/alias/list.html:20
+#: mailu/ui/templates/manager/list.html:20 mailu/ui/templates/user/list.html:21
+msgid "Email"
+msgstr "이메일"
+
+#: mailu/ui/templates/admin/list.html:25 mailu/ui/templates/alias/list.html:31
+#: mailu/ui/templates/domain/list.html:35 mailu/ui/templates/fetch/list.html:35
+#: mailu/ui/templates/manager/list.html:27
+#: mailu/ui/templates/relay/list.html:29 mailu/ui/templates/user/list.html:34
+msgid "Edit"
+msgstr "편집"
+
+#: mailu/ui/templates/admin/list.html:26
+#: mailu/ui/templates/alias/anonaliases.html:46
+#: mailu/ui/templates/alias/list.html:32
+#: mailu/ui/templates/alternative/list.html:29
+#: mailu/ui/templates/domain/details.html:90
+#: mailu/ui/templates/domain/list.html:37 mailu/ui/templates/fetch/list.html:36
+#: mailu/ui/templates/manager/list.html:28
+#: mailu/ui/templates/quarantine/list.html:40
+#: mailu/ui/templates/relay/list.html:30 mailu/ui/templates/token/list.html:36
+#: mailu/ui/templates/user/passkeys.html:40
+msgid "Delete"
+msgstr "삭제"
+
+#: mailu/ui/templates/alias/anonaliases.html:8
+msgid "Anonymous Email Service (Anonymous Aliases)"
+msgstr "익명 이메일 서비스(익명 별칭)"
+
+#: mailu/ui/templates/alias/anonaliases.html:20
+msgid ""
+"You do not have access to any domains for creating anonymous aliases. "
+"Please contact your administrator to grant you access."
+msgstr "익명 별칭을 만들 수 있는 도메인에 대한 접근 권한이 없습니다. 관리자에게 접근 권한을 요청하세요."
+
+#: mailu/ui/templates/alias/anonaliases.html:30
+msgid "Note"
+msgstr "메모"
+
+#: mailu/ui/templates/alias/anonaliases.html:31
+msgid "Hostname"
+msgstr "호스트 이름"
+
+#: mailu/ui/templates/alias/anonaliases.html:33
+#: mailu/ui/templates/fetch/list.html:26
+msgid "Status"
+msgstr "상태"
+
+#: mailu/ui/templates/alias/anonaliases.html:41
+msgid "Enable"
+msgstr "활성화"
+
+#: mailu/ui/templates/alias/anonaliases.html:43
+msgid "Disable"
+msgstr "비활성화"
+
+#: mailu/ui/templates/alias/anonaliases.html:45
+msgid "Copy"
+msgstr "복사"
+
+#: mailu/ui/templates/alias/anonaliases.html:56 mailu/ui/views/users.py:294
+msgid "Active"
+msgstr "활성"
+
+#: mailu/ui/templates/alias/anonaliases.html:58
+msgid "Disabled"
+msgstr "비활성"
+
+#: mailu/ui/templates/alias/anonaliases_create.html:4
+msgid "Generate Anonymous Alias"
+msgstr "익명 별칭 생성"
+
+#: mailu/ui/templates/alias/create.html:4
+msgid "Create alias"
+msgstr "별칭 생성"
+
+#: mailu/ui/templates/alias/create.html:18
+msgid ""
+"When enabled, % matches zero or more characters and _ matches exactly one"
+" character in the alias."
+msgstr "이 기능을 사용하면 별칭에서 %는 0개 이상의 문자와 일치하고, _는 정확히 한 문자와 일치합니다."
+
+#: mailu/ui/templates/alias/create.html:19
+msgid ""
+"For example, sales% matches sales and sales-team. Use % alone for a "
+"catch-all alias."
+msgstr "예를 들어 sales%는 sales 및 sales-team과 일치합니다. 모든 주소를 수신하는 별칭을 만들려면 %만 사용하세요."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Search managed addresses or enter an external email"
+msgstr "관리 중인 주소 검색 또는 외부 이메일 주소 입력"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "No matching addresses"
+msgstr "일치하는 주소가 없습니다"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Could not load addresses. Try searching again."
+msgstr "주소를 불러오지 못했습니다. 다시 검색하세요."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "More than 50 addresses. Keep typing to narrow the search."
+msgstr "검색된 주소가 50개를 초과합니다. 검색어를 더 입력해 범위를 좁히세요."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "_COUNT_ destinations selected"
+msgstr "전달 대상 _COUNT_개 선택됨"
+
+#: mailu/ui/templates/alias/edit.html:4
+msgid "Edit alias"
+msgstr "별칭 편집"
+
+#: mailu/ui/templates/alias/list.html:4
+msgid "Alias list"
+msgstr "별칭 목록"
+
+#: mailu/ui/templates/alias/list.html:12
+msgid "Add alias"
+msgstr "별칭 추가"
+
+#: mailu/ui/templates/alias/list.html:24
+#: mailu/ui/templates/alternative/list.html:22
+#: mailu/ui/templates/domain/details.html:25
+#: mailu/ui/templates/domain/list.html:27 mailu/ui/templates/fetch/list.html:28
+#: mailu/ui/templates/relay/list.html:22 mailu/ui/templates/token/list.html:29
+#: mailu/ui/templates/user/list.html:27
+msgid "Last edit"
+msgstr "마지막 수정일"
+
+#: mailu/ui/templates/alias/list.html:29
+msgid "Anonymous Alias"
+msgstr "익명 별칭"
+
+#: mailu/ui/templates/alternative/create.html:4
+msgid "Create alternative domain"
+msgstr "대체 도메인 생성"
+
+#: mailu/ui/templates/alternative/list.html:4
+msgid "Alternative domain list"
+msgstr "대체 도메인 목록"
+
+#: mailu/ui/templates/alternative/list.html:12
+msgid "Add alternative"
+msgstr "대체 도메인 추가"
+
+#: mailu/ui/templates/alternative/list.html:20
+msgid "Name"
+msgstr "이름"
+
+#: mailu/ui/templates/domain/create.html:4
+#: mailu/ui/templates/domain/list.html:9
+msgid "New domain"
+msgstr "새 도메인"
+
+#: mailu/ui/templates/domain/create.html:25
+#, python-format
+msgid ""
+"Current mailbox usage: %(usage)s. The domain limit is checked when "
+"incoming SMTP recipients are accepted and may be exceeded by concurrent "
+"deliveries."
+msgstr ""
+"현재 메일함 사용량: %(usage)s. 도메인 한도 초과 여부는 SMTP 수신자를 수락할 때 확인하며, 여러 메일이 동시에 전달되면 "
+"한도를 초과할 수 있습니다."
+
+#: mailu/ui/templates/domain/create.html:31
+msgid "Passkey policy"
+msgstr "패스키 정책"
+
+#: mailu/ui/templates/domain/create.html:32
+msgid "These settings apply to passkeys for users in this domain."
+msgstr "이 설정은 이 도메인 사용자의 패스키에 적용됩니다."
+
+#: mailu/ui/templates/domain/create.html:37
+msgid ""
+"Users without a passkey must enroll one after signing in. New users will "
+"also be required to enroll."
+msgstr "패스키가 없는 사용자는 로그인 후 패스키를 등록해야 합니다. 새 사용자도 등록해야 합니다."
+
+#: mailu/ui/templates/domain/create.html:42
+msgid ""
+"When disabled, the AAGUID list does not restrict passkey enrollment or "
+"sign-in."
+msgstr "이 기능을 끄면 AAGUID 목록이 패스키 등록이나 로그인을 제한하지 않습니다."
+
+#: mailu/ui/templates/domain/create.html:84
+msgid ""
+"User presence is always required by WebAuthn. Signature-counter "
+"enforcement rejects authenticators that do not provide a strictly "
+"increasing counter. Attestation requests a statement from the "
+"authenticator; it does not by itself establish manufacturer trust."
+msgstr ""
+"WebAuthn에서는 항상 사용자 존재 확인이 필요합니다. 서명 카운터 증가를 필수로 설정하면 카운터가 매번 증가하지 않는 인증 장치는 "
+"거부됩니다. 증명은 인증 장치에 증명 정보를 요청하는 것이며, 그 자체로 제조업체의 신뢰성을 보장하지는 않습니다."
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save domain settings"
+msgstr "도메인 설정 저장"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save passkey policy"
+msgstr "패스키 정책 저장"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Create domain"
+msgstr "도메인 생성"
+
+#: mailu/ui/templates/domain/details.html:4
+msgid "Domain details"
+msgstr "도메인 상세 정보"
+
+#: mailu/ui/templates/domain/details.html:13
+msgid "Download zonefile"
+msgstr "DNS 영역 파일 다운로드"
+
+#: mailu/ui/templates/domain/details.html:27
+#: mailu/ui/templates/domain/details.html:120
+msgid "DNS MX entry"
+msgstr "DNS MX 레코드"
+
+#: mailu/ui/templates/domain/details.html:31
+#: mailu/ui/templates/domain/details.html:124
+msgid "DNS SPF entries"
+msgstr "DNS SPF 레코드"
+
+#: mailu/ui/templates/domain/details.html:37
+#: mailu/ui/templates/domain/details.html:130
+msgid "DNS DKIM entry"
+msgstr "DNS DKIM 레코드"
+
+#: mailu/ui/templates/domain/details.html:41
+#: mailu/ui/templates/domain/details.html:134
+msgid "DNS DMARC entry"
+msgstr "DNS DMARC 레코드"
+
+#: mailu/ui/templates/domain/details.html:52
+msgid "DNS TLSA entry"
+msgstr "DNS TLSA 레코드"
+
+#: mailu/ui/templates/domain/details.html:57
+msgid "DNS client auto-configuration entries"
+msgstr "DNS 클라이언트 자동 설정 레코드"
+
+#: mailu/ui/templates/domain/details.html:65
+#: mailu/ui/templates/domain/list.html:25
+msgid "Anonymous Email Service"
+msgstr "익명 이메일 서비스"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "enabled"
+msgstr "활성화"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "disabled"
+msgstr "비활성화"
+
+#: mailu/ui/templates/domain/details.html:73
+msgid "DKIM keys"
+msgstr "DKIM 키"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:86
+msgid "Signing"
+msgstr "서명에 사용 중"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:88
+msgid "Retired"
+msgstr "사용 중지됨"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:84
+msgid "Staged"
+msgstr "사용 대기 중"
+
+#: mailu/ui/templates/domain/details.html:81
+#: mailu/ui/templates/domain/details.html:82
+msgid "DKIM status"
+msgstr "DKIM 상태"
+
+#: mailu/ui/templates/domain/details.html:101
+msgid "DKIM key management"
+msgstr "DKIM 키 관리"
+
+#: mailu/ui/templates/domain/details.html:103
+msgid "Stage DKIM RSA key"
+msgstr "DKIM RSA 키 준비"
+
+#: mailu/ui/templates/domain/details.html:104
+msgid "Stage DKIM Ed25519 key"
+msgstr "DKIM Ed25519 키 준비"
+
+#: mailu/ui/templates/domain/details.html:116
+msgid "Alternative Domain name"
+msgstr "대체 도메인 이름"
+
+#: mailu/ui/templates/domain/edit.html:4
+msgid "Edit domain"
+msgstr "도메인 편집"
+
+#: mailu/ui/templates/domain/list.html:4
+msgid "Domain list"
+msgstr "도메인 목록"
+
+#: mailu/ui/templates/domain/list.html:18
+msgid "Manage"
+msgstr "관리"
+
+#: mailu/ui/templates/domain/list.html:20
+msgid "Mailbox count"
+msgstr "메일함 수"
+
+#: mailu/ui/templates/domain/list.html:21
+msgid "Alias count"
+msgstr "별칭 수"
+
+#: mailu/ui/templates/domain/list.html:34
+msgid "Details"
+msgstr "상세 정보"
+
+#: mailu/ui/templates/domain/list.html:41
+msgid "Users"
+msgstr "사용자"
+
+#: mailu/ui/templates/domain/list.html:42
+msgid "Aliases"
+msgstr "별칭"
+
+#: mailu/ui/templates/domain/list.html:43
+msgid "Managers"
+msgstr "도메인 관리자"
+
+#: mailu/ui/templates/domain/list.html:44
+msgid "Anonalias Access"
+msgstr "익명 별칭 접근 권한"
+
+#: mailu/ui/templates/domain/list.html:46
+msgid "Alternatives"
+msgstr "대체 도메인"
+
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "yes"
+msgstr "예"
+
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "no"
+msgstr "아니요"
+
+#: mailu/ui/templates/domain/signup.html:12
+msgid ""
+"In order to register a new domain, you must first setup the\n"
+"    domain zone so that the domain <code>MX</code> points to this server"
+msgstr ""
+"새 도메인을 등록하려면 먼저 도메인의 <code>MX</code> 레코드가\n"
+"    이 서버를 가리키도록 DNS 영역을 설정해야 합니다."
+
+#: mailu/ui/templates/domain/signup.html:17
+msgid ""
+"If you do not know how to setup an <code>MX</code> record for your DNS "
+"zone,\n"
+"    please contact your DNS provider or administrator. Also, please wait "
+"a\n"
+"    couple minutes after the <code>MX</code> is set so the local server "
+"cache\n"
+"    expires."
+msgstr ""
+"DNS 영역에 <code>MX</code> 레코드를 설정하는 방법을 모른다면,\n"
+"    DNS 제공업체나 관리자에게 문의하세요. 또한 <code>MX</code>를 설정한 후에는\n"
+"    로컬 서버 캐시가 만료될 수 있도록\n"
+"    몇 분 정도 기다리세요."
+
+#: mailu/ui/templates/fetch/create.html:4
+msgid "Add a fetched account"
+msgstr "외부 메일 계정 추가"
+
+#: mailu/ui/templates/fetch/edit.html:4
+msgid "Update a fetched account"
+msgstr "외부 메일 계정 수정"
+
+#: mailu/ui/templates/fetch/list.html:12
+msgid "Add an account"
+msgstr "계정 추가"
+
+#: mailu/ui/templates/fetch/list.html:20
+msgid "Endpoint"
+msgstr "접속 주소"
+
+#: mailu/ui/templates/fetch/list.html:22
+msgid "Keep emails"
+msgstr "이메일 보관"
+
+#: mailu/ui/templates/fetch/list.html:23
+msgid "Rescan emails"
+msgstr "이메일 다시 검사"
+
+#: mailu/ui/templates/fetch/list.html:24
+msgid "Folders"
+msgstr "폴더"
+
+#: mailu/ui/templates/fetch/list.html:25
+msgid "Last check"
+msgstr "마지막 확인 일시"
+
+#: mailu/ui/templates/manager/access_create.html:4
+msgid "Grant Anonymous Email Access"
+msgstr "익명 이메일 접근 권한 부여"
+
+#: mailu/ui/templates/manager/access_create.html:12
+msgid "Back to list"
+msgstr "목록으로 돌아가기"
+
+#: mailu/ui/templates/manager/access_create.html:21
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"grant access together."
+msgstr "이메일 또는 표시 이름으로 계정을 검색하세요. 여러 계정을 선택하면 한 번에 접근 권한을 부여할 수 있습니다."
+
+#: mailu/ui/templates/manager/access_list.html:4
+msgid "Anonymous Email Access"
+msgstr "익명 이메일 접근 권한"
+
+#: mailu/ui/templates/manager/access_list.html:20
+msgid "User"
+msgstr "사용자"
+
+#: mailu/ui/templates/manager/create.html:4
+msgid "Add a manager"
+msgstr "도메인 관리자 추가"
+
+#: mailu/ui/templates/manager/list.html:4
+msgid "Manager list"
+msgstr "도메인 관리자 목록"
+
+#: mailu/ui/templates/manager/list.html:12
+msgid "Add manager"
+msgstr "도메인 관리자 추가"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:3
+msgid "Flush all held messages"
+msgstr "격리된 메시지 모두 삭제"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:5
+msgid "Delete held message"
+msgstr "격리된 메시지 삭제"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:11
+#, python-format
+msgid ""
+"Permanently delete all %(count)s held messages visible to you and their "
+"metadata?"
+msgstr "현재 볼 수 있는 격리된 메시지 %(count)s개와 해당 메타데이터를 모두 영구적으로 삭제하시겠습니까?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:13
+msgid "Permanently delete this saved message and its metadata?"
+msgstr "이 저장된 메시지와 해당 메타데이터를 영구적으로 삭제하시겠습니까?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:14
+#: mailu/ui/templates/quarantine/list.html:24
+#: mailu/ui/templates/quarantine/release.html:9
+msgid "(no subject)"
+msgstr "(제목 없음)"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:18
+#: mailu/ui/templates/quarantine/detail.html:34
+msgid "Delete permanently"
+msgstr "영구 삭제"
+
+#: mailu/ui/templates/quarantine/detail.html:2
+msgid "Quarantined message"
+msgstr "격리된 메시지"
+
+#: mailu/ui/templates/quarantine/detail.html:6
+#: mailu/ui/templates/quarantine/list.html:12
+msgid "Received"
+msgstr "수신 일시"
+
+#: mailu/ui/templates/quarantine/detail.html:8
+#: mailu/ui/templates/quarantine/list.html:15
+msgid "Recipients"
+msgstr "수신자"
+
+#: mailu/ui/templates/quarantine/detail.html:9
+#: mailu/ui/templates/quarantine/list.html:16
+msgid "Score"
+msgstr "점수"
+
+#: mailu/ui/templates/quarantine/detail.html:10
+#: mailu/ui/templates/quarantine/list.html:17
+msgid "Size"
+msgstr "크기"
+
+#: mailu/ui/templates/quarantine/detail.html:13
+msgid "Spam symbols"
+msgstr "스팸 판정 항목"
+
+#: mailu/ui/templates/quarantine/detail.html:23
+msgid "Additional scan data"
+msgstr "추가 검사 데이터"
+
+#: mailu/ui/templates/quarantine/detail.html:31
+msgid "Message preview"
+msgstr "메시지 미리보기"
+
+#: mailu/ui/templates/quarantine/detail.html:33
+#: mailu/ui/templates/quarantine/list.html:39
+msgid "Release"
+msgstr "격리 해제"
+
+#: mailu/ui/templates/quarantine/detail.html:35
+msgid "Back"
+msgstr "뒤로"
+
+#: mailu/ui/templates/quarantine/list.html:3
+msgid ""
+"Review rejected and greylisted messages, then release or remove their "
+"saved copies."
+msgstr "거부되거나 그레이리스트로 처리된 메시지를 검토한 후 격리를 해제하거나 저장된 사본을 삭제하세요."
+
+#: mailu/ui/templates/quarantine/list.html:6
+msgid "Flush all"
+msgstr "모두 삭제"
+
+#: mailu/ui/templates/quarantine/list.html:13
+msgid "Subject"
+msgstr "제목"
+
+#: mailu/ui/templates/quarantine/list.html:14
+msgid "Sender"
+msgstr "발신자"
+
+#: mailu/ui/templates/quarantine/list.html:32
+msgid "Release now"
+msgstr "지금 격리 해제"
+
+#: mailu/ui/templates/quarantine/list.html:34
+msgid "Greylisted · awaiting retry"
+msgstr "그레이리스트 적용됨 · 재시도 대기 중"
+
+#: mailu/ui/templates/quarantine/list.html:36
+msgid "Delete copy"
+msgstr "사본 삭제"
+
+#: mailu/ui/templates/quarantine/list.html:38
+msgid "View"
+msgstr "보기"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release greylisted message"
+msgstr "그레이리스트 메시지 격리 해제"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release quarantined message"
+msgstr "메시지 격리 해제"
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Re-inject this saved message through Mailu to the selected recipients "
+"now, without waiting for the sender to retry."
+msgstr "발신자의 재시도를 기다리지 않고 저장된 이 메시지를 지금 Mailu를 통해 선택한 수신자에게 다시 전송합니다."
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Choose which recipients should receive this quarantined message. Mailu "
+"will apply its normal delivery routing."
+msgstr "이 격리된 메시지를 받을 수신자를 선택하세요. Mailu의 일반적인 메일 전달 경로가 적용됩니다."
+
+#: mailu/ui/templates/quarantine/release.html:17
+msgid "Release selected"
+msgstr "선택한 수신자에게 전달"
+
+#: mailu/ui/templates/relay/create.html:4
+msgid "New relay domain"
+msgstr "새 중계 도메인"
+
+#: mailu/ui/templates/relay/edit.html:4
+msgid "Edit relayed domain"
+msgstr "중계 도메인 편집"
+
+#: mailu/ui/templates/relay/list.html:4
+msgid "Relayed domain list"
+msgstr "중계 도메인 목록"
+
+#: mailu/ui/templates/relay/list.html:9
+msgid "New relayed domain"
+msgstr "새 중계 도메인"
+
+#: mailu/ui/templates/token/create.html:13
+msgid ""
+"Create one token per email app or device. Copy the token below before "
+"saving: it cannot be displayed again. Save it in your app's password "
+"field for both incoming and outgoing mail, then let the app remember it."
+msgstr ""
+"이메일 앱이나 기기마다 토큰을 하나씩 만드세요. 저장 후에는 다시 표시할 수 없으므로 아래 토큰을 먼저 복사하세요. 앱의 받는 메일과 "
+"보내는 메일 비밀번호 입력란에 토큰을 입력하고 저장하세요."
+
+#: mailu/ui/templates/token/list.html:12
+msgid "New token"
+msgstr "새 토큰"
+
+#: mailu/ui/templates/token/list.html:17
+msgid ""
+"Authentication tokens are designed to be set once and forgotten in your "
+"email app (MUA). Create one per app or device, paste it into the app's "
+"incoming and outgoing mail password fields, and save it there. The app "
+"will reuse it automatically; you do not need to enter it each time."
+msgstr ""
+"인증 토큰은 이메일 앱(MUA)에 한 번 설정하면 계속 사용할 수 있습니다. 앱이나 기기마다 토큰을 하나씩 만들고, 앱의 받는 메일과 "
+"보내는 메일 비밀번호 입력란에 붙여 넣은 후 저장하세요. 앱이 자동으로 다시 사용하므로 매번 입력할 필요가 없습니다."
+
+#: mailu/ui/templates/token/list.html:18
+msgid ""
+"Give each token a recognizable app or device name. Delete its token when "
+"you stop using that app or device, or if the token is exposed. Saved "
+"tokens cannot be displayed again."
+msgstr ""
+"각 토큰에 알아보기 쉬운 앱 또는 기기 이름을 지정하세요. 해당 앱이나 기기를 더 이상 사용하지 않거나 토큰이 노출된 경우 토큰을 "
+"삭제하세요. 저장된 토큰은 다시 표시할 수 없습니다."
+
+#: mailu/ui/templates/token/list.html:19
+msgid "Manage mail apps signed in with OAuth"
+msgstr "OAuth로 로그인한 메일 앱 관리"
+
+#: mailu/ui/templates/token/list.html:25
+msgid "ID"
+msgstr "ID"
+
+#: mailu/ui/templates/user/create.html:4
+msgid "New user"
+msgstr "새 사용자"
+
+#: mailu/ui/templates/user/create.html:17
+msgid "General"
+msgstr "일반"
+
+#: mailu/ui/templates/user/create.html:20
+msgid ""
+"A one-time account setup link will be generated after the account is "
+"created. The user can use it to choose a password or set up a passkey."
+msgstr "계정을 생성하면 일회용 계정 설정 링크가 만들어집니다. 사용자는 이 링크로 비밀번호를 지정하거나 패스키를 설정할 수 있습니다."
+
+#: mailu/ui/templates/user/create.html:34
+msgid "Account setup and recovery"
+msgstr "계정 설정 및 복구"
+
+#: mailu/ui/templates/user/create.html:37
+msgid "One-time account setup or recovery link, valid until"
+msgstr "일회용 계정 설정 또는 복구 링크 만료 일시"
+
+#: mailu/ui/templates/user/create.html:38
+msgid "One-time account setup or recovery link"
+msgstr "일회용 계정 설정 또는 복구 링크"
+
+#: mailu/ui/templates/user/create.html:41
+msgid "Copy to clipboard"
+msgstr "클립보드에 복사"
+
+#: mailu/ui/templates/user/create.html:45
+msgid "Generate one-time setup or recovery link"
+msgstr "일회용 설정 또는 복구 링크 생성"
+
+#: mailu/ui/templates/user/create.html:46
+msgid ""
+"The link expires after the configured lifetime and can be used once to "
+"set a password or add a passkey to this account."
+msgstr "이 링크는 설정된 유효 기간이 지나면 만료되며, 이 계정의 비밀번호를 설정하거나 패스키를 추가하는 데 한 번 사용할 수 있습니다."
+
+#: mailu/ui/templates/user/create.html:50
+msgid "Features and quotas"
+msgstr "기능 및 할당량"
+
+#: mailu/ui/templates/user/edit.html:4
+msgid "Edit user"
+msgstr "사용자 편집"
+
+#: mailu/ui/templates/user/list.html:4
+msgid "User list"
+msgstr "사용자 목록"
+
+#: mailu/ui/templates/user/list.html:12
+msgid "Add user"
+msgstr "사용자 추가"
+
+#: mailu/ui/templates/user/list.html:20 mailu/ui/templates/user/settings.html:4
+msgid "User settings"
+msgstr "사용자 설정"
+
+#: mailu/ui/templates/user/list.html:22 mailu/ui/templates/user/passkeys.html:3
+msgid "Passkeys"
+msgstr "패스키"
+
+#: mailu/ui/templates/user/list.html:23
+msgid "Features"
+msgstr "기능"
+
+#: mailu/ui/templates/user/list.html:39
+msgid "OAuth sessions"
+msgstr "OAuth 세션"
+
+#: mailu/ui/templates/user/passkey_create.html:3
+msgid "Add a passkey"
+msgstr "패스키 추가"
+
+#: mailu/ui/templates/user/passkey_create.html:7
+msgid "Back to passkeys"
+msgstr "패스키 목록으로 돌아가기"
+
+#: mailu/ui/templates/user/passkey_create.html:17
+msgid "Choose a name to identify this device in your passkey list."
+msgstr "패스키 목록에서 이 기기를 알아볼 수 있는 이름을 지정하세요."
+
+#: mailu/ui/templates/user/passkey_create.html:20
+msgid "New passkey name (required)"
+msgstr "새 패스키 이름(필수)"
+
+#: mailu/ui/templates/user/passkey_create.html:25
+msgid "For example, your phone or laptop."
+msgstr "예: 휴대전화 또는 노트북"
+
+#: mailu/ui/templates/user/passkey_create.html:27
+msgid "Add passkey"
+msgstr "패스키 추가"
+
+#: mailu/ui/templates/user/passkeys.html:14
+msgid ""
+"Your administrator requires a passkey before you can continue. Add one "
+"now to finish signing in."
+msgstr "관리자 정책에 따라 패스키를 등록해야 계속할 수 있습니다. 지금 패스키를 추가하여 로그인을 완료하세요."
+
+#: mailu/ui/templates/user/passkeys.html:17
+msgid ""
+"Details reflect the latest WebAuthn registration or sign-in. Older "
+"passkeys may not have all details recorded."
+msgstr "상세 정보는 가장 최근의 WebAuthn 등록 또는 로그인 기록을 기준으로 표시됩니다. 오래된 패스키에는 일부 정보가 기록되어 있지 않을 수 있습니다."
+
+#: mailu/ui/templates/user/passkeys.html:22
+#: mailu/ui/templates/user/passkeys.html:42
+#: mailu/ui/templates/user/signup.html:29
+msgid "Passkey"
+msgstr "패스키"
+
+#: mailu/ui/templates/user/passkeys.html:24
+msgid "Last used"
+msgstr "마지막 사용 일시"
+
+#: mailu/ui/templates/user/passkeys.html:25
+msgid "User present"
+msgstr "사용자 존재 확인"
+
+#: mailu/ui/templates/user/passkeys.html:26
+msgid "User verified"
+msgstr "사용자 본인 확인"
+
+#: mailu/ui/templates/user/passkeys.html:27
+msgid "Device type"
+msgstr "기기 유형"
+
+#: mailu/ui/templates/user/passkeys.html:28
+msgid "Backup eligible"
+msgstr "백업 가능"
+
+#: mailu/ui/templates/user/passkeys.html:29
+msgid "Backed up"
+msgstr "백업됨"
+
+#: mailu/ui/templates/user/passkeys.html:30
+msgid "Device-bound"
+msgstr "기기 귀속"
+
+#: mailu/ui/templates/user/passkeys.html:31
+msgid "Attestation"
+msgstr "증명"
+
+#: mailu/ui/templates/user/passkeys.html:32
+msgid "Signature counter"
+msgstr "서명 카운터"
+
+#: mailu/ui/templates/user/passkeys.html:33
+msgid "Authenticator ID (AAGUID)"
+msgstr "인증 장치 ID(AAGUID)"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:47
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+#: mailu/ui/templates/user/passkeys.html:51
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "Yes"
+msgstr "예"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "No"
+msgstr "아니요"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Single-device"
+msgstr "단일 기기"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Multi-device"
+msgstr "다중 기기"
+
+#: mailu/ui/templates/user/passkeys.html:56
+msgid "No passkeys registered"
+msgstr "등록된 패스키가 없습니다"
+
+#: mailu/ui/templates/user/password.html:5
+msgid "Password update"
+msgstr "비밀번호 변경"
+
+#: mailu/ui/templates/user/reply.html:2 mailu/ui/templates/user/reply.html:37
+msgid "Automatic reply"
+msgstr "자동 응답"
+
+#: mailu/ui/templates/user/reply.html:3
+msgid "Saved status:"
+msgstr "저장된 상태:"
+
+#: mailu/ui/templates/user/reply.html:10
+msgid ""
+"Turn on automatic reply to edit your message and choose when it is sent. "
+"Turning it off keeps your saved settings."
+msgstr "메시지를 편집하고 발송 시기를 선택하려면 자동 응답을 켜세요. 꺼도 저장된 설정은 유지됩니다."
+
+#: mailu/ui/templates/user/reply.html:19
+msgid ""
+"Drag across the calendar to select your time away, or enter the dates "
+"below. On touch screens, press and hold to select."
+msgstr "캘린더에서 드래그하여 부재 기간을 선택하거나 아래에 날짜를 입력하세요. 터치스크린에서는 길게 눌러 선택하세요."
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Away"
+msgstr "부재"
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Today"
+msgstr "오늘"
+
+#: mailu/ui/templates/user/reply.html:22
+msgid "Replies are sent on every selected day, including the last day."
+msgstr "종료일을 포함하여 선택한 모든 날짜에 응답을 보냅니다."
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Dates follow the mail server timezone:"
+msgstr "날짜는 다음 메일 서버 시간대를 기준으로 합니다:"
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Replies stop at the end of the last day away."
+msgstr "부재 종료일이 지나면 자동 응답이 중지됩니다."
+
+#: mailu/ui/templates/user/reply.html:29
+msgid "Your automatic reply"
+msgstr "자동 응답 메시지"
+
+#: mailu/ui/templates/user/reply.html:32
+msgid "Leave the subject empty to reply using the original message subject."
+msgstr "원본 메시지 제목으로 응답하려면 제목을 비워 두세요."
+
+#: mailu/ui/templates/user/reply.html:41
+msgid "Could not load the preview. Try again."
+msgstr "미리보기를 불러오지 못했습니다. 다시 시도하세요."
+
+#: mailu/ui/templates/user/settings.html:14
+msgid ""
+"No authentication tokens are configured for this account. Create a token "
+"to connect your email app, and save it in the app's password fields for "
+"incoming and outgoing mail."
+msgstr ""
+"이 계정에 설정된 인증 토큰이 없습니다. 이메일 앱을 연결하려면 토큰을 만들고 앱의 받는 메일과 보내는 메일 비밀번호 입력란에 "
+"저장하세요."
+
+#: mailu/ui/templates/user/settings.html:49
+msgid "Auto-forward"
+msgstr "자동 전달"
+
+#: mailu/ui/templates/user/settings.html:59
+msgid "Advanced: OpenPGP"
+msgstr "고급: OpenPGP"
+
+#: mailu/ui/templates/user/settings.html:60
+msgid ""
+"Upload your ASCII-armored public key to publish it through Web Key "
+"Directory (WKD). The key must include a user ID matching this email "
+"address. Active aliases currently routed to your mailbox are also "
+"published when the key includes a matching user ID for the alias."
+msgstr ""
+"ASCII 아머 형식의 공개 키를 업로드하여 Web Key Directory(WKD)를 통해 공개하세요. 키에는 이 이메일 주소와 "
+"일치하는 사용자 ID가 포함되어야 합니다. 키에 별칭과 일치하는 사용자 ID가 있으면 현재 내 메일함으로 연결되는 활성 별칭의 키도 "
+"공개됩니다."
+
+#: mailu/ui/templates/user/signup.html:25
+msgid "This server requires passkeys. Create your account with a passkey."
+msgstr "이 서버에서는 패스키가 필수입니다. 패스키로 계정을 만드세요."
+
+#: mailu/ui/templates/user/signup.html:26
+#: mailu/ui/templates/user/signup.html:34
+msgid "Sign up with a passkey"
+msgstr "패스키로 회원가입"
+
+#: mailu/ui/templates/user/signup.html:28
+msgid "Signup method"
+msgstr "가입 방법"
+
+#: mailu/ui/templates/user/signup.html:33
+msgid ""
+"Create your account with a passkey. You can use it to sign in without a "
+"password."
+msgstr "패스키로 계정을 만드세요. 비밀번호 없이 로그인할 수 있습니다."
+
+#: mailu/ui/templates/user/signup.html:37
+msgid "Create your account with a password."
+msgstr "비밀번호로 계정을 만드세요."
+
+#: mailu/ui/templates/user/signup.html:39
+msgid "Sign up with a password"
+msgstr "비밀번호로 회원가입"
+
+#: mailu/ui/templates/user/signup_domain.html:8
+msgid "pick a domain for the new account"
+msgstr "새 계정의 도메인 선택"
+
+#: mailu/ui/templates/user/signup_domain.html:16
+msgid "Available slots"
+msgstr "생성 가능한 계정 수"
+
+#: mailu/ui/views/admins.py:27
+#, python-format
+msgid "Added %(count)s global administrators."
+msgstr "전역 관리자 %(count)s명을 추가했습니다."
+
+#: mailu/ui/views/base.py:41
+msgid "This preview expired or was already sent. Preview your message again."
+msgstr "이 미리보기는 만료되었거나 이미 전송에 사용되었습니다. 메시지 미리보기를 다시 생성하세요."
+
+#: mailu/ui/views/base.py:48
+#, python-format
+msgid "%(sent)s delivered; %(failed)s failed."
+msgstr "%(sent)s건을 전달했으며, %(failed)s건은 전달에 실패했습니다."
+
+#: mailu/ui/views/base.py:63
+#, python-format
+msgid "Test email sent to %(email)s."
+msgstr "%(email)s 주소로 테스트 이메일을 보냈습니다."
+
+#: mailu/ui/views/base.py:65
+msgid "The test email could not be delivered. Your draft is unchanged."
+msgstr "테스트 이메일을 전달하지 못했습니다. 작성 중인 내용은 그대로 유지됩니다."
+
+#: mailu/ui/views/base.py:69
+msgid ""
+"This retry expired. Start a new announcement to choose all recipients "
+"again."
+msgstr "재시도 유효 기간이 만료되었습니다. 모든 수신자를 다시 선택하려면 새 공지를 작성하세요."
+
+#: mailu/ui/views/domains.py:156
+#, python-format
+msgid "generate a DKIM key for %(domain)s"
+msgstr "%(domain)s의 DKIM 키 생성"
+
+#: mailu/ui/views/domains.py:190
+#, python-format
+msgid "delete DKIM key hash %(selector)s"
+msgstr "해시가 %(selector)s인 DKIM 키 삭제"
+
+#: mailu/ui/views/domains.py:193
+#, python-format
+msgid "enable DKIM signing for DKIM key hash %(selector)s"
+msgstr "해시가 %(selector)s인 DKIM 키의 DKIM 서명 활성화"
+
+#: mailu/ui/views/domains.py:194
+#, python-format
+msgid "retire DKIM key hash %(selector)s"
+msgstr "해시가 %(selector)s인 DKIM 키 사용 중지"
+
+#: mailu/ui/views/managers.py:29
+#, python-format
+msgid "Added %(count)s domain managers."
+msgstr "도메인 관리자 %(count)s명을 추가했습니다."
+
+#: mailu/ui/views/managers.py:92
+msgid ""
+"Access changed while you were editing. Review the selected accounts and "
+"try again."
+msgstr "편집하는 동안 접근 권한이 변경되었습니다. 선택한 계정을 확인하고 다시 시도하세요."
+
+#: mailu/ui/views/managers.py:94
+#, python-format
+msgid "Granted access to %(count)s accounts."
+msgstr "계정 %(count)s개에 접근 권한을 부여했습니다."
+
+#: mailu/ui/views/passkeys.py:212
+msgid "Passkey deleted"
+msgstr "패스키가 삭제되었습니다"
+
+#: mailu/ui/views/spam_settings.py:47
+msgid ""
+"No quarantined messages are available in your mailboxes for this period; "
+"no test email was sent."
+msgstr "이 기간에 해당하는 격리된 메시지가 메일함에 없어 테스트 이메일을 보내지 않았습니다."
+
+#: mailu/ui/views/spam_settings.py:55
+#, python-format
+msgid "A test summary was sent to %(email)s."
+msgstr "%(email)s 주소로 테스트 요약 이메일을 보냈습니다."
+
+#: mailu/ui/views/spam_settings.py:58
+msgid "The test summary could not be delivered."
+msgstr "테스트 요약 이메일을 전달하지 못했습니다."
+
+#: mailu/ui/views/spam_settings.py:64
+msgid "Spam settings saved."
+msgstr "스팸 설정이 저장되었습니다."
+
+#: mailu/ui/views/tokens.py:127
+#, python-format
+msgid "revoke OAuth access for %(client)s (grant #%(grant_id)s)"
+msgstr "%(client)s의 OAuth 접근 권한 취소(승인 #%(grant_id)s)"
+
+#: mailu/ui/views/tokens.py:136
+#, python-format
+msgid ""
+"force %(client)s (grant #%(grant_id)s) to authenticate again by expiring "
+"its OAuth tokens"
+msgstr "OAuth 토큰을 만료시켜 %(client)s에 재인증 요구(승인 #%(grant_id)s)"
+
+#: mailu/ui/views/users.py:150
+msgid "Enter a valid OpenPGP public key for this email address."
+msgstr "이 이메일 주소에 해당하는 유효한 OpenPGP 공개 키를 입력하세요."
+
+#: mailu/ui/views/users.py:156
+msgid "Destination email address is missing"
+msgstr "전달 대상 이메일 주소가 없습니다"
+
+#: mailu/ui/views/users.py:262
+msgid "Automatic reply is off. Your saved message and dates have been kept."
+msgstr "자동 응답이 꺼져 있습니다. 저장된 메시지와 날짜는 유지됩니다."
+
+#: mailu/ui/views/users.py:287
+#, python-format
+msgid "Auto-reply message updated for %(user)s"
+msgstr "%(user)s의 자동 응답 메시지가 변경되었습니다"
+
+#: mailu/ui/views/users.py:292
+msgid "Off"
+msgstr "꺼짐"
+
+#: mailu/ui/views/users.py:296
+msgid "Scheduled"
+msgstr "예약됨"
+
+#: mailu/ui/views/users.py:298
+msgid "Ended"
+msgstr "종료됨"
+
+#: mailu/ui/views/users.py:310
+msgid "Your session expired. Reload the page and try again."
+msgstr "세션이 만료되었습니다. 페이지를 새로고침하고 다시 시도하세요."
+
+#: mailu/ui/views/users.py:313
+msgid "The message is too long."
+msgstr "메시지가 너무 깁니다."
+

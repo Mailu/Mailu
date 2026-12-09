@@ -350,3 +350,108 @@ In the mailu.env file add the following:
 
 
 Using the above configuration, Traefik will proxy all the traffic related to Mailu's FQDNs without requiring duplicate certificates.
+
+
+.. _caddy_proxy:
+
+Caddy as reverse proxy (TLS termination)
+----------------------------------------
+
+This example is for when Caddy uses the host's network, either installed directly on the host or
+in a container with ``network_mode: host``, and Mailu runs in Docker on the same machine. A Caddy
+container on a bridge network reaches Mailu from a different address, so the ``REAL_IP_FROM`` value
+below would not apply. Unlike the Traefik examples, Caddy terminates HTTPS with its own
+certificate and opens a new HTTPS connection to Mailu, which verifies Mailu's certificate. Only web
+traffic goes through Caddy. The mail ports (25, 465, 587, 993, 995, 4190) stay published by Mailu
+directly.
+
+Caddy passes the client address to Mailu with the PROXY protocol, as in the Traefik examples, but
+this is not TLS passthrough: Caddy decrypts the traffic, and Caddy and Mailu each obtain a
+certificate for the same hostname. Stock Caddy cannot route encrypted connections by SNI without
+decrypting them, which would need the ``caddy-l4`` plugin. Use this setup when Caddy already serves
+other sites on ports 80 and 443.
+
+In ``docker-compose.yml``, publish front's HTTP and HTTPS ports on the loopback interface only, so
+that they are reachable by Caddy but not from the network. Replace the ``80`` and ``443`` entries
+(including ``443/udp``) of the ``front`` service with:
+
+.. code-block:: yaml
+
+  ports:
+    - "127.0.0.1:8080:80"
+    - "127.0.0.1:8443:443"
+    # keep the existing entries for 25, 465, 587, 993, 995 and 4190
+
+In ``mailu.env``:
+
+.. code-block:: bash
+
+  TLS_FLAVOR=mail-letsencrypt
+  PROXY_PROTOCOL=443
+  # The gateway address of Mailu's Docker network, see below
+  REAL_IP_FROM=192.168.203.1/32
+  # REAL_IP_HEADER must not be set together with PROXY_PROTOCOL
+
+``mail-letsencrypt`` lets Mailu obtain its own Let's Encrypt certificate, which it uses for the
+mail ports and for the HTTPS connection from Caddy. It also turns off Mailu's own HTTP-to-HTTPS
+redirect, since Caddy handles that.
+
+``PROXY_PROTOCOL=443`` makes front expect a PROXY protocol header on every connection to port 443,
+so plain HTTPS requests sent straight to ``127.0.0.1:8443``, for example with ``curl``, fail. Port 80
+does not use the PROXY protocol here; it only receives ACME challenges from Caddy.
+
+Caddy connects to ``127.0.0.1:8443``, and Docker forwards that connection into the front container.
+Inside the container it comes from the gateway address of Mailu's Docker network, not from
+``127.0.0.1``. Set ``REAL_IP_FROM`` to that gateway address, which you can look up with the
+command below (replace ``mailu`` with your Compose project name if it differs):
+
+.. code-block:: bash
+
+  docker network inspect mailu_default --format '{{(index .IPAM.Config 0).Gateway}}'
+
+Do not set ``REAL_IP_FROM`` to the whole ``SUBNET``. That makes Mailu trust PROXY protocol headers
+from every container on the network, so any of them could spoof a client address, for example to
+get around rate limiting. To check the result, sign in through the web interface and look for the
+``Login attempt for: ... from: <address>`` line in ``docker compose logs admin``. It should show the
+client's public address, not the gateway's.
+
+The Caddyfile:
+
+.. code-block:: none
+
+  mail.example.com {
+      reverse_proxy https://127.0.0.1:8443 {
+          # Caddy 2.11.1+ otherwise sends the upstream address as Host
+          header_up Host {host}
+          transport http {
+              # Pass the client address, matching PROXY_PROTOCOL=443 in mailu.env
+              proxy_protocol v2
+              # Verify Mailu's certificate against its public name
+              tls_server_name mail.example.com
+          }
+      }
+  }
+
+  # Forwards only ACME challenges to Mailu, redirects everything else to HTTPS
+  http://mail.example.com {
+      handle /.well-known/acme-challenge/* {
+          reverse_proxy 127.0.0.1:8080
+      }
+      handle {
+          redir https://{host}{uri} 308
+      }
+  }
+
+If Mailu serves more than one hostname, list all of the ``HOSTNAMES`` in both site addresses (for
+example ``mail.example.com, autoconfig.example.com {``). Mailu's certificate covers all of them, so a
+single ``tls_server_name`` is enough.
+
+The ``http://`` block does two jobs:
+
+- It lets Mailu obtain and renew its certificate. Until Mailu has a valid certificate, its front
+  container does not serve HTTPS, so Caddy cannot reach it on port 8443. The challenge requests
+  therefore have to reach Mailu over plain HTTP on port 8080. Caddy still answers its own ACME
+  challenges on the same path.
+- It redirects every other request to HTTPS. ``mail-letsencrypt`` turns off Mailu's own redirect,
+  so do not forward all plain HTTP traffic to port 8080: Mailu would then serve the sign-in page
+  over HTTP, and passwords would be sent unencrypted.

@@ -1,0 +1,1 @@
+Allow clearing forward_destination with an empty list through PATCH /api/v1/user

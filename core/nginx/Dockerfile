@@ -17,8 +17,7 @@ ARG VERSION
 LABEL version=$VERSION
 
 RUN set -euxo pipefail \
-  ; cp /usr/share/mailu/dovecot-apks/keys/*.pub /etc/apk/keys/ \
-  ; apk add --no-cache /usr/share/mailu/dovecot-apks/front/*.apk certbot nginx nginx-mod-http-brotli nginx-mod-http-zstd nginx-mod-mail openssl
+  ; apk add --no-cache certbot nginx nginx-mod-http-brotli nginx-mod-http-zstd nginx-mod-mail openssl dovecot-lua dovecot-pigeonhole-plugin dovecot-lmtpd dovecot-pop3d 'dovecot-submissiond>=2.4.5-r1'
 
 COPY conf/ /conf/
 COPY --from=static /static/ /static/

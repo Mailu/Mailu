@@ -25,7 +25,7 @@ Mailu over TCP. Do not terminate TLS at the proxy and forward decrypted HTTP to 
 passthrough lets Mailu manage HTTPS and use the PROXY protocol to receive the original client
 address. The examples below use this approach.
 
-When using Mailu with Traefik as reverse proxy. Traefik is configured to use proxy protocol for all ports, but port 80.
+When using Mailu with Traefik as reverse proxy, Traefik is configured to use proxy protocol for all ports, but port 80.
 Port 80 is configured to let through the letsencrypt HTTP challenges for Mailu.
 This means that if Traefik must request certificates for other services than Mailu, Traefik should use the TLS (TLS-ALPN-01)
 challenge method. The HTTP challenge (HTTP-01) cannot be used since this is already used by Mailu.

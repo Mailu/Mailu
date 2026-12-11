@@ -80,6 +80,8 @@ services:
   resolver:
     image: ${DOCKER_ORG:-ghcr.io/mailu}/${DOCKER_PREFIX:-}unbound:${MAILU_VERSION:-{{ version }}}
     env_file: {{ env }}
+    volumes:
+      - "{{ root }}/overrides/unbound:/overrides:ro"
     logging:
       driver: journald
       options:

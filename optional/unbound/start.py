@@ -18,6 +18,8 @@ if os.path.exists(anchor):
     unbound = pwd.getpwnam("unbound")
     os.chown(anchor, unbound.pw_uid, unbound.pw_gid)
 
+# unbound refuses to start if the include path is missing, so a setup without the volume needs it too
+os.makedirs("/overrides", exist_ok=True)
 conf.jinja("/unbound.conf", os.environ, "/etc/unbound/unbound.conf")
 
 supervisor.start([

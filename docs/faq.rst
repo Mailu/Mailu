@@ -229,7 +229,7 @@ For that reason we do **not** support deployment on Docker hosts without iptable
 How can I override settings?
 ````````````````````````````
 
-Postfix, Dovecot, Nginx and Rspamd support overriding configuration files. Override files belong in
+Postfix, Dovecot, Nginx, Rspamd and Unbound support overriding configuration files. Override files belong in
 ``$ROOT/overrides``. Please refer to the official documentation of those programs for the
 correct syntax. The following file names will be taken as override configuration:
 
@@ -253,6 +253,9 @@ correct syntax. The following file names will be taken as override configuration
      :ref:`dovecot24-override-label`.
 - `Rspamd`_ - All files in the ``rspamd`` sub-directory.
 - `Roundcube`_ - All ``*.inc.php`` files in the ``roundcube`` sub directory.
+- `Unbound`_ - All ``*.conf`` files in the ``unbound`` sub-directory, for the optional resolver
+  container. They are read in alphabetical order after Mailu's settings, so start each file with
+  its clause, e.g. ``server:`` before a ``local-zone:`` or ``forward-zone:`` for a forwarder.
 
 To override the root location (``/``) in Nginx ``WEBROOT_REDIRECT`` needs to be set to ``none`` in the env file (see :ref:`web settings <web_settings>`).
 

@@ -1,0 +1,2620 @@
+# Translations template for Mailu.
+# Copyright (C) 2026 vggbg
+# This file is distributed under the same license as the Mailu project.
+# vggbg <v.georgiev@vgg-bg.com>, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Mailu Admin Webui\n"
+"Report-Msgid-Bugs-To: https://github.com/Mailu/Mailu/issues\n"
+"POT-Creation-Date: 2026-12-03 17:43+0300\n"
+"PO-Revision-Date: 2026-12-12 12:00+0300\n"
+"Last-Translator: vggbg <v.georgiev@vgg-bg.com>\n"
+"Language-Team: Bulgarian\n"
+"Language: bg\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Generated-By: Babel 2.19.0\n"
+
+#: mailu/oauth2.py:43
+msgid "Read and manage mail with IMAP"
+msgstr "Четене и управление на поща чрез IMAP"
+
+#: mailu/oauth2.py:44
+msgid "Retrieve mail with POP3"
+msgstr "Извличане на поща чрез POP3"
+
+#: mailu/oauth2.py:45
+msgid "Send mail with SMTP"
+msgstr "Изпращане на поща чрез SMTP"
+
+#: mailu/oauth2.py:46
+msgid "Manage server-side mail filters with Sieve"
+msgstr "Управление на сървърните филтри за поща със Sieve"
+
+#: mailu/oauth2.py:48
+msgid "Allow this app to refresh access without asking you to sign in again"
+msgstr "Разрешаване на това приложение да опреснява достъпа, без да изисква повторно влизане"
+
+#: mailu/oauth2.py:60
+msgid "Allow access"
+msgstr "Разрешаване на достъп"
+
+#: mailu/oauth2.py:61 mailu/ui/templates/confirm.html:16
+#: mailu/ui/templates/macros.html:122
+#: mailu/ui/templates/quarantine/confirm_delete.html:19
+#: mailu/ui/templates/quarantine/release.html:18
+msgid "Cancel"
+msgstr "Отказ"
+
+#: mailu/oauth2.py:345
+msgid "Choose at least one mail access scope."
+msgstr "Изберете поне един обхват на достъп до пощата."
+
+#: mailu/passkeys.py:89
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask the domain"
+" administrator to allow its AAGUID."
+msgstr ""
+"Този автентикатор е блокиран от домейн политиката за AAGUID. Помолете администратора на домейна да разреши неговия AAGUID."
+
+#: mailu/passkeys.py:97
+msgid ""
+"This domain only allows device-bound passkeys, but this authenticator is "
+"synced, backed up, or reports a multi-device credential."
+msgstr ""
+"Този домейн позволява само ключове за достъп, обвързани с устройството, но този автентикатор е синхронизиран, архивиран или докладва многоустройствени идентификационни данни."
+
+#: mailu/passkeys.py:103
+#, python-format
+msgid "This passkey does not meet the domain backup policy: %(reasons)s."
+msgstr "Този ключ за достъп не отговаря на домейн политиката за архивиране: %(reasons)s."
+
+#: mailu/passkeys.py:109
+msgid ""
+"the domain requires an attestation statement, but this authenticator "
+"provided none"
+msgstr ""
+"домейнът изисква декларация за удостоверяване, но този автентикатор не предостави такава"
+
+#: mailu/passkeys.py:111
+msgid ""
+"the domain denies attestation statements, but this authenticator provided"
+" one"
+msgstr ""
+"домейнът забранява декларации за удостоверяване, но този автентикатор предостави такава"
+
+#: mailu/passkeys.py:113
+#, python-format
+msgid "Attestation policy rejected this passkey: %(detail)s."
+msgstr "Политиката за удостоверяване отхвърли този ключ за достъп: %(detail)s."
+
+#: mailu/passkeys.py:218
+msgid ""
+"the domain requires a backup-eligible passkey, but this passkey is not "
+"backup-eligible"
+msgstr ""
+"домейнът изисква ключ за достъп, който може да бъде архивиран, но този ключ не може"
+
+#: mailu/passkeys.py:220
+msgid ""
+"the domain denies backup-eligible passkeys, but this passkey is backup-"
+"eligible"
+msgstr ""
+"домейнът забранява ключове за достъп, които могат да бъдат архивирани, но този ключ може"
+
+#: mailu/passkeys.py:222
+msgid ""
+"the domain requires a currently backed-up passkey, but this passkey is "
+"not backed up"
+msgstr ""
+"домейнът изисква текущо архивиран ключ за достъп, но този ключ не е архивиран"
+
+#: mailu/passkeys.py:224
+msgid ""
+"the domain denies currently backed-up passkeys, but this passkey is "
+"backed up"
+msgstr ""
+"домейнът забранява текущо архивирани ключове за достъп, но този ключ е архивиран"
+
+#: mailu/sso/forms.py:6 mailu/ui/forms.py:224
+msgid "E-mail"
+msgstr "Имейл"
+
+#: mailu/sso/forms.py:7 mailu/ui/forms.py:239 mailu/ui/forms.py:262
+#: mailu/ui/forms.py:269 mailu/ui/forms.py:363
+#: mailu/ui/templates/client.html:82 mailu/ui/templates/user/signup.html:30
+msgid "Password"
+msgstr "Парола"
+
+#: mailu/sso/forms.py:8
+msgid "After sign-in"
+msgstr "След влизане"
+
+#: mailu/sso/forms.py:8 mailu/ui/templates/sidebar.html:145
+#: mailu/ui/templates/user/settings.html:26
+msgid "Webmail"
+msgstr "Уебмейл"
+
+#: mailu/sso/forms.py:8
+msgid "Account settings"
+msgstr "Настройки на акаунта"
+
+#: mailu/sso/forms.py:10 mailu/sso/forms.py:12 mailu/sso/forms.py:13
+#: mailu/sso/templates/base_sso.html:7 mailu/sso/templates/base_sso.html:19
+#: mailu/sso/templates/login.html:4 mailu/sso/templates/sidebar_sso.html:50
+#: mailu/ui/templates/sidebar.html:196
+msgid "Sign in"
+msgstr "Влизане"
+
+#: mailu/sso/forms.py:16 mailu/ui/forms.py:268
+msgid "Current password"
+msgstr "Текуща парола"
+
+#: mailu/sso/forms.py:17 mailu/sso/forms.py:24
+msgid "New password"
+msgstr "Нова парола"
+
+#: mailu/sso/forms.py:18 mailu/sso/forms.py:25
+msgid "New password (again)"
+msgstr "Нова парола (отново)"
+
+#: mailu/sso/forms.py:20 mailu/sso/templates/base_sso.html:7
+#: mailu/sso/templates/base_sso.html:19
+msgid "Change password"
+msgstr "Промяна на паролата"
+
+#: mailu/sso/forms.py:29
+msgid "Set password"
+msgstr "Задаване на парола"
+
+#: mailu/sso/templates/account_setup.html:3
+msgid "Set up your account"
+msgstr "Настройте своя акаунт"
+
+#: mailu/sso/templates/account_setup.html:6
+msgid "Set up sign-in for"
+msgstr "Настройка на влизането за"
+
+#: mailu/sso/templates/account_setup.html:10
+#: mailu/sso/templates/pw_change.html:7
+#: mailu/ui/templates/user/passkey_create.html:14
+#: mailu/ui/templates/user/passkeys.html:62
+#: mailu/ui/templates/user/password.html:16
+msgid ""
+"Password changes and passkey creation are disabled for this user on the "
+"demo server. You can create other users to try these features."
+msgstr ""
+"Промяната на парола и създаването на ключове за достъп са деактивирани за този потребител на демо сървъра. Можете да създадете други потребители, за да изпробвате тези функции."
+
+#: mailu/sso/templates/account_setup.html:15
+msgid "Set a password"
+msgstr "Задайте парола"
+
+#: mailu/sso/templates/account_setup.html:25
+msgid "Or set up a passkey"
+msgstr "Или настройте ключ за достъп"
+
+#: mailu/sso/templates/account_setup.html:29
+msgid "A passkey is required for this account. Set one up to continue."
+msgstr "За този акаунт се изисква ключ за достъп. Настройте такъв, за да продължите."
+
+#: mailu/sso/templates/account_setup.html:36
+msgid "Passkey name"
+msgstr "Име на ключа за достъп"
+
+#: mailu/sso/templates/account_setup.html:37
+#: mailu/ui/templates/user/passkey_create.html:23
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "New passkey"
+msgstr "Нов ключ за достъп"
+
+#: mailu/sso/templates/account_setup.html:39
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "Set up a passkey"
+msgstr "Настройване на ключ за достъп"
+
+#: mailu/sso/templates/account_setup.html:64
+msgid "This browser does not support passkey registration."
+msgstr "Този браузър не поддържа регистрация на ключове за достъп."
+
+#: mailu/sso/templates/account_setup.html:88
+msgid "Passkey registration succeeded but no login redirect was returned."
+msgstr "Регистрацията на ключ за достъп беше успешна, но не беше върнато пренасочване за вход."
+
+#: mailu/sso/templates/account_setup.html:91
+msgid ""
+"Passkey setup was cancelled or timed out. Start again and complete the "
+"prompt on your device."
+msgstr ""
+"Настройката на ключа за достъп беше отменена или изтече времето за изчакване. Започнете отново и завършете подканата на вашето устройство."
+
+#: mailu/sso/templates/account_setup.html:92
+msgid "Passkey registration failed."
+msgstr "Регистрацията на ключ за достъп се провали."
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Show password"
+msgstr "Показване на паролата"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copied"
+msgstr "Копирано"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copy failed. Select and copy the text."
+msgstr "Копирането се провали. Изберете и копирайте текста."
+
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:9
+#: mailu/ui/templates/client.html:4 mailu/ui/templates/sidebar.html:90
+#: mailu/ui/templates/sidebar.html:153
+msgid "Client setup"
+msgstr "Настройка на клиента"
+
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:22
+#: mailu/ui/templates/sidebar.html:174
+msgid "Help"
+msgstr "Помощ"
+
+#: mailu/sso/templates/base_sso.html:25 mailu/sso/templates/sidebar_sso.html:64
+#: mailu/ui/forms.py:242 mailu/ui/templates/sidebar.html:203
+#: mailu/ui/templates/user/signup.html:4
+#: mailu/ui/templates/user/signup_domain.html:4
+msgid "Sign up"
+msgstr "Регистрация"
+
+#: mailu/sso/templates/base_sso.html:26 mailu/sso/templates/sidebar_sso.html:35
+#: mailu/ui/templates/domain/signup.html:4 mailu/ui/templates/sidebar.html:181
+msgid "Register a domain"
+msgstr "Регистриране на домейн"
+
+#: mailu/sso/templates/base_sso.html:27 mailu/sso/templates/sidebar_sso.html:43
+#: mailu/ui/templates/sidebar.html:8 mailu/ui/templates/sidebar.html:189
+msgid "Sign out"
+msgstr "Излизане"
+
+#: mailu/sso/templates/base_sso.html:30 mailu/ui/templates/base.html:39
+msgid "change language"
+msgstr "промяна на езика"
+
+#: mailu/sso/templates/login.html:8
+msgid "or"
+msgstr "или"
+
+#: mailu/sso/templates/login.html:9
+msgid "Use a passkey"
+msgstr "Използване на ключ за достъп"
+
+#: mailu/sso/templates/login.html:71
+msgid ""
+"This server requires passkey sign-in. Use a supported browser or device; "
+"accounts without a passkey need an account setup link from an "
+"administrator."
+msgstr ""
+"Този сървър изисква влизане с ключ за достъп. Използвайте поддържан браузър или устройство; акаунтите без ключ за достъп се нуждаят от връзка за настройка на акаунта от администратор."
+
+#: mailu/sso/templates/login.html:79
+msgid "Waiting for passkey..."
+msgstr "Изчакване на ключ за достъп..."
+
+#: mailu/sso/templates/login.html:106
+msgid ""
+"This browser does not support passkey sign-in. Use a supported browser or"
+" device."
+msgstr ""
+"Този браузър не поддържа влизане с ключ за достъп. Използвайте поддържан браузър или устройство."
+
+#: mailu/sso/templates/login.html:107
+msgid ""
+"This browser does not support passkey sign-in. Use your email and "
+"password instead."
+msgstr ""
+"Този браузър не поддържа влизане с ключ за достъп. Вместо това използвайте своя имейл и парола."
+
+#: mailu/sso/templates/login.html:129
+msgid "No passkey was selected. Try again."
+msgstr "Не беше избран ключ за достъп. Опитайте отново."
+
+#: mailu/sso/templates/login.html:130
+msgid "No passkey was selected. Try again or sign in with your password."
+msgstr "Не беше избран ключ за достъп. Опитайте отново или влезте с паролата си."
+
+#: mailu/sso/templates/login.html:136 mailu/sso/templates/login.html:179
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again."
+msgstr ""
+"Не беше избран ключ за достъп, той беше недостъпен или времето за изчакване на заявката изтече. Опитайте отново."
+
+#: mailu/sso/templates/login.html:137 mailu/sso/templates/login.html:180
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again, or sign in with your email and password."
+msgstr ""
+"Не беше избран ключ за достъп, той беше недостъпен или времето за изчакване на заявката изтече. Опитайте отново или влезте с вашия имейл и парола."
+
+#: mailu/sso/templates/login.html:139 mailu/sso/templates/login.html:182
+msgid ""
+"Passkey sign-in is blocked for this site. Check that you are using the "
+"configured Mailu hostname over HTTPS."
+msgstr ""
+"Влизането с ключ за достъп е блокирано за този сайт. Уверете се, че използвате конфигурираното име на хост на Mailu през HTTPS."
+
+#: mailu/sso/templates/login.html:142 mailu/sso/templates/login.html:185
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or device."
+msgstr ""
+"Този браузър или устройство не поддържа влизане с ключ за достъп. Използвайте поддържан браузър или устройство."
+
+#: mailu/sso/templates/login.html:143 mailu/sso/templates/login.html:186
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or sign in with your password."
+msgstr ""
+"Този браузър или устройство не поддържа влизане с ключ за достъп. Използвайте поддържан браузър или влезте с паролата си."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again."
+msgstr "Влизането с ключ за достъп се провали. Опитайте отново."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again or use your password."
+msgstr "Влизането с ключ за достъп се провали. Опитайте отново или използвайте паролата си."
+
+#: mailu/sso/templates/login.html:188
+msgid "Passkey autofill sign-in failed. Select “Use a passkey” to try again."
+msgstr "Автоматичното попълване на ключ за достъп се провали. Изберете „Използване на ключ за достъп“, за да опитате отново."
+
+#: mailu/sso/templates/pw_change.html:18
+msgid "Set up a passkey instead"
+msgstr "Вместо това настройте ключ за достъп"
+
+#: mailu/sso/templates/sidebar_sso.html:4 mailu/ui/templates/sidebar.html:140
+msgid "Go to"
+msgstr "Отидете на"
+
+#: mailu/sso/templates/sidebar_sso.html:16 mailu/ui/templates/sidebar.html:168
+msgid "Website"
+msgstr "Уебсайт"
+
+#: mailu/sso/templates/oauth2/authorize.html:4
+msgid "Authorize mail access"
+msgstr "Оторизиране на достъп до поща"
+
+#: mailu/sso/templates/oauth2/authorize.html:8
+#, python-format
+msgid ""
+"%(sitename)s is asking you to allow the mail application identified by "
+"public client ID <code>mailu</code> to access the mailbox for %(email)s."
+msgstr ""
+"%(sitename)s ви моли да разрешите на пощенското приложение, идентифицирано с публичен клиентски ID <code>mailu</code>, да има достъп до пощенската кутия за %(email)s."
+
+#: mailu/sso/templates/oauth2/authorize.html:9
+msgid ""
+"This public client ID does not verify the name or identity of the "
+"application requesting access."
+msgstr ""
+"Този публичен клиентски ID не проверява името или самоличността на приложението, което иска достъп."
+
+#: mailu/sso/templates/oauth2/authorize.html:13
+msgid "Choose what this app can access"
+msgstr "Изберете до какво може да има достъп това приложение"
+
+#: mailu/sso/templates/oauth2/authorize.html:14
+msgid "Mail access scopes"
+msgstr "Обхвати на достъп до пощата"
+
+#: mailu/sso/templates/oauth2/authorize.html:24
+msgid ""
+"Offline access lets the app refresh its access token without asking you "
+"to sign in again. If you turn it off, you will need to authorize the app "
+"again after the access token expires."
+msgstr ""
+"Офлайн достъпът позволява на приложението да опреснява своя токен за достъп, без да ви моли да влезете отново. Ако го изключите, ще трябва да оторизирате приложението отново, след като токенът за достъп изтече."
+
+#: mailu/sso/views/base.py:41
+msgid ""
+"After signing in, you will be redirected to approve this mail app’s "
+"requested access."
+msgstr ""
+"След влизане ще бъдете пренасочени, за да одобрите заявения достъп на това пощенско приложение."
+
+#: mailu/sso/views/base.py:70
+msgid "Too many attempts from your IP (rate-limit)"
+msgstr "Твърде много опити от вашия IP (ограничение на честотата)"
+
+#: mailu/sso/views/base.py:73
+msgid "Too many attempts for this user (rate-limit)"
+msgstr "Твърде много опити за този потребител (ограничение на честотата)"
+
+#: mailu/sso/views/base.py:82
+#, python-brace-format
+msgid ""
+"For phishing-resistant sign-in, use a passkey next time. <a "
+"href=\"{}\">Manage passkeys</a>."
+msgstr ""
+"За влизане, устойчиво на фишинг, използвайте ключ за достъп следващия път. <a href=\"{}\">Управление на ключове за достъп</a>."
+
+#: mailu/sso/views/base.py:108
+msgid "This account uses passkeys. Select “Use a passkey” to sign in."
+msgstr "Този акаунт използва ключове за достъп. Изберете „Използване на ключ за достъп“, за да влезете."
+
+#: mailu/sso/views/base.py:111
+msgid "Wrong e-mail or password"
+msgstr "Грешен имейл или парола"
+
+#: mailu/sso/views/base.py:123 mailu/ui/views/users.py:211
+msgid "Password sign-in is disabled because passkeys are required."
+msgstr "Влизането с парола е деактивирано, защото се изискват ключове за достъп."
+
+#: mailu/sso/views/base.py:135
+msgid "The new password can't be the same as the old password"
+msgstr "Новата парола не може да бъде същата като старата парола"
+
+#: mailu/sso/views/base.py:138
+msgid "The new passwords don't match"
+msgstr "Новите пароли не съвпадат"
+
+#: mailu/sso/views/base.py:149
+msgid "The current password is incorrect!"
+msgstr "Текущата парола е неправилна!"
+
+#: mailu/sso/views/passkeys.py:137
+msgid ""
+"That email address is no longer available. Start signup again with a "
+"different address."
+msgstr ""
+"Този имейл адрес вече не е достъпен. Започнете регистрацията отново с друг адрес."
+
+#: mailu/sso/views/passkeys.py:197
+msgid "Your account is ready. You can now sign in with your passkey."
+msgstr "Вашият акаунт е готов. Вече можете да влезете с вашия ключ за достъп."
+
+#: mailu/sso/views/passkeys.py:253
+msgid "Passkey added. You can now sign in."
+msgstr "Ключът за достъп е добавен. Вече можете да влезете."
+
+#: mailu/sso/views/passkeys.py:271 mailu/ui/forms.py:19
+msgid "Passwords should not start or end with whitespaces"
+msgstr "Паролите не трябва да започват или завършват с интервали"
+
+#: mailu/sso/views/passkeys.py:283
+msgid "Password set. You can now sign in."
+msgstr "Паролата е зададена. Вече можете да влезете."
+
+#: mailu/sso/views/passkeys.py:370
+msgid ""
+"This passkey is not available for an enabled account. Check the email "
+"address and choose a passkey registered to that account."
+msgstr ""
+"Този ключ за достъп не е наличен за активиран акаунт. Проверете имейл адреса и изберете ключ за достъп, регистриран за този акаунт."
+
+#: mailu/sso/views/passkeys.py:383
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask your "
+"domain administrator to allow this authenticator."
+msgstr ""
+"Този автентикатор е блокиран от домейн политиката за AAGUID. Помолете вашия администратор на домейна да разреши този автентикатор."
+
+#: mailu/sso/views/passkeys.py:412
+msgid ""
+"This domain requires user verification. Retry and complete PIN, "
+"biometric, or device verification on your passkey."
+msgstr ""
+"Този домейн изисква потвърждение на потребителя. Опитайте отново и завършете проверката с PIN, биометрични данни или устройство на вашия ключ за достъп."
+
+#: mailu/sso/views/passkeys.py:417 mailu/sso/views/passkeys.py:449
+msgid ""
+"This domain requires the passkey signature counter to increase, but it "
+"did not. Use another passkey or ask your domain administrator to change "
+"this requirement."
+msgstr ""
+"Този домейн изисква броячът на подписа на ключа за достъп да се увеличава, но това не се случи. Използвайте друг ключ за достъп или помолете вашия администратор на домейна да промени това изискване."
+
+#: mailu/sso/views/passkeys.py:422
+msgid ""
+"The passkey response could not be verified. Its signature, site, or sign-"
+"in challenge did not match; check the Mailu hostname and try again."
+msgstr ""
+"Отговорът на ключа за достъп не можа да бъде проверен. Неговият подпис, сайт или предизвикателство за влизане не съвпадат; проверете името на хоста на Mailu и опитайте отново."
+
+#: mailu/sso/views/passkeys.py:437
+#, python-format
+msgid ""
+"This passkey does not meet the domain backup policy: %(reasons)s. Change "
+"the backup eligibility or backup state policy, or use a passkey that "
+"meets it."
+msgstr ""
+"Този ключ за достъп не отговаря на домейн политиката за архивиране: %(reasons)s. Променете политиката за допустимост за архивиране или състоянието на архивиране, или използвайте ключ за достъп, който отговаря на изискванията."
+
+#: mailu/sso/views/passkeys.py:466
+msgid ""
+"This domain only allows device-bound passkeys. This passkey is synced, "
+"backed up, or reported as a multi-device credential; use a device-bound "
+"passkey or ask your domain administrator to change this requirement."
+msgstr ""
+"Този домейн позволява само ключове за достъп, обвързани с устройството. Този ключ е синхронизиран, архивиран или докладван като идентификационни данни за множество устройства; използвайте ключ за достъп, обвързан с устройството, или помолете вашия администратор на домейна да промени това изискване."
+
+#: mailu/ui/forms.py:24 mailu/ui/forms.py:42 mailu/ui/forms.py:45
+msgid "Invalid email address."
+msgstr "Невалиден имейл адрес."
+
+#: mailu/ui/forms.py:55
+msgid "Invalid list of folders."
+msgstr "Невалиден списък с папки."
+
+#: mailu/ui/forms.py:64
+msgid "Confirm"
+msgstr "Потвърждаване"
+
+#: mailu/ui/forms.py:69
+msgid "Trusted ARC signer domains"
+msgstr "Доверени домейни на подписващи ARC"
+
+#: mailu/ui/forms.py:70
+msgid "Greylist whitelist IPs and CIDRs"
+msgstr "IP адреси и CIDR в белия списък на Greylist"
+
+#: mailu/ui/forms.py:71
+msgid "Greylist whitelist domains"
+msgstr "Домейни в белия списък на Greylist"
+
+#: mailu/ui/forms.py:72
+msgid "URL patterns to reject"
+msgstr "URL шаблони за отхвърляне"
+
+#: mailu/ui/forms.py:73
+msgid "Blacklisted sender domains"
+msgstr "Домейни на податели в черния списък"
+
+#: mailu/ui/forms.py:74
+msgid "Whitelisted sender domains"
+msgstr "Домейни на податели в белия списък"
+
+#: mailu/ui/forms.py:75
+msgid "URL redirector domains"
+msgstr "Домейни за URL пренасочване"
+
+#: mailu/ui/forms.py:76
+msgid "Enable quarantine summary emails"
+msgstr "Активиране на имейли с обобщение на карантината"
+
+#: mailu/ui/forms.py:77
+msgid "Summary frequency"
+msgstr "Честота на обобщението"
+
+#: mailu/ui/forms.py:78
+msgid "Every day"
+msgstr "Всеки ден"
+
+#: mailu/ui/forms.py:79
+msgid "Every week"
+msgstr "Всяка седмица"
+
+#: mailu/ui/forms.py:80
+msgid "Every month"
+msgstr "Всеки месец"
+
+#: mailu/ui/forms.py:82
+msgid "Summary email subject"
+msgstr "Тема на имейла с обобщение"
+
+#: mailu/ui/forms.py:84 mailu/ui/forms.py:373
+msgid "Enter a subject on one line."
+msgstr "Въведете тема на един ред."
+
+#: mailu/ui/forms.py:86
+msgid "Summary email template (HTML)"
+msgstr "Шаблон на имейла с обобщение (HTML)"
+
+#: mailu/ui/forms.py:89
+msgid "Send me a test"
+msgstr "Изпрати ми тестово"
+
+#: mailu/ui/forms.py:90
+msgid "Save spam settings"
+msgstr "Запазване на настройките за спам"
+
+#: mailu/ui/forms.py:98 mailu/ui/forms.py:202
+#: mailu/ui/templates/domain/details.html:20
+#: mailu/ui/templates/domain/list.html:19 mailu/ui/templates/relay/list.html:18
+msgid "Domain name"
+msgstr "Име на домейн"
+
+#: mailu/ui/forms.py:99
+msgid "Maximum user count"
+msgstr "Максимален брой потребители"
+
+#: mailu/ui/forms.py:100
+msgid "Maximum alias count"
+msgstr "Максимален брой псевдоними"
+
+#: mailu/ui/forms.py:101
+msgid "Maximum user quota"
+msgstr "Максимална квота за потребител"
+
+#: mailu/ui/forms.py:102
+msgid "Maximum domain storage"
+msgstr "Максимално хранилище за домейна"
+
+#: mailu/ui/forms.py:103 mailu/ui/templates/domain/list.html:24
+msgid "Enable sign-up"
+msgstr "Активиране на регистрацията"
+
+#: mailu/ui/forms.py:104
+msgid "Enable Global Anonymous Email Service"
+msgstr "Активиране на глобалната анонимна имейл услуга"
+
+#: mailu/ui/forms.py:105 mailu/ui/forms.py:152
+msgid "Require all users to enroll a passkey"
+msgstr "Изискване всички потребители да се регистрират с ключ за достъп"
+
+#: mailu/ui/forms.py:106 mailu/ui/forms.py:153
+msgid "Enforce AAGUID restrictions"
+msgstr "Прилагане на ограниченията за AAGUID"
+
+#: mailu/ui/forms.py:107 mailu/ui/forms.py:154
+msgid "AAGUID list behavior"
+msgstr "Поведение на списъка с AAGUID"
+
+#: mailu/ui/forms.py:108 mailu/ui/forms.py:155
+msgid "Allow only listed AAGUIDs"
+msgstr "Разрешаване само на изброените AAGUID"
+
+#: mailu/ui/forms.py:109 mailu/ui/forms.py:156
+msgid "Block listed AAGUIDs"
+msgstr "Блокиране на изброените AAGUID"
+
+#: mailu/ui/forms.py:111 mailu/ui/forms.py:158
+msgid "AAGUIDs (one UUID per line)"
+msgstr "AAGUID (един UUID на ред)"
+
+#: mailu/ui/forms.py:112 mailu/ui/forms.py:159
+msgid "Require user verification (PIN or biometrics)"
+msgstr "Изискване за потвърждение на потребителя (PIN или биометрични данни)"
+
+#: mailu/ui/forms.py:113 mailu/ui/forms.py:160
+msgid "Backup eligibility policy"
+msgstr "Политика за допустимост за архивиране"
+
+#: mailu/ui/forms.py:114 mailu/ui/forms.py:119 mailu/ui/forms.py:125
+#: mailu/ui/forms.py:161 mailu/ui/forms.py:166 mailu/ui/forms.py:172
+msgid "Optional"
+msgstr "По избор"
+
+#: mailu/ui/forms.py:115 mailu/ui/forms.py:162
+msgid "Require backup-eligible passkeys"
+msgstr "Изискване на ключове за достъп, които могат да бъдат архивирани"
+
+#: mailu/ui/forms.py:116 mailu/ui/forms.py:163
+msgid "Deny backup-eligible passkeys"
+msgstr "Забрана на ключове за достъп, които могат да бъдат архивирани"
+
+#: mailu/ui/forms.py:118 mailu/ui/forms.py:165
+msgid "Backup state policy"
+msgstr "Политика за състоянието на архивиране"
+
+#: mailu/ui/forms.py:120 mailu/ui/forms.py:167
+msgid "Require passkeys to be currently backed up"
+msgstr "Изискване ключовете за достъп да бъдат архивирани в момента"
+
+#: mailu/ui/forms.py:121 mailu/ui/forms.py:168
+msgid "Deny currently backed-up passkeys"
+msgstr "Забрана на текущо архивираните ключове за достъп"
+
+#: mailu/ui/forms.py:123 mailu/ui/forms.py:170
+msgid "Require signature counter to increase at every login"
+msgstr "Изискване броячът на подписа да се увеличава при всяко влизане"
+
+#: mailu/ui/forms.py:124 mailu/ui/forms.py:171
+msgid "Authenticator attestation policy"
+msgstr "Политика за удостоверяване на автентикатор"
+
+#: mailu/ui/forms.py:126 mailu/ui/forms.py:173
+msgid "Require an attestation statement"
+msgstr "Изискване на декларация за удостоверяване"
+
+#: mailu/ui/forms.py:127 mailu/ui/forms.py:174
+msgid "Deny an attestation statement"
+msgstr "Забрана на декларация за удостоверяване"
+
+#: mailu/ui/forms.py:129 mailu/ui/forms.py:176
+msgid "Only allow device-bound passkeys"
+msgstr "Разрешаване само на ключове за достъп, обвързани с устройството"
+
+#: mailu/ui/forms.py:131 mailu/ui/forms.py:177
+msgid "Resident passkey preference"
+msgstr "Предпочитание за резидентен ключ за достъп"
+
+#: mailu/ui/forms.py:132 mailu/ui/forms.py:178
+msgid "Discouraged"
+msgstr "Не се препоръчва"
+
+#: mailu/ui/forms.py:133 mailu/ui/forms.py:179
+msgid "Preferred"
+msgstr "Предпочитано"
+
+#: mailu/ui/forms.py:134 mailu/ui/forms.py:180
+msgid "Required"
+msgstr "Задължително"
+
+#: mailu/ui/forms.py:137 mailu/ui/forms.py:219 mailu/ui/forms.py:230
+#: mailu/ui/forms.py:309 mailu/ui/forms.py:329
+#: mailu/ui/templates/alias/list.html:22
+#: mailu/ui/templates/domain/details.html:23
+#: mailu/ui/templates/domain/list.html:23 mailu/ui/templates/relay/list.html:20
+#: mailu/ui/templates/token/list.html:26 mailu/ui/templates/user/list.html:25
+msgid "Comment"
+msgstr "Коментар"
+
+#: mailu/ui/forms.py:138 mailu/ui/forms.py:182 mailu/ui/forms.py:213
+#: mailu/ui/forms.py:220 mailu/ui/forms.py:234 mailu/ui/forms.py:330
+msgid "Save"
+msgstr "Запазване"
+
+#: mailu/ui/forms.py:198
+msgid "Enter valid AAGUID UUIDs, one per line."
+msgstr "Въведете валидни AAGUID UUID, един на ред."
+
+#: mailu/ui/forms.py:203
+msgid "Initial admin"
+msgstr "Първоначален администратор"
+
+#: mailu/ui/forms.py:204
+msgid "Admin password"
+msgstr "Администраторска парола"
+
+#: mailu/ui/forms.py:205 mailu/ui/forms.py:240
+msgid "Confirm password"
+msgstr "Потвърдете паролата"
+
+#: mailu/ui/forms.py:208
+msgid "Create"
+msgstr "Създаване"
+
+#: mailu/ui/forms.py:212
+msgid "Alternative name"
+msgstr "Алтернативно име"
+
+#: mailu/ui/forms.py:217
+msgid "Relayed domain name"
+msgstr "Име на релейния домейн"
+
+#: mailu/ui/forms.py:218 mailu/ui/templates/relay/list.html:19
+msgid "Remote host"
+msgstr "Отдалечен хост"
+
+#: mailu/ui/forms.py:225 mailu/ui/templates/domain/list.html:22
+#: mailu/ui/templates/user/list.html:24
+#: mailu/ui/templates/user/signup_domain.html:17
+msgid "Quota"
+msgstr "Квота"
+
+#: mailu/ui/forms.py:226
+msgid "Allow IMAP access"
+msgstr "Разрешаване на IMAP достъп"
+
+#: mailu/ui/forms.py:227
+msgid "Allow POP3 access"
+msgstr "Разрешаване на POP3 достъп"
+
+#: mailu/ui/forms.py:228
+msgid "Allow the user to spoof the sender (send email as anyone)"
+msgstr "Разрешаване на потребителя да подправя подателя (да изпраща имейли от името на всеки)"
+
+#: mailu/ui/forms.py:229 mailu/ui/forms.py:249
+#: mailu/ui/templates/user/settings.html:21
+msgid "Displayed name"
+msgstr "Показвано име"
+
+#: mailu/ui/forms.py:231
+msgid "Enabled"
+msgstr "Активирано"
+
+#: mailu/ui/forms.py:232
+msgid "Force password change at next login"
+msgstr "Принудителна промяна на паролата при следващо влизане"
+
+#: mailu/ui/forms.py:233
+msgid "Require passkey"
+msgstr "Изискване на ключ за достъп"
+
+#: mailu/ui/forms.py:238
+msgid "Email address"
+msgstr "Имейл адрес"
+
+#: mailu/ui/forms.py:248
+msgid "Preferred webmail"
+msgstr "Предпочитан уебмейл"
+
+#: mailu/ui/forms.py:250
+msgid "OpenPGP public key"
+msgstr "Публичен ключ OpenPGP"
+
+#: mailu/ui/forms.py:251
+msgid "Publish OpenPGP key"
+msgstr "Публикуване на OpenPGP ключ"
+
+#: mailu/ui/forms.py:252
+msgid "Enable spam filter"
+msgstr "Активиране на спам филтъра"
+
+#: mailu/ui/forms.py:253
+msgid "Enable marking spam mails as read"
+msgstr "Активиране на маркирането на спам имейлите като прочетени"
+
+#: mailu/ui/forms.py:254
+msgid "Spam filter tolerance"
+msgstr "Толеранс на спам филтъра"
+
+#: mailu/ui/forms.py:255
+msgid "Enable forwarding"
+msgstr "Активиране на препращането"
+
+#: mailu/ui/forms.py:256
+msgid "Keep a copy of the emails"
+msgstr "Запазване на копие от имейлите"
+
+#: mailu/ui/forms.py:257 mailu/ui/forms.py:328
+#: mailu/ui/templates/alias/anonaliases.html:29
+#: mailu/ui/templates/alias/list.html:21
+msgid "Destination"
+msgstr "Дестинация"
+
+#: mailu/ui/forms.py:258
+msgid "Save settings"
+msgstr "Запазване на настройките"
+
+#: mailu/ui/forms.py:263 mailu/ui/forms.py:270
+msgid "Password check"
+msgstr "Проверка на паролата"
+
+#: mailu/ui/forms.py:265 mailu/ui/forms.py:272
+#: mailu/ui/templates/sidebar.html:44
+msgid "Update password"
+msgstr "Актуализиране на паролата"
+
+#: mailu/ui/forms.py:275
+msgid "Enable automatic reply"
+msgstr "Активиране на автоматичен отговор"
+
+#: mailu/ui/forms.py:276
+msgid "Reply subject"
+msgstr "Тема на отговора"
+
+#: mailu/ui/forms.py:277
+msgid "Message"
+msgstr "Съобщение"
+
+#: mailu/ui/forms.py:279 mailu/ui/templates/user/reply.html:15
+msgid "When to reply"
+msgstr "Кога да се отговаря"
+
+#: mailu/ui/forms.py:279
+msgid "On selected dates"
+msgstr "На избрани дати"
+
+#: mailu/ui/forms.py:279
+msgid "Until I turn it off"
+msgstr "Докато не го изключа"
+
+#: mailu/ui/forms.py:280
+msgid "First day away"
+msgstr "Първи ден на отсъствие"
+
+#: mailu/ui/forms.py:281
+msgid "Last day away"
+msgstr "Последен ден на отсъствие"
+
+#: mailu/ui/forms.py:282
+msgid "Save automatic reply"
+msgstr "Запазване на автоматичния отговор"
+
+#: mailu/ui/forms.py:296
+msgid "Choose both the first and last day away."
+msgstr "Изберете както първия, така и последния ден на отсъствие."
+
+#: mailu/ui/forms.py:299
+msgid "The last day away must be on or after the first day."
+msgstr "Последният ден на отсъствие трябва да бъде на или след първия ден."
+
+#: mailu/ui/forms.py:306
+msgid "Authentication token (shown once)"
+msgstr "Токен за удостоверяване (показва се веднъж)"
+
+#: mailu/ui/forms.py:311 mailu/ui/templates/token/list.html:27
+msgid "Authorized IP"
+msgstr "Оторизиран IP адрес"
+
+#: mailu/ui/forms.py:313
+msgid "Create and activate token"
+msgstr "Създаване и активиране на токен"
+
+#: mailu/ui/forms.py:325 mailu/ui/templates/alias/anonaliases.html:27
+msgid "Alias"
+msgstr "Псевдоним"
+
+#: mailu/ui/forms.py:327
+msgid "Use SQL LIKE Syntax (e.g. for catch-all aliases)"
+msgstr "Използване на SQL LIKE синтаксис (напр. за catch-all псевдоними)"
+
+#: mailu/ui/forms.py:334 mailu/ui/forms.py:339 mailu/ui/forms.py:344
+msgid "Accounts"
+msgstr "Акаунти"
+
+#: mailu/ui/forms.py:335 mailu/ui/forms.py:340 mailu/ui/forms.py:368
+msgid "Submit"
+msgstr "Изпращане"
+
+#: mailu/ui/forms.py:345 mailu/ui/templates/manager/access_create.html:18
+#: mailu/ui/templates/manager/access_list.html:12
+msgid "Grant access"
+msgstr "Предоставяне на достъп"
+
+#: mailu/ui/forms.py:349 mailu/ui/templates/alias/anonaliases.html:28
+#: mailu/ui/templates/user/signup_domain.html:15
+msgid "Domain"
+msgstr "Домейн"
+
+#: mailu/ui/forms.py:350
+msgid "Hostname (optional)"
+msgstr "Име на хост (по избор)"
+
+#: mailu/ui/forms.py:351
+msgid "Note (optional)"
+msgstr "Бележка (по избор)"
+
+#: mailu/ui/forms.py:352 mailu/ui/templates/alias/anonaliases.html:13
+msgid "Generate alias"
+msgstr "Генериране на псевдоним"
+
+#: mailu/ui/forms.py:356
+msgid "Protocol"
+msgstr "Протокол"
+
+#: mailu/ui/forms.py:359
+msgid "Hostname or IP"
+msgstr "Име на хост или IP"
+
+#: mailu/ui/forms.py:360 mailu/ui/templates/client.html:24
+#: mailu/ui/templates/client.html:49
+msgid "TCP port"
+msgstr "TCP порт"
+
+#: mailu/ui/forms.py:361
+msgid "Enable TLS"
+msgstr "Активиране на TLS"
+
+#: mailu/ui/forms.py:362 mailu/ui/templates/client.html:32
+#: mailu/ui/templates/client.html:57 mailu/ui/templates/client.html:78
+#: mailu/ui/templates/fetch/list.html:21
+msgid "Username"
+msgstr "Потребителско име"
+
+#: mailu/ui/forms.py:364
+msgid "Keep emails on the server"
+msgstr "Запазване на имейлите на сървъра"
+
+#: mailu/ui/forms.py:365
+msgid "Rescan emails locally"
+msgstr "Повторно сканиране на имейлите локално"
+
+#: mailu/ui/forms.py:366
+msgid "Keep original metadata"
+msgstr "Запазване на оригиналните метаданни"
+
+#: mailu/ui/forms.py:367
+msgid "Folders to fetch on the server"
+msgstr "Папки за извличане на сървъра"
+
+#: mailu/ui/forms.py:372
+msgid "Announcement subject"
+msgstr "Тема на съобщението"
+
+#: mailu/ui/forms.py:374
+msgid "Announcement body"
+msgstr "Тяло на съобщението"
+
+#: mailu/ui/forms.py:376
+msgid "Send"
+msgstr "Изпращане"
+
+#: mailu/ui/user_picker.py:37
+msgid "Already has access"
+msgstr "Вече има достъп"
+
+#: mailu/ui/user_picker.py:69
+msgid "Search by email or name; select one or more accounts"
+msgstr "Търсене по имейл или име; изберете един или повече акаунти"
+
+#: mailu/ui/user_picker.py:70
+msgid "No matching accounts"
+msgstr "Няма съвпадащи акаунти"
+
+#: mailu/ui/templates/alias/create.html:21 mailu/ui/user_picker.py:71
+msgid "Searching…"
+msgstr "Търсене…"
+
+#: mailu/ui/user_picker.py:72
+msgid "Could not load accounts. Try searching again."
+msgstr "Акаунтите не можаха да се заредят. Опитайте да търсите отново."
+
+#: mailu/ui/user_picker.py:73
+msgid "More than 50 matches. Keep typing to narrow the search."
+msgstr "Повече от 50 съвпадения. Продължете да пишете, за да стесните търсенето."
+
+#: mailu/ui/user_picker.py:74
+msgid "_COUNT_ accounts selected"
+msgstr "Избрани са _COUNT_ акаунта"
+
+#: mailu/ui/user_picker.py:84
+msgid "Some selected accounts are unavailable or outside your permissions."
+msgstr "Някои от избраните акаунти са недостъпни или извън вашите разрешения."
+
+#: mailu/ui/templates/announcement.html:2 mailu/ui/templates/sidebar.html:116
+msgid "Announcement"
+msgstr "Съобщение"
+
+#: mailu/ui/templates/announcement.html:3
+msgid "Send an email to all mailboxes"
+msgstr "Изпращане на имейл до всички пощенски кутии"
+
+#: mailu/ui/templates/announcement.html:5
+msgid ""
+"Delivery failed for these mailboxes. Preview again to retry only these "
+"recipients."
+msgstr ""
+"Доставката се провали за тези пощенски кутии. Прегледайте отново, за да опитате повторно само с тези получатели."
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Review announcement"
+msgstr "Преглед на съобщението"
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Compose announcement"
+msgstr "Съставяне на съобщение"
+
+#: mailu/ui/templates/announcement.html:13
+#: mailu/ui/templates/quarantine/detail.html:7
+msgid "From"
+msgstr "От"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "To"
+msgstr "До"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "Failed deliveries only"
+msgstr "Само неуспешни доставки"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "All mailboxes"
+msgstr "Всички пощенски кутии"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "recipients"
+msgstr "получатели"
+
+#: mailu/ui/templates/announcement.html:18
+msgid "Plain-text version"
+msgstr "Версия с чист текст"
+
+#: mailu/ui/templates/announcement.html:22
+msgid "Confirm to send this message to the recipients shown above."
+msgstr "Потвърдете, за да изпратите това съобщение до показаните по-горе получатели."
+
+#: mailu/ui/templates/announcement.html:26
+msgid ""
+"Send a test copy to yourself to check how the message appears in your "
+"mail client."
+msgstr ""
+"Изпратете си тестово копие, за да проверите как изглежда съобщението в вашия пощенски клиент."
+
+#: mailu/ui/templates/announcement.html:31
+msgid "Send announcement"
+msgstr "Изпращане на съобщението"
+
+#: mailu/ui/templates/announcement.html:32
+#: mailu/ui/templates/user/reply.html:39
+msgid "Back to editing"
+msgstr "Обратно към редактирането"
+
+#: mailu/ui/templates/announcement.html:34
+#: mailu/ui/templates/user/reply.html:34
+msgid "Preview"
+msgstr "Преглед"
+
+#: mailu/ui/templates/announcement.html:35
+msgid "Send me a test email"
+msgstr "Изпрати ми тестов имейл"
+
+#: mailu/ui/templates/antispam.html:4 mailu/ui/templates/sidebar.html:134
+#: mailu/ui/templates/user/settings.html:41
+msgid "Antispam"
+msgstr "Антиспам"
+
+#: mailu/ui/templates/antispam.html:8 mailu/ui/templates/antispam.html:12
+msgid "RSPAMD status page"
+msgstr "Страница за състоянието на RSPAMD"
+
+#: mailu/ui/templates/base.html:8
+msgid "Admin page for"
+msgstr "Администраторска страница за"
+
+#: mailu/ui/templates/base.html:21
+msgid "toggle sidebar"
+msgstr "показване/скриване на страничната лента"
+
+#: mailu/ui/templates/base.html:76
+msgid "You are managing another account:"
+msgstr "Управлявате друг акаунт:"
+
+#: mailu/ui/templates/client.html:8
+msgid "configure your email client"
+msgstr "конфигурирайте своя имейл клиент"
+
+#: mailu/ui/templates/client.html:13
+msgid ""
+"Create a separate authentication token for each email app or device. "
+"Enter the token in the app's password field for both incoming (IMAP) and "
+"outgoing (SMTP) mail, and let the app remember it."
+msgstr ""
+"Създайте отделен токен за удостоверяване за всяко имейл приложение или устройство. Въведете токена в полето за парола на приложението както за входяща (IMAP), така и за изходяща (SMTP) поща, и оставете приложението да го запомни."
+
+#: mailu/ui/templates/client.html:14 mailu/ui/templates/token/create.html:4
+#: mailu/ui/templates/user/settings.html:15
+msgid "Create an authentication token"
+msgstr "Създаване на токен за удостоверяване"
+
+#: mailu/ui/templates/client.html:15
+msgid "Download Thunderbird OAuth2 add-on (.xpi)"
+msgstr "Изтегляне на добавката Thunderbird OAuth2 (.xpi)"
+
+#: mailu/ui/templates/client.html:17
+msgid "Incoming mail"
+msgstr "Входяща поща"
+
+#: mailu/ui/templates/client.html:20 mailu/ui/templates/client.html:45
+msgid "Mail protocol"
+msgstr "Пощенски протокол"
+
+#: mailu/ui/templates/client.html:28 mailu/ui/templates/client.html:53
+msgid "Server name"
+msgstr "Име на сървъра"
+
+#: mailu/ui/templates/client.html:36 mailu/ui/templates/client.html:61
+msgid "Authentication token"
+msgstr "Токен за удостоверяване"
+
+#: mailu/ui/templates/client.html:42
+msgid "Outgoing mail"
+msgstr "Изходяща поща"
+
+#: mailu/ui/templates/client.html:67 mailu/ui/templates/sidebar.html:161
+msgid "Contacts and calendars"
+msgstr "Контакти и календари"
+
+#: mailu/ui/templates/client.html:70
+msgid "Protocols"
+msgstr "Протоколи"
+
+#: mailu/ui/templates/client.html:74
+msgid "Server URL"
+msgstr "URL на сървъра"
+
+#: mailu/ui/templates/client.html:83
+msgid "Use an authentication token for this device."
+msgstr "Използвайте токен за удостоверяване за това устройство."
+
+#: mailu/ui/templates/client.html:87
+msgid "Manage contacts and calendars"
+msgstr "Управление на контакти и календари"
+
+#: mailu/ui/templates/client.html:90
+msgid "If you use an Apple device,"
+msgstr "Ако използвате устройство на Apple,"
+
+#: mailu/ui/templates/client.html:91
+msgid "click here to auto-configure it."
+msgstr "щракнете тук, за да го конфигурирате автоматично."
+
+#: mailu/ui/templates/confirm.html:4
+msgid "Confirm action"
+msgstr "Потвърждаване на действие"
+
+#: mailu/ui/templates/confirm.html:13
+#, python-format
+msgid "You are about to %(action)s. Please confirm your action."
+msgstr "На път сте да %(action)s. Моля, потвърдете действието си."
+
+#: mailu/ui/templates/docker-error.html:4
+msgid "Docker error"
+msgstr "Docker грешка"
+
+#: mailu/ui/templates/docker-error.html:12
+msgid "An error occurred while talking to the Docker server."
+msgstr "Възникна грешка при комуникацията с Docker сървъра."
+
+#: mailu/ui/templates/macros.html:20
+msgid "Appearance"
+msgstr "Външен вид"
+
+#: mailu/ui/templates/macros.html:24
+msgid "Light"
+msgstr "Светла"
+
+#: mailu/ui/templates/macros.html:25
+msgid "Dark"
+msgstr "Тъмна"
+
+#: mailu/ui/templates/macros.html:26
+msgid "System"
+msgstr "Системна"
+
+#: mailu/ui/templates/macros.html:98
+msgid "Quota unit"
+msgstr "Единица за квота"
+
+#: mailu/ui/templates/macros.html:106
+msgid "Quota amount; enter 0 for unlimited"
+msgstr "Размер на квотата; въведете 0 за неограничена"
+
+#: mailu/ui/templates/macros.html:110
+msgid "0 means unlimited."
+msgstr "0 означава неограничено."
+
+#: mailu/ui/templates/macros.html:157
+msgid "Search"
+msgstr "Търсене"
+
+#: mailu/ui/templates/macros.html:158
+msgid "Show _MENU_ entries"
+msgstr "Показване на _MENU_ записа"
+
+#: mailu/ui/templates/macros.html:159
+msgid "No matching records found"
+msgstr "Не са намерени съвпадащи записи"
+
+#: mailu/ui/templates/macros.html:160
+msgid "No records yet"
+msgstr "Все още няма записи"
+
+#: mailu/ui/templates/macros.html:161
+msgid "Clear search"
+msgstr "Изчистване на търсенето"
+
+#: mailu/ui/templates/macros.html:162
+msgid "_START_–_END_ of _TOTAL_ records"
+msgstr "_START_–_END_ от _TOTAL_ записа"
+
+#: mailu/ui/templates/macros.html:163
+msgid "Previous"
+msgstr "Предишна"
+
+#: mailu/ui/templates/macros.html:164
+msgid "Next"
+msgstr "Следваща"
+
+#: mailu/ui/templates/macros.html:187
+msgid "copy to clipboard"
+msgstr "копиране в клипборда"
+
+#: mailu/ui/templates/oauth2_tokens.html:4 mailu/ui/templates/sidebar.html:77
+msgid "Authorized mail apps"
+msgstr "Оторизирани пощенски приложения"
+
+#: mailu/ui/templates/oauth2_tokens.html:9
+msgid ""
+"These OAuth sessions let mail apps connect without storing an app token. "
+"Revoke a session if you no longer use that device. Your existing "
+"authentication tokens are managed separately."
+msgstr ""
+"Тези OAuth сесии позволяват на пощенските приложения да се свързват, без да съхраняват токен за приложението. Отменете сесия, ако вече не използвате това устройство. Вашите съществуващи токени за удостоверяване се управляват отделно."
+
+#: mailu/ui/templates/admin/list.html:17
+#: mailu/ui/templates/alias/anonaliases.html:26
+#: mailu/ui/templates/alias/list.html:19
+#: mailu/ui/templates/alternative/list.html:19
+#: mailu/ui/templates/domain/list.html:17 mailu/ui/templates/fetch/list.html:19
+#: mailu/ui/templates/manager/access_list.html:19
+#: mailu/ui/templates/manager/list.html:19
+#: mailu/ui/templates/oauth2_tokens.html:14
+#: mailu/ui/templates/quarantine/list.html:18
+#: mailu/ui/templates/relay/list.html:17 mailu/ui/templates/token/list.html:24
+#: mailu/ui/templates/user/list.html:19
+#: mailu/ui/templates/user/passkeys.html:21
+msgid "Actions"
+msgstr "Действия"
+
+#: mailu/ui/templates/oauth2_tokens.html:15
+msgid "Mail app"
+msgstr "Пощенско приложение"
+
+#: mailu/ui/templates/alias/anonaliases.html:32
+#: mailu/ui/templates/alias/list.html:23
+#: mailu/ui/templates/alternative/list.html:21
+#: mailu/ui/templates/domain/details.html:24
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/list.html:26 mailu/ui/templates/fetch/list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:16
+#: mailu/ui/templates/relay/list.html:21 mailu/ui/templates/token/list.html:28
+#: mailu/ui/templates/user/list.html:26
+#: mailu/ui/templates/user/passkeys.html:23
+msgid "Created"
+msgstr "Създадено"
+
+#: mailu/ui/templates/oauth2_tokens.html:17
+msgid "Last re-authentication"
+msgstr "Последно повторно удостоверяване"
+
+#: mailu/ui/templates/oauth2_tokens.html:18
+msgid "Last token rotation"
+msgstr "Последна ротация на токена"
+
+#: mailu/ui/templates/oauth2_tokens.html:19
+msgid "Permissions"
+msgstr "Разрешения"
+
+#: mailu/ui/templates/oauth2_tokens.html:26
+msgid "Force re-authentication"
+msgstr "Принудително повторно удостоверяване"
+
+#: mailu/ui/templates/manager/access_list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:27
+msgid "Revoke"
+msgstr "Отнемане"
+
+#: mailu/ui/templates/oauth2_tokens.html:31
+#: mailu/ui/templates/user/passkeys.html:44
+msgid "Never"
+msgstr "Никога"
+
+#: mailu/ui/templates/sidebar.html:27
+msgid "My account"
+msgstr "Моят акаунт"
+
+#: mailu/ui/templates/sidebar.html:31 mailu/ui/templates/user/list.html:37
+msgid "Settings"
+msgstr "Настройки"
+
+#: mailu/ui/templates/quarantine/list.html:2 mailu/ui/templates/sidebar.html:37
+msgid "Quarantine"
+msgstr "Карантина"
+
+#: mailu/ui/templates/sidebar.html:51 mailu/ui/templates/user/list.html:38
+#: mailu/ui/templates/user/list.html:49
+msgid "Manage passkeys"
+msgstr "Управление на ключове за достъп"
+
+#: mailu/ui/templates/sidebar.html:57 mailu/ui/templates/user/list.html:41
+msgid "Auto-reply"
+msgstr "Автоматичен отговор"
+
+#: mailu/ui/templates/fetch/list.html:4 mailu/ui/templates/sidebar.html:64
+#: mailu/ui/templates/user/list.html:43
+msgid "Fetched accounts"
+msgstr "Извлечени акаунти"
+
+#: mailu/ui/templates/sidebar.html:71 mailu/ui/templates/token/list.html:4
+#: mailu/ui/templates/user/list.html:40
+msgid "Authentication tokens"
+msgstr "Токени за удостоверяване"
+
+#: mailu/ui/templates/alias/anonaliases.html:4
+#: mailu/ui/templates/sidebar.html:83
+msgid "Anonymous Aliases"
+msgstr "Анонимни псевдоними"
+
+#: mailu/ui/templates/sidebar.html:96
+msgid "Administration"
+msgstr "Администрация"
+
+#: mailu/ui/templates/sidebar.html:102
+msgid "Mail domains"
+msgstr "Пощенски домейни"
+
+#: mailu/ui/templates/sidebar.html:108 mailu/ui/templates/spam_settings.html:4
+msgid "Spam settings"
+msgstr "Настройки за спам"
+
+#: mailu/ui/templates/sidebar.html:122
+msgid "Administrators"
+msgstr "Администратори"
+
+#: mailu/ui/templates/sidebar.html:128
+msgid "Relayed domains"
+msgstr "Релейни домейни"
+
+#: mailu/ui/templates/spam_settings.html:5
+msgid "Shared Rspamd maps"
+msgstr "Споделени Rspamd карти"
+
+#: mailu/ui/templates/spam_settings.html:11
+msgid ""
+"These settings apply to every domain. Enter one map value per line; blank"
+" lines and lines starting with # are ignored. Updates are picked up by "
+"Rspamd maps without restarting the service."
+msgstr ""
+"Тези настройки се отнасят за всеки домейн. Въведете една стойност на картата на ред; празните редове и редовете, започващи с #, се игнорират. Актуализациите се поемат от Rspamd картите без рестартиране на услугата."
+
+#: mailu/ui/templates/spam_settings.html:13
+msgid "Trusted ARC signers"
+msgstr "Доверени ARC подписващи"
+
+#: mailu/ui/templates/spam_settings.html:14
+msgid ""
+"ARC signatures from these domains may be trusted when evaluating "
+"forwarded mail."
+msgstr ""
+"ARC подписите от тези домейни могат да бъдат считани за доверени при оценяване на препратена поща."
+
+#: mailu/ui/templates/spam_settings.html:18
+msgid "Greylist allowlists"
+msgstr "Разрешени списъци на Greylist"
+
+#: mailu/ui/templates/spam_settings.html:19
+msgid ""
+"The built-in IP and domain feeds remain enabled. Add local IPs or CIDRs "
+"and domains below. The configured greylist whitelist domain file is also "
+"kept in the map sources."
+msgstr ""
+"Вградените IP и домейн канали остават активирани. Добавете локални IP адреси или CIDR и домейни по-долу. Конфигурираният файл с домейни в белия списък на Greylist също се запазва в източниците на картата."
+
+#: mailu/ui/templates/spam_settings.html:26
+msgid "Local URL and sender rules"
+msgstr "Локални правила за URL и подател"
+
+#: mailu/ui/templates/spam_settings.html:27
+msgid ""
+"URL entries are regular expressions in Rspamd map format, such as "
+"/example\\\\.invalid/i. Sender allowlist and denylist entries are "
+"domains."
+msgstr ""
+"URL записите са регулярни изрази във формат на Rspamd карта, като /example\\\\.invalid/i. Записите в списъка за разрешаване и забрана на податели са домейни."
+
+#: mailu/ui/templates/spam_settings.html:35
+msgid "URL redirectors"
+msgstr "URL пренасочващи"
+
+#: mailu/ui/templates/spam_settings.html:36
+msgid ""
+"The upstream Rspamd redirector list remains enabled; add local redirector"
+" hostnames here."
+msgstr ""
+"Списъкът с пренасочващи на Rspamd остава активиран; добавете локални имена на хостове за пренасочване тук."
+
+#: mailu/ui/templates/spam_settings.html:40
+msgid "Quarantine email summaries"
+msgstr "Обобщения на имейли в карантина"
+
+#: mailu/ui/templates/spam_settings.html:41
+msgid ""
+"Send each mailbox a summary of messages addressed to it. Items are linked"
+" directly to that mailbox's quarantine view. The Admin job checks hourly "
+"and sends summaries when their selected interval is due."
+msgstr ""
+"Изпращайте на всяка пощенска кутия обобщение на съобщенията, адресирани до нея. Елементите са свързани директно към изгледа на карантината на тази пощенска кутия. Администраторската задача проверява на всеки час и изпраща обобщения, когато избраният интервал е настъпил."
+
+#: mailu/ui/templates/spam_settings.html:60
+msgid ""
+"Available placeholders: mailbox, period, quarantine_url, and "
+"quarantine_table. Include quarantine_table exactly once. HTML is "
+"sanitized before sending."
+msgstr ""
+"Налични заместители: mailbox, period, quarantine_url и quarantine_table. Включете quarantine_table точно веднъж. HTML се дезинфекцира преди изпращане."
+
+#: mailu/ui/templates/working.html:4
+msgid "We are still working on this feature!"
+msgstr "Все още работим върху тази функция!"
+
+#: mailu/ui/templates/admin/create.html:4
+msgid "Add a global administrator"
+msgstr "Добавяне на глобален администратор"
+
+#: mailu/ui/templates/admin/create.html:11
+#: mailu/ui/templates/manager/create.html:15
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"add them together."
+msgstr ""
+"Търсете акаунти по имейл или показвано име. Изберете няколко акаунта, за да ги добавите заедно."
+
+#: mailu/ui/templates/admin/list.html:4
+msgid "Global administrators"
+msgstr "Глобални администратори"
+
+#: mailu/ui/templates/admin/list.html:9
+msgid "Add administrator"
+msgstr "Добавяне на администратор"
+
+#: mailu/ui/templates/admin/list.html:18 mailu/ui/templates/alias/list.html:20
+#: mailu/ui/templates/manager/list.html:20 mailu/ui/templates/user/list.html:21
+msgid "Email"
+msgstr "Имейл"
+
+#: mailu/ui/templates/admin/list.html:25 mailu/ui/templates/alias/list.html:31
+#: mailu/ui/templates/domain/list.html:35 mailu/ui/templates/fetch/list.html:35
+#: mailu/ui/templates/manager/list.html:27
+#: mailu/ui/templates/relay/list.html:29 mailu/ui/templates/user/list.html:34
+msgid "Edit"
+msgstr "Редактиране"
+
+#: mailu/ui/templates/admin/list.html:26
+#: mailu/ui/templates/alias/anonaliases.html:46
+#: mailu/ui/templates/alias/list.html:32
+#: mailu/ui/templates/alternative/list.html:29
+#: mailu/ui/templates/domain/details.html:90
+#: mailu/ui/templates/domain/list.html:37 mailu/ui/templates/fetch/list.html:36
+#: mailu/ui/templates/manager/list.html:28
+#: mailu/ui/templates/quarantine/list.html:40
+#: mailu/ui/templates/relay/list.html:30 mailu/ui/templates/token/list.html:36
+#: mailu/ui/templates/user/passkeys.html:40
+msgid "Delete"
+msgstr "Изтриване"
+
+#: mailu/ui/templates/alias/anonaliases.html:8
+msgid "Anonymous Email Service (Anonymous Aliases)"
+msgstr "Анонимна имейл услуга (Анонимни псевдоними)"
+
+#: mailu/ui/templates/alias/anonaliases.html:20
+msgid ""
+"You do not have access to any domains for creating anonymous aliases. "
+"Please contact your administrator to grant you access."
+msgstr ""
+"Нямате достъп до домейни за създаване на анонимни псевдоними. Моля, свържете се с вашия администратор, за да ви предостави достъп."
+
+#: mailu/ui/templates/alias/anonaliases.html:30
+msgid "Note"
+msgstr "Бележка"
+
+#: mailu/ui/templates/alias/anonaliases.html:31
+msgid "Hostname"
+msgstr "Име на хост"
+
+#: mailu/ui/templates/alias/anonaliases.html:33
+#: mailu/ui/templates/fetch/list.html:26
+msgid "Status"
+msgstr "Статус"
+
+#: mailu/ui/templates/alias/anonaliases.html:41
+msgid "Enable"
+msgstr "Активиране"
+
+#: mailu/ui/templates/alias/anonaliases.html:43
+msgid "Disable"
+msgstr "Деактивиране"
+
+#: mailu/ui/templates/alias/anonaliases.html:45
+msgid "Copy"
+msgstr "Копиране"
+
+#: mailu/ui/templates/alias/anonaliases.html:56 mailu/ui/views/users.py:294
+msgid "Active"
+msgstr "Активно"
+
+#: mailu/ui/templates/alias/anonaliases.html:58
+msgid "Disabled"
+msgstr "Деактивирано"
+
+#: mailu/ui/templates/alias/anonaliases_create.html:4
+msgid "Generate Anonymous Alias"
+msgstr "Генериране на анонимен псевдоним"
+
+#: mailu/ui/templates/alias/create.html:4
+msgid "Create alias"
+msgstr "Създаване на псевдоним"
+
+#: mailu/ui/templates/alias/create.html:18
+msgid ""
+"When enabled, % matches zero or more characters and _ matches exactly one"
+" character in the alias."
+msgstr ""
+"Когато е активирано, % съвпада с нула или повече знака, а _ съвпада с точно един знак в псевдонима."
+
+#: mailu/ui/templates/alias/create.html:19
+msgid ""
+"For example, sales% matches sales and sales-team. Use % alone for a "
+"catch-all alias."
+msgstr ""
+"Например sales% съвпада със sales и sales-team. Използвайте % самостоятелно за псевдоним за прихващане на всичко."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Search managed addresses or enter an external email"
+msgstr "Търсене на управлявани адреси или въвеждане на външен имейл"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "No matching addresses"
+msgstr "Няма съвпадащи адреси"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Could not load addresses. Try searching again."
+msgstr "Адресите не можаха да се заредят. Опитайте да търсите отново."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "More than 50 addresses. Keep typing to narrow the search."
+msgstr "Повече от 50 адреса. Продължете да пишете, за да стесните търсенето."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "_COUNT_ destinations selected"
+msgstr "Избрани са _COUNT_ дестинации"
+
+#: mailu/ui/templates/alias/edit.html:4
+msgid "Edit alias"
+msgstr "Редактиране на псевдоним"
+
+#: mailu/ui/templates/alias/list.html:4
+msgid "Alias list"
+msgstr "Списък с псевдоними"
+
+#: mailu/ui/templates/alias/list.html:12
+msgid "Add alias"
+msgstr "Добавяне на псевдоним"
+
+#: mailu/ui/templates/alias/list.html:24
+#: mailu/ui/templates/alternative/list.html:22
+#: mailu/ui/templates/domain/details.html:25
+#: mailu/ui/templates/domain/list.html:27 mailu/ui/templates/fetch/list.html:28
+#: mailu/ui/templates/relay/list.html:22 mailu/ui/templates/token/list.html:29
+#: mailu/ui/templates/user/list.html:27
+msgid "Last edit"
+msgstr "Последна редакция"
+
+#: mailu/ui/templates/alias/list.html:29
+msgid "Anonymous Alias"
+msgstr "Анонимен псевдоним"
+
+#: mailu/ui/templates/alternative/create.html:4
+msgid "Create alternative domain"
+msgstr "Създаване на алтернативен домейн"
+
+#: mailu/ui/templates/alternative/list.html:4
+msgid "Alternative domain list"
+msgstr "Списък с алтернативни домейни"
+
+#: mailu/ui/templates/alternative/list.html:12
+msgid "Add alternative"
+msgstr "Добавяне на алтернатива"
+
+#: mailu/ui/templates/alternative/list.html:20
+msgid "Name"
+msgstr "Име"
+
+#: mailu/ui/templates/domain/create.html:4
+#: mailu/ui/templates/domain/list.html:9
+msgid "New domain"
+msgstr "Нов домейн"
+
+#: mailu/ui/templates/domain/create.html:25
+#, python-format
+msgid ""
+"Current mailbox usage: %(usage)s. The domain limit is checked when "
+"incoming SMTP recipients are accepted and may be exceeded by concurrent "
+"deliveries."
+msgstr ""
+"Текущо използване на пощенската кутия: %(usage)s. Лимитът на домейна се проверява, когато се приемат входящи SMTP получатели, и може да бъде надвишен от едновременни доставки."
+
+#: mailu/ui/templates/domain/create.html:31
+msgid "Passkey policy"
+msgstr "Политика за ключове за достъп"
+
+#: mailu/ui/templates/domain/create.html:32
+msgid "These settings apply to passkeys for users in this domain."
+msgstr "Тези настройки се отнасят за ключовете за достъп на потребителите в този домейн."
+
+#: mailu/ui/templates/domain/create.html:37
+msgid ""
+"Users without a passkey must enroll one after signing in. New users will "
+"also be required to enroll."
+msgstr ""
+"Потребителите без ключ за достъп трябва да се регистрират за такъв след влизане. Новите потребители също ще бъдат задължени да се регистрират."
+
+#: mailu/ui/templates/domain/create.html:42
+msgid ""
+"When disabled, the AAGUID list does not restrict passkey enrollment or "
+"sign-in."
+msgstr ""
+"Когато е деактивиран, списъкът с AAGUID не ограничава регистрацията или влизането с ключ за достъп."
+
+#: mailu/ui/templates/domain/create.html:84
+msgid ""
+"User presence is always required by WebAuthn. Signature-counter "
+"enforcement rejects authenticators that do not provide a strictly "
+"increasing counter. Attestation requests a statement from the "
+"authenticator; it does not by itself establish manufacturer trust."
+msgstr ""
+"Присъствието на потребителя винаги се изисква от WebAuthn. Прилагането на брояча на подписа отхвърля автентикатори, които не предоставят стриктно нарастващ брояч. Удостоверяването изисква декларация от автентикатора; то само по себе си не установява доверие към производителя."
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save domain settings"
+msgstr "Запазване на настройките на домейна"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save passkey policy"
+msgstr "Запазване на политиката за ключове за достъп"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Create domain"
+msgstr "Създаване на домейн"
+
+#: mailu/ui/templates/domain/details.html:4
+msgid "Domain details"
+msgstr "Детайли за домейна"
+
+#: mailu/ui/templates/domain/details.html:13
+msgid "Download zonefile"
+msgstr "Изтегляне на зонов файл"
+
+#: mailu/ui/templates/domain/details.html:27
+#: mailu/ui/templates/domain/details.html:120
+msgid "DNS MX entry"
+msgstr "DNS MX запис"
+
+#: mailu/ui/templates/domain/details.html:31
+#: mailu/ui/templates/domain/details.html:124
+msgid "DNS SPF entries"
+msgstr "DNS SPF записи"
+
+#: mailu/ui/templates/domain/details.html:37
+#: mailu/ui/templates/domain/details.html:130
+msgid "DNS DKIM entry"
+msgstr "DNS DKIM запис"
+
+#: mailu/ui/templates/domain/details.html:41
+#: mailu/ui/templates/domain/details.html:134
+msgid "DNS DMARC entry"
+msgstr "DNS DMARC запис"
+
+#: mailu/ui/templates/domain/details.html:52
+msgid "DNS TLSA entry"
+msgstr "DNS TLSA запис"
+
+#: mailu/ui/templates/domain/details.html:57
+msgid "DNS client auto-configuration entries"
+msgstr "DNS записи за автоматична конфигурация на клиента"
+
+#: mailu/ui/templates/domain/details.html:65
+#: mailu/ui/templates/domain/list.html:25
+msgid "Anonymous Email Service"
+msgstr "Анонимна имейл услуга"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "enabled"
+msgstr "активирано"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "disabled"
+msgstr "деактивирано"
+
+#: mailu/ui/templates/domain/details.html:73
+msgid "DKIM keys"
+msgstr "DKIM ключове"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:86
+msgid "Signing"
+msgstr "Подписване"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:88
+msgid "Retired"
+msgstr "Изтеглен"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:84
+msgid "Staged"
+msgstr "На етап"
+
+#: mailu/ui/templates/domain/details.html:81
+#: mailu/ui/templates/domain/details.html:82
+msgid "DKIM status"
+msgstr "DKIM статус"
+
+#: mailu/ui/templates/domain/details.html:101
+msgid "DKIM key management"
+msgstr "Управление на DKIM ключове"
+
+#: mailu/ui/templates/domain/details.html:103
+msgid "Stage DKIM RSA key"
+msgstr "Подготвяне на DKIM RSA ключ"
+
+#: mailu/ui/templates/domain/details.html:104
+msgid "Stage DKIM Ed25519 key"
+msgstr "Подготвяне на DKIM Ed25519 ключ"
+
+#: mailu/ui/templates/domain/details.html:116
+msgid "Alternative Domain name"
+msgstr "Алтернативно име на домейн"
+
+#: mailu/ui/templates/domain/edit.html:4
+msgid "Edit domain"
+msgstr "Редактиране на домейн"
+
+#: mailu/ui/templates/domain/list.html:4
+msgid "Domain list"
+msgstr "Списък с домейни"
+
+#: mailu/ui/templates/domain/list.html:18
+msgid "Manage"
+msgstr "Управление"
+
+#: mailu/ui/templates/domain/list.html:20
+msgid "Mailbox count"
+msgstr "Брой пощенски кутии"
+
+#: mailu/ui/templates/domain/list.html:21
+msgid "Alias count"
+msgstr "Брой псевдоними"
+
+#: mailu/ui/templates/domain/list.html:34
+msgid "Details"
+msgstr "Детайли"
+
+#: mailu/ui/templates/domain/list.html:41
+msgid "Users"
+msgstr "Потребители"
+
+#: mailu/ui/templates/domain/list.html:42
+msgid "Aliases"
+msgstr "Псевдоними"
+
+#: mailu/ui/templates/domain/list.html:43
+msgid "Managers"
+msgstr "Мениджъри"
+
+#: mailu/ui/templates/domain/list.html:44
+msgid "Anonalias Access"
+msgstr "Достъп до анонимни псевдоними"
+
+#: mailu/ui/templates/domain/list.html:46
+msgid "Alternatives"
+msgstr "Алтернативи"
+
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "yes"
+msgstr "да"
+
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "no"
+msgstr "не"
+
+#: mailu/ui/templates/domain/signup.html:12
+msgid ""
+"In order to register a new domain, you must first setup the\n"
+"    domain zone so that the domain <code>MX</code> points to this server"
+msgstr ""
+"За да регистрирате нов домейн, първо трябва да настроите зоната на домейна,\n"
+"    така че <code>MX</code> записът на домейна да сочи към този сървър"
+
+#: mailu/ui/templates/domain/signup.html:17
+msgid ""
+"If you do not know how to setup an <code>MX</code> record for your DNS "
+"zone,\n"
+"    please contact your DNS provider or administrator. Also, please wait "
+"a\n"
+"    couple minutes after the <code>MX</code> is set so the local server "
+"cache\n"
+"    expires."
+msgstr ""
+"Ако не знаете как да настроите <code>MX</code> запис за вашата DNS зона,\n"
+"    моля, свържете се с вашия DNS доставчик или администратор. Също така, моля, изчакайте\n"
+"    няколко минути след задаването на <code>MX</code>, за да изтече кешът\n"
+"    на локалния сървър."
+
+#: mailu/ui/templates/fetch/create.html:4
+msgid "Add a fetched account"
+msgstr "Добавяне на извлечен акаунт"
+
+#: mailu/ui/templates/fetch/edit.html:4
+msgid "Update a fetched account"
+msgstr "Актуализиране на извлечен акаунт"
+
+#: mailu/ui/templates/fetch/list.html:12
+msgid "Add an account"
+msgstr "Добавяне на акаунт"
+
+#: mailu/ui/templates/fetch/list.html:20
+msgid "Endpoint"
+msgstr "Крайна точка"
+
+#: mailu/ui/templates/fetch/list.html:22
+msgid "Keep emails"
+msgstr "Запазване на имейлите"
+
+#: mailu/ui/templates/fetch/list.html:23
+msgid "Rescan emails"
+msgstr "Повторно сканиране на имейлите"
+
+#: mailu/ui/templates/fetch/list.html:24
+msgid "Folders"
+msgstr "Папки"
+
+#: mailu/ui/templates/fetch/list.html:25
+msgid "Last check"
+msgstr "Последна проверка"
+
+#: mailu/ui/templates/manager/access_create.html:4
+msgid "Grant Anonymous Email Access"
+msgstr "Предоставяне на достъп до анонимна имейл услуга"
+
+#: mailu/ui/templates/manager/access_create.html:12
+msgid "Back to list"
+msgstr "Обратно към списъка"
+
+#: mailu/ui/templates/manager/access_create.html:21
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"grant access together."
+msgstr ""
+"Търсете акаунти по имейл или показвано име. Изберете няколко акаунта, за да предоставите достъп заедно."
+
+#: mailu/ui/templates/manager/access_list.html:4
+msgid "Anonymous Email Access"
+msgstr "Достъп до анонимна имейл услуга"
+
+#: mailu/ui/templates/manager/access_list.html:20
+msgid "User"
+msgstr "Потребител"
+
+#: mailu/ui/templates/manager/create.html:4
+msgid "Add a manager"
+msgstr "Добавяне на мениджър"
+
+#: mailu/ui/templates/manager/list.html:4
+msgid "Manager list"
+msgstr "Списък с мениджъри"
+
+#: mailu/ui/templates/manager/list.html:12
+msgid "Add manager"
+msgstr "Добавяне на мениджър"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:3
+msgid "Flush all held messages"
+msgstr "Изчистване на всички задържани съобщения"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:5
+msgid "Delete held message"
+msgstr "Изтриване на задържано съобщение"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:11
+#, python-format
+msgid ""
+"Permanently delete all %(count)s held messages visible to you and their "
+"metadata?"
+msgstr ""
+"Окончателно изтриване на всички %(count)s задържани съобщения, видими за вас, и техните метаданни?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:13
+msgid "Permanently delete this saved message and its metadata?"
+msgstr "Окончателно изтриване на това запазено съобщение и неговите метаданни?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:14
+#: mailu/ui/templates/quarantine/list.html:24
+#: mailu/ui/templates/quarantine/release.html:9
+msgid "(no subject)"
+msgstr "(без тема)"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:18
+#: mailu/ui/templates/quarantine/detail.html:34
+msgid "Delete permanently"
+msgstr "Изтриване за постоянно"
+
+#: mailu/ui/templates/quarantine/detail.html:2
+msgid "Quarantined message"
+msgstr "Съобщение в карантина"
+
+#: mailu/ui/templates/quarantine/detail.html:6
+#: mailu/ui/templates/quarantine/list.html:12
+msgid "Received"
+msgstr "Получено"
+
+#: mailu/ui/templates/quarantine/detail.html:8
+#: mailu/ui/templates/quarantine/list.html:15
+msgid "Recipients"
+msgstr "Получатели"
+
+#: mailu/ui/templates/quarantine/detail.html:9
+#: mailu/ui/templates/quarantine/list.html:16
+msgid "Score"
+msgstr "Резултат"
+
+#: mailu/ui/templates/quarantine/detail.html:10
+#: mailu/ui/templates/quarantine/list.html:17
+msgid "Size"
+msgstr "Размер"
+
+#: mailu/ui/templates/quarantine/detail.html:13
+msgid "Spam symbols"
+msgstr "Спам символи"
+
+#: mailu/ui/templates/quarantine/detail.html:23
+msgid "Additional scan data"
+msgstr "Допълнителни данни от сканирането"
+
+#: mailu/ui/templates/quarantine/detail.html:31
+msgid "Message preview"
+msgstr "Преглед на съобщението"
+
+#: mailu/ui/templates/quarantine/detail.html:33
+#: mailu/ui/templates/quarantine/list.html:39
+msgid "Release"
+msgstr "Освобождаване"
+
+#: mailu/ui/templates/quarantine/detail.html:35
+msgid "Back"
+msgstr "Назад"
+
+#: mailu/ui/templates/quarantine/list.html:3
+msgid ""
+"Review rejected and greylisted messages, then release or remove their "
+"saved copies."
+msgstr ""
+"Прегледайте отхвърлените и добавените в сив списък съобщения, след което освободете или премахнете запазените им копия."
+
+#: mailu/ui/templates/quarantine/list.html:6
+msgid "Flush all"
+msgstr "Изчистване на всички"
+
+#: mailu/ui/templates/quarantine/list.html:13
+msgid "Subject"
+msgstr "Тема"
+
+#: mailu/ui/templates/quarantine/list.html:14
+msgid "Sender"
+msgstr "Подател"
+
+#: mailu/ui/templates/quarantine/list.html:32
+msgid "Release now"
+msgstr "Освобождаване сега"
+
+#: mailu/ui/templates/quarantine/list.html:34
+msgid "Greylisted · awaiting retry"
+msgstr "В сив списък · изчаква повторен опит"
+
+#: mailu/ui/templates/quarantine/list.html:36
+msgid "Delete copy"
+msgstr "Изтриване на копието"
+
+#: mailu/ui/templates/quarantine/list.html:38
+msgid "View"
+msgstr "Преглед"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release greylisted message"
+msgstr "Освобождаване на съобщение от сивия списък"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release quarantined message"
+msgstr "Освобождаване на съобщение от карантина"
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Re-inject this saved message through Mailu to the selected recipients "
+"now, without waiting for the sender to retry."
+msgstr ""
+"Повторно инжектиране на това запазено съобщение през Mailu към избраните получатели сега, без да се чака подателят да опита отново."
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Choose which recipients should receive this quarantined message. Mailu "
+"will apply its normal delivery routing."
+msgstr ""
+"Изберете кои получатели трябва да получат това съобщение от карантината. Mailu ще приложи нормалното си маршрутизиране на доставка."
+
+#: mailu/ui/templates/quarantine/release.html:17
+msgid "Release selected"
+msgstr "Освобождаване на избраните"
+
+#: mailu/ui/templates/relay/create.html:4
+msgid "New relay domain"
+msgstr "Нов релеен домейн"
+
+#: mailu/ui/templates/relay/edit.html:4
+msgid "Edit relayed domain"
+msgstr "Редактиране на релеен домейн"
+
+#: mailu/ui/templates/relay/list.html:4
+msgid "Relayed domain list"
+msgstr "Списък с релейни домейни"
+
+#: mailu/ui/templates/relay/list.html:9
+msgid "New relayed domain"
+msgstr "Нов релеен домейн"
+
+#: mailu/ui/templates/token/create.html:13
+msgid ""
+"Create one token per email app or device. Copy the token below before "
+"saving: it cannot be displayed again. Save it in your app's password "
+"field for both incoming and outgoing mail, then let the app remember it."
+msgstr ""
+"Създайте един токен за всяко имейл приложение или устройство. Копирайте токена по-долу, преди да запазите: той не може да бъде показан отново. Запазете го в полето за парола на приложението както за входяща, така и за изходяща поща, след което оставете приложението да го запомни."
+
+#: mailu/ui/templates/token/list.html:12
+msgid "New token"
+msgstr "Нов токен"
+
+#: mailu/ui/templates/token/list.html:17
+msgid ""
+"Authentication tokens are designed to be set once and forgotten in your "
+"email app (MUA). Create one per app or device, paste it into the app's "
+"incoming and outgoing mail password fields, and save it there. The app "
+"will reuse it automatically; you do not need to enter it each time."
+msgstr ""
+"Токените за удостоверяване са проектирани да бъдат зададени веднъж и забравени във вашето имейл приложение (MUA). Създайте един за всяко приложение или устройство, поставете го в полетата за парола за входяща и изходяща поща на приложението и го запазете там. Приложението ще го използва повторно автоматично; не е необходимо да го въвеждате всеки път."
+
+#: mailu/ui/templates/token/list.html:18
+msgid ""
+"Give each token a recognizable app or device name. Delete its token when "
+"you stop using that app or device, or if the token is exposed. Saved "
+"tokens cannot be displayed again."
+msgstr ""
+"Дайте на всеки токен разпознаваемо име на приложение или устройство. Изтрийте неговия токен, когато спрете да използвате това приложение или устройство, или ако токенът е изложен. Запазените токени не могат да бъдат показвани отново."
+
+#: mailu/ui/templates/token/list.html:19
+msgid "Manage mail apps signed in with OAuth"
+msgstr "Управление на пощенски приложения, влезли с OAuth"
+
+#: mailu/ui/templates/token/list.html:25
+msgid "ID"
+msgstr "ID"
+
+#: mailu/ui/templates/user/create.html:4
+msgid "New user"
+msgstr "Нов потребител"
+
+#: mailu/ui/templates/user/create.html:17
+msgid "General"
+msgstr "Общи"
+
+#: mailu/ui/templates/user/create.html:20
+msgid ""
+"A one-time account setup link will be generated after the account is "
+"created. The user can use it to choose a password or set up a passkey."
+msgstr ""
+"Еднократна връзка за настройка на акаунта ще бъде генерирана, след като акаунтът бъде създаден. Потребителят може да я използва, за да избере парола или да настрои ключ за достъп."
+
+#: mailu/ui/templates/user/create.html:34
+msgid "Account setup and recovery"
+msgstr "Настройка и възстановяване на акаунта"
+
+#: mailu/ui/templates/user/create.html:37
+msgid "One-time account setup or recovery link, valid until"
+msgstr "Еднократна връзка за настройка или възстановяване на акаунта, валидна до"
+
+#: mailu/ui/templates/user/create.html:38
+msgid "One-time account setup or recovery link"
+msgstr "Еднократна връзка за настройка или възстановяване на акаунта"
+
+#: mailu/ui/templates/user/create.html:41
+msgid "Copy to clipboard"
+msgstr "Копиране в клипборда"
+
+#: mailu/ui/templates/user/create.html:45
+msgid "Generate one-time setup or recovery link"
+msgstr "Генериране на еднократна връзка за настройка или възстановяване"
+
+#: mailu/ui/templates/user/create.html:46
+msgid ""
+"The link expires after the configured lifetime and can be used once to "
+"set a password or add a passkey to this account."
+msgstr ""
+"Връзката изтича след конфигурирания срок на живот и може да се използва веднъж за задаване на парола или добавяне на ключ за достъп към този акаунт."
+
+#: mailu/ui/templates/user/create.html:50
+msgid "Features and quotas"
+msgstr "Функции и квоти"
+
+#: mailu/ui/templates/user/edit.html:4
+msgid "Edit user"
+msgstr "Редактиране на потребител"
+
+#: mailu/ui/templates/user/list.html:4
+msgid "User list"
+msgstr "Списък с потребители"
+
+#: mailu/ui/templates/user/list.html:12
+msgid "Add user"
+msgstr "Добавяне на потребител"
+
+#: mailu/ui/templates/user/list.html:20 mailu/ui/templates/user/settings.html:4
+msgid "User settings"
+msgstr "Потребителски настройки"
+
+#: mailu/ui/templates/user/list.html:22 mailu/ui/templates/user/passkeys.html:3
+msgid "Passkeys"
+msgstr "Ключове за достъп"
+
+#: mailu/ui/templates/user/list.html:23
+msgid "Features"
+msgstr "Функции"
+
+#: mailu/ui/templates/user/list.html:39
+msgid "OAuth sessions"
+msgstr "OAuth сесии"
+
+#: mailu/ui/templates/user/passkey_create.html:3
+msgid "Add a passkey"
+msgstr "Добавяне на ключ за достъп"
+
+#: mailu/ui/templates/user/passkey_create.html:7
+msgid "Back to passkeys"
+msgstr "Обратно към ключовете за достъп"
+
+#: mailu/ui/templates/user/passkey_create.html:17
+msgid "Choose a name to identify this device in your passkey list."
+msgstr "Изберете име, за да идентифицирате това устройство в списъка си с ключове за достъп."
+
+#: mailu/ui/templates/user/passkey_create.html:20
+msgid "New passkey name (required)"
+msgstr "Име на новия ключ за достъп (задължително)"
+
+#: mailu/ui/templates/user/passkey_create.html:25
+msgid "For example, your phone or laptop."
+msgstr "Например вашият телефон или лаптоп."
+
+#: mailu/ui/templates/user/passkey_create.html:27
+msgid "Add passkey"
+msgstr "Добавяне на ключ за достъп"
+
+#: mailu/ui/templates/user/passkeys.html:14
+msgid ""
+"Your administrator requires a passkey before you can continue. Add one "
+"now to finish signing in."
+msgstr ""
+"Вашият администратор изисква ключ за достъп, преди да продължите. Добавете такъв сега, за да завършите влизането."
+
+#: mailu/ui/templates/user/passkeys.html:17
+msgid ""
+"Details reflect the latest WebAuthn registration or sign-in. Older "
+"passkeys may not have all details recorded."
+msgstr ""
+"Подробностите отразяват последната регистрация или влизане с WebAuthn. По-старите ключове за достъп може да не имат записани всички подробности."
+
+#: mailu/ui/templates/user/passkeys.html:22
+#: mailu/ui/templates/user/passkeys.html:42
+#: mailu/ui/templates/user/signup.html:29
+msgid "Passkey"
+msgstr "Ключ за достъп"
+
+#: mailu/ui/templates/user/passkeys.html:24
+msgid "Last used"
+msgstr "Последно използван"
+
+#: mailu/ui/templates/user/passkeys.html:25
+msgid "User present"
+msgstr "Потребителят присъства"
+
+#: mailu/ui/templates/user/passkeys.html:26
+msgid "User verified"
+msgstr "Потребителят е потвърден"
+
+#: mailu/ui/templates/user/passkeys.html:27
+msgid "Device type"
+msgstr "Тип устройство"
+
+#: mailu/ui/templates/user/passkeys.html:28
+msgid "Backup eligible"
+msgstr "Може да бъде архивиран"
+
+#: mailu/ui/templates/user/passkeys.html:29
+msgid "Backed up"
+msgstr "Архивиран"
+
+#: mailu/ui/templates/user/passkeys.html:30
+msgid "Device-bound"
+msgstr "Обвързан с устройството"
+
+#: mailu/ui/templates/user/passkeys.html:31
+msgid "Attestation"
+msgstr "Удостоверяване"
+
+#: mailu/ui/templates/user/passkeys.html:32
+msgid "Signature counter"
+msgstr "Брояч на подписа"
+
+#: mailu/ui/templates/user/passkeys.html:33
+msgid "Authenticator ID (AAGUID)"
+msgstr "ID на автентикатора (AAGUID)"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:47
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+#: mailu/ui/templates/user/passkeys.html:51
+msgid "Unknown"
+msgstr "Неизвестно"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "Yes"
+msgstr "Да"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "No"
+msgstr "Не"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Single-device"
+msgstr "Едно устройство"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Multi-device"
+msgstr "Множество устройства"
+
+#: mailu/ui/templates/user/passkeys.html:56
+msgid "No passkeys registered"
+msgstr "Няма регистрирани ключове за достъп"
+
+#: mailu/ui/templates/user/password.html:5
+msgid "Password update"
+msgstr "Актуализация на паролата"
+
+#: mailu/ui/templates/user/reply.html:2 mailu/ui/templates/user/reply.html:37
+msgid "Automatic reply"
+msgstr "Автоматичен отговор"
+
+#: mailu/ui/templates/user/reply.html:3
+msgid "Saved status:"
+msgstr "Запазен статус:"
+
+#: mailu/ui/templates/user/reply.html:10
+msgid ""
+"Turn on automatic reply to edit your message and choose when it is sent. "
+"Turning it off keeps your saved settings."
+msgstr ""
+"Включете автоматичния отговор, за да редактирате съобщението си и да изберете кога да бъде изпратено. Изключването му запазва вашите запазени настройки."
+
+#: mailu/ui/templates/user/reply.html:19
+msgid ""
+"Drag across the calendar to select your time away, or enter the dates "
+"below. On touch screens, press and hold to select."
+msgstr ""
+"Плъзнете по календара, за да изберете времето си на отсъствие, или въведете датите по-долу. На сензорни екрани натиснете и задръжте, за да изберете."
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Away"
+msgstr "Отсъствие"
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Today"
+msgstr "Днес"
+
+#: mailu/ui/templates/user/reply.html:22
+msgid "Replies are sent on every selected day, including the last day."
+msgstr "Отговори се изпращат на всеки избран ден, включително последния ден."
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Dates follow the mail server timezone:"
+msgstr "Датите следват часовата зона на пощенския сървър:"
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Replies stop at the end of the last day away."
+msgstr "Отговорите спират в края на последния ден на отсъствие."
+
+#: mailu/ui/templates/user/reply.html:29
+msgid "Your automatic reply"
+msgstr "Вашият автоматичен отговор"
+
+#: mailu/ui/templates/user/reply.html:32
+msgid "Leave the subject empty to reply using the original message subject."
+msgstr "Оставете темата празна, за да отговорите, използвайки темата на оригиналното съобщение."
+
+#: mailu/ui/templates/user/reply.html:41
+msgid "Could not load the preview. Try again."
+msgstr "Прегледът не можа да се зареди. Опитайте отново."
+
+#: mailu/ui/templates/user/settings.html:14
+msgid ""
+"No authentication tokens are configured for this account. Create a token "
+"to connect your email app, and save it in the app's password fields for "
+"incoming and outgoing mail."
+msgstr ""
+"За този акаунт не са конфигурирани токени за удостоверяване. Създайте токен, за да свържете имейл приложението си, и го запазете в полетата за парола на приложението за входяща и изходяща поща."
+
+#: mailu/ui/templates/user/settings.html:49
+msgid "Auto-forward"
+msgstr "Автоматично препращане"
+
+#: mailu/ui/templates/user/settings.html:59
+msgid "Advanced: OpenPGP"
+msgstr "Разширени: OpenPGP"
+
+#: mailu/ui/templates/user/settings.html:60
+msgid ""
+"Upload your ASCII-armored public key to publish it through Web Key "
+"Directory (WKD). The key must include a user ID matching this email "
+"address. Active aliases currently routed to your mailbox are also "
+"published when the key includes a matching user ID for the alias."
+msgstr ""
+"Качете своя публичен ключ в ASCII формат, за да го публикувате чрез Web Key Directory (WKD). Ключът трябва да включва потребителско ID, съвпадащо с този имейл адрес. Активните псевдоними, които в момента се маршрутизират към вашата пощенска кутия, също се публикуват, когато ключът включва съвпадащо потребителско ID за псевдонима."
+
+#: mailu/ui/templates/user/signup.html:25
+msgid "This server requires passkeys. Create your account with a passkey."
+msgstr "Този сървър изисква ключове за достъп. Създайте своя акаунт с ключ за достъп."
+
+#: mailu/ui/templates/user/signup.html:26
+#: mailu/ui/templates/user/signup.html:34
+msgid "Sign up with a passkey"
+msgstr "Регистрация с ключ за достъп"
+
+#: mailu/ui/templates/user/signup.html:28
+msgid "Signup method"
+msgstr "Метод на регистрация"
+
+#: mailu/ui/templates/user/signup.html:33
+msgid ""
+"Create your account with a passkey. You can use it to sign in without a "
+"password."
+msgstr ""
+"Създайте своя акаунт с ключ за достъп. Можете да го използвате, за да влезете без парола."
+
+#: mailu/ui/templates/user/signup.html:37
+msgid "Create your account with a password."
+msgstr "Създайте своя акаунт с парола."
+
+#: mailu/ui/templates/user/signup.html:39
+msgid "Sign up with a password"
+msgstr "Регистрация с парола"
+
+#: mailu/ui/templates/user/signup_domain.html:8
+msgid "pick a domain for the new account"
+msgstr "изберете домейн за новия акаунт"
+
+#: mailu/ui/templates/user/signup_domain.html:16
+msgid "Available slots"
+msgstr "Налични слотове"
+
+#: mailu/ui/views/admins.py:27
+#, python-format
+msgid "Added %(count)s global administrators."
+msgstr "Добавени са %(count)s глобални администратори."
+
+#: mailu/ui/views/base.py:41
+msgid "This preview expired or was already sent. Preview your message again."
+msgstr "Този преглед изтече или вече беше изпратен. Прегледайте съобщението си отново."
+
+#: mailu/ui/views/base.py:48
+#, python-format
+msgid "%(sent)s delivered; %(failed)s failed."
+msgstr "%(sent)s доставени; %(failed)s неуспешни."
+
+#: mailu/ui/views/base.py:63
+#, python-format
+msgid "Test email sent to %(email)s."
+msgstr "Тестов имейл, изпратен до %(email)s."
+
+#: mailu/ui/views/base.py:65
+msgid "The test email could not be delivered. Your draft is unchanged."
+msgstr "Тестовият имейл не можа да бъде доставен. Вашата чернова е непроменена."
+
+#: mailu/ui/views/base.py:69
+msgid ""
+"This retry expired. Start a new announcement to choose all recipients "
+"again."
+msgstr ""
+"Този повторен опит изтече. Започнете ново съобщение, за да изберете всички получатели отново."
+
+#: mailu/ui/views/domains.py:156
+#, python-format
+msgid "generate a DKIM key for %(domain)s"
+msgstr "генериране на DKIM ключ за %(domain)s"
+
+#: mailu/ui/views/domains.py:190
+#, python-format
+msgid "delete DKIM key hash %(selector)s"
+msgstr "изтриване на хеша на DKIM ключа %(selector)s"
+
+#: mailu/ui/views/domains.py:193
+#, python-format
+msgid "enable DKIM signing for DKIM key hash %(selector)s"
+msgstr "активиране на DKIM подписването за хеша на DKIM ключа %(selector)s"
+
+#: mailu/ui/views/domains.py:194
+#, python-format
+msgid "retire DKIM key hash %(selector)s"
+msgstr "изтегляне на хеша на DKIM ключа %(selector)s"
+
+#: mailu/ui/views/managers.py:29
+#, python-format
+msgid "Added %(count)s domain managers."
+msgstr "Добавени са %(count)s мениджъри на домейни."
+
+#: mailu/ui/views/managers.py:92
+msgid ""
+"Access changed while you were editing. Review the selected accounts and "
+"try again."
+msgstr ""
+"Достъпът се промени, докато редактирахте. Прегледайте избраните акаунти и опитайте отново."
+
+#: mailu/ui/views/managers.py:94
+#, python-format
+msgid "Granted access to %(count)s accounts."
+msgstr "Предоставен е достъп до %(count)s акаунта."
+
+#: mailu/ui/views/passkeys.py:212
+msgid "Passkey deleted"
+msgstr "Ключът за достъп е изтрит"
+
+#: mailu/ui/views/spam_settings.py:47
+msgid ""
+"No quarantined messages are available in your mailboxes for this period; "
+"no test email was sent."
+msgstr ""
+"Няма налични съобщения в карантина във вашите пощенски кутии за този период; не е изпратен тестов имейл."
+
+#: mailu/ui/views/spam_settings.py:55
+#, python-format
+msgid "A test summary was sent to %(email)s."
+msgstr "Тестово обобщение беше изпратено до %(email)s."
+
+#: mailu/ui/views/spam_settings.py:58
+msgid "The test summary could not be delivered."
+msgstr "Тестовото обобщение не можа да бъде доставено."
+
+#: mailu/ui/views/spam_settings.py:64
+msgid "Spam settings saved."
+msgstr "Настройките за спам са запазени."
+
+#: mailu/ui/views/tokens.py:127
+#, python-format
+msgid "revoke OAuth access for %(client)s (grant #%(grant_id)s)"
+msgstr "отнемане на OAuth достъп за %(client)s (разрешение #%(grant_id)s)"
+
+#: mailu/ui/views/tokens.py:136
+#, python-format
+msgid ""
+"force %(client)s (grant #%(grant_id)s) to authenticate again by expiring "
+"its OAuth tokens"
+msgstr ""
+"принуждаване на %(client)s (разрешение #%(grant_id)s) да се удостовери отново чрез изтичане на неговите OAuth токени"
+
+#: mailu/ui/views/users.py:150
+msgid "Enter a valid OpenPGP public key for this email address."
+msgstr "Въведете валиден публичен ключ OpenPGP за този имейл адрес."
+
+#: mailu/ui/views/users.py:156
+msgid "Destination email address is missing"
+msgstr "Липсва имейл адрес на дестинацията"
+
+#: mailu/ui/views/users.py:262
+msgid "Automatic reply is off. Your saved message and dates have been kept."
+msgstr "Автоматичният отговор е изключен. Вашето запазено съобщение и дати са запазени."
+
+#: mailu/ui/views/users.py:287
+#, python-format
+msgid "Auto-reply message updated for %(user)s"
+msgstr "Съобщението за автоматичен отговор е актуализирано за %(user)s"
+
+#: mailu/ui/views/users.py:292
+msgid "Off"
+msgstr "Изключено"
+
+#: mailu/ui/views/users.py:296
+msgid "Scheduled"
+msgstr "Планирано"
+
+#: mailu/ui/views/users.py:298
+msgid "Ended"
+msgstr "Приключило"
+
+#: mailu/ui/views/users.py:310
+msgid "Your session expired. Reload the page and try again."
+msgstr "Сесията ви изтече. Презаредете страницата и опитайте отново."
+
+#: mailu/ui/views/users.py:313
+msgid "The message is too long."
+msgstr "Съобщението е твърде дълго."

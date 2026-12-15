@@ -17,7 +17,7 @@ from webauthn.helpers import bytes_to_base64url, base64url_to_bytes
 from webauthn.helpers.structs import PublicKeyCredentialDescriptor, UserVerificationRequirement
 from flask_wtf import FlaskForm
 
-from mailu import models, utils, signin, passkeys as webauthn_config, auth_flow, setup_tokens
+from mailu import models, utils, signin, sso_policy, passkeys as webauthn_config, auth_flow, setup_tokens
 from mailu.sso import sso, forms
 
 
@@ -498,8 +498,7 @@ def passkey_authenticate():
     webauthn_config.clear_password_passkey_nudge(flask.session)
     destination = flask.session.pop('passkey_login_destination', None)
     signin.clear()
-    flask.session.regenerate()
-    flask_login.login_user(credential.user)
+    sso_policy.login(credential.user, sso_policy.PASSKEY if verification.user_verified else sso_policy.PASSKEY_UNVERIFIED)
     response = signin.remember_preference(
         flask.jsonify(redirect=destination or flask.current_app.config['WEB_ADMIN']),
         destination or flask.current_app.config['WEB_ADMIN'],

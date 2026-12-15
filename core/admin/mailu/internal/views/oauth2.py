@@ -4,7 +4,7 @@ import time
 
 import flask
 
-from mailu import models
+from mailu import models, sso_policy
 from mailu.internal import internal
 from mailu.oauth2 import issuer, _parse_mail_token
 
@@ -20,11 +20,11 @@ def oauth2_introspect():
     grant = models.OAuth2Grant.query.with_entities(
         models.OAuth2Grant.user_email, models.OAuth2Grant.token_generation,
         models.OAuth2Grant.access_expires_at, models.OAuth2Grant.client_id,
-        models.OAuth2Grant.scope,
+        models.OAuth2Grant.scope, models.OAuth2Grant.auth_method,
     ).filter_by(grant_id=parsed[1]).first() if parsed else None
     user = models.User.query.with_entities(
         models.User.email, models.User.enabled, models.User.enable_imap,
-        models.User.enable_pop,
+        models.User.enable_pop, models.User.domain_name, models.User.global_admin,
     ).filter_by(_email=grant.user_email).first() if grant else None
     protocol = flask.request.headers.get('X-Dovecot-Auth-Protocol')
     protocol_scopes = {
@@ -52,7 +52,7 @@ def oauth2_introspect():
     if (
         not grant or parsed[2] != grant.token_generation
         or grant.access_expires_at <= now or not user or not user.enabled
-        or not protocol_enabled
+        or not protocol_enabled or not sso_policy.allowed(user, grant.auth_method)
     ):
         return flask.jsonify(active=False)
 

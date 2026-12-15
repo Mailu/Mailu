@@ -24,7 +24,7 @@ from sqlalchemy.exc import IntegrityError
 from wtforms import HiddenField, SelectMultipleField, SubmitField
 from wtforms.widgets import CheckboxInput
 
-from mailu import models, signin
+from mailu import models, signin, sso_policy
 
 
 CLIENT_ID = 'mailu'
@@ -374,6 +374,7 @@ def authorize():
             scope=request_data['scope'],
             code_challenge=request_data['code_challenge'],
             expires_at=int(time.time()) + AUTHORIZATION_CODE_TTL,
+            auth_method=sso_policy.session_method(),
         ))
         models.db.session.commit()
         pending.pop(request_id, None)
@@ -394,7 +395,7 @@ def authorize():
     )
 
 
-def _issue_tokens(user_email, client_id, scope, grant=None):
+def _issue_tokens(user_email, client_id, scope, grant=None, auth_method=None):
     now = int(time.time())
     has_offline_access = 'offline_access' in scope.split()
     is_refresh = grant is not None
@@ -406,6 +407,7 @@ def _issue_tokens(user_email, client_id, scope, grant=None):
             scope=scope,
             client_name=_client_name(),
             access_expires_at=now + app.config['OAUTH2_ACCESS_TOKEN_TTL'],
+            auth_method=auth_method,
         )
         models.db.session.add(grant)
         models.db.session.flush()
@@ -532,13 +534,13 @@ def token():
             models.db.session.rollback()
             return _oauth_error('invalid_grant')
         user = models.db.session.get(models.User, record.user_email)
-        if not user or not user.enabled:
+        if not user or not user.enabled or not sso_policy.allowed(user, record.auth_method):
             models.db.session.delete(record)
             models.db.session.commit()
             return _oauth_error('invalid_grant')
         models.db.session.delete(record)
         try:
-            response = _issue_tokens(user.email, CLIENT_ID, record.scope)
+            response = _issue_tokens(user.email, CLIENT_ID, record.scope, auth_method=record.auth_method)
         except Exception:
             models.db.session.rollback()
             raise
@@ -630,7 +632,7 @@ def token():
             models.db.session.commit()
             return _oauth_error('invalid_grant')
         user = models.db.session.get(models.User, grant.user_email)
-        if not user or not user.enabled:
+        if not user or not user.enabled or not sso_policy.allowed(user, grant.auth_method):
             models.db.session.delete(grant)
             models.db.session.commit()
             return _oauth_error('invalid_grant')

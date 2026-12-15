@@ -39,7 +39,8 @@ def user_required_actions(user):
         return []
     required = passkeys_required(user)
     actions = []
-    if user.change_pw_next_login and not required:
+    from mailu import sso_policy
+    if user.change_pw_next_login and not required and not sso_policy.required(user):
         actions.append('password_change')
     if user.passkey_enroll_next_login or required:
         actions.append('passkey_enrollment')

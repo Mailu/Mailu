@@ -568,6 +568,29 @@ The ``mailu_signin_target`` cookie remembers only the selected application for o
 
 Use ``PROXY_AUTH_LOGOUT_URL`` (default: unset) to redirect users to a specific URL after they have been logged out.
 
+Requiring single sign-on
+````````````````````````
+
+``SSO_REQUIRED_DOMAINS`` (default: unset) lists the domains, comma-separated or
+``*`` for all, whose mailboxes must sign in through single sign-on. Their
+password is then refused everywhere: on the sign-in form, for WebDAV, and for
+IMAP, POP3, SMTP and Sieve.
+
+* Web sessions must come from header authentication or from a passkey with
+  user verification. Existing password sessions end.
+* Mail apps use OAuth2, or authentication tokens that the user creates after
+  signing in. Tokens and OAuth2 grants created by a password session stop
+  working, including all those from before this setting existed, and the API
+  cannot create tokens for these mailboxes.
+
+``SSO_BREAK_GLASS`` (default: unset) lists global administrators in those
+domains who keep their password, for when the identity provider is down. Every
+use of it is logged as a warning. Addresses that are not global administrators
+are ignored.
+
+Set up header authentication, or have users add a passkey, before turning this
+on: otherwise these mailboxes cannot sign in.
+
 OAuth2 authentication for native mail clients
 ----------------------------------------------
 

@@ -1,0 +1,1 @@
+Add SSO_REQUIRED_DOMAINS, so that the mailboxes of some domains must sign in through single sign-on (header authentication or a passkey) and cannot use their password, and SSO_BREAK_GLASS for global administrators who keep their password for when the identity provider is down.

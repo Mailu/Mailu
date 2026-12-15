@@ -3,9 +3,13 @@
 import socket
 import struct
 
-with socket.create_connection(('127.0.0.1', 11332), timeout=5) as conn:
-    # SMFIC_OPTNEG: milter protocol version 6, all actions and protocol steps.
-    conn.sendall(struct.pack('>IcIII', 13, b'O', 6, 0x1ff, 0x1fffff))
-    reply = conn.recv(5)
+try:
+    with socket.create_connection(('127.0.0.1', 11332), timeout=5) as conn:
+        # SMFIC_OPTNEG: milter protocol version 6, all actions and protocol steps.
+        conn.sendall(struct.pack('>IcIII', 13, b'O', 6, 0x1ff, 0x1fffff))
+        reply = conn.makefile('rb').read(5)
+        conn.sendall(struct.pack('>Ic', 1, b'Q'))
+except OSError as e:
+    raise SystemExit(f'milter: {e}')
 if reply[4:5] != b'O':
     raise SystemExit('milter did not answer the option negotiation')

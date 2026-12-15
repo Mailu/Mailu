@@ -4,7 +4,7 @@ import time
 
 import flask
 
-from mailu import models, sso_policy
+from mailu import models, passwordless
 from mailu.internal import internal
 from mailu.oauth2 import issuer, _parse_mail_token
 
@@ -52,7 +52,7 @@ def oauth2_introspect():
     if (
         not grant or parsed[2] != grant.token_generation
         or grant.access_expires_at <= now or not user or not user.enabled
-        or not protocol_enabled or not sso_policy.allowed(user, grant.auth_method)
+        or not protocol_enabled or not passwordless.allowed(user, grant.auth_method)
     ):
         return flask.jsonify(active=False)
 

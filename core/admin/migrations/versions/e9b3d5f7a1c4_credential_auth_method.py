@@ -4,8 +4,8 @@ Revision ID: e9b3d5f7a1c4
 Revises: a7d3e9c41b58
 Create Date: 2026-12-15 12:00:00.000000
 
-Mailboxes that must sign in through single sign-on only accept app tokens and
-OAuth2 grants created by a single sign-on session. Existing ones stay empty,
+Mailboxes that cannot use their password only accept app tokens and OAuth2
+grants created by a session that signed in without one. Existing ones stay empty,
 which counts as a password sign-in.
 """
 

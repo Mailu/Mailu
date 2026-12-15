@@ -568,27 +568,32 @@ The ``mailu_signin_target`` cookie remembers only the selected application for o
 
 Use ``PROXY_AUTH_LOGOUT_URL`` (default: unset) to redirect users to a specific URL after they have been logged out.
 
-Requiring single sign-on
-````````````````````````
+Passwordless domains
+````````````````````
 
-``SSO_REQUIRED_DOMAINS`` (default: unset) lists the domains, comma-separated or
-``*`` for all, whose mailboxes must sign in through single sign-on. Their
-password is then refused everywhere: on the sign-in form, for WebDAV, and for
-IMAP, POP3, SMTP and Sieve.
+``PASSWORDLESS_DOMAINS`` (default: unset) lists the domains, comma-separated or
+``*`` for all, whose mailboxes cannot use their password. It is refused
+everywhere: on the sign-in form, for WebDAV, and for IMAP, POP3, SMTP and
+Sieve. Only the primary domain of a mailbox counts, not alternative domains.
 
 * Web sessions must come from header authentication or from a passkey with
   user verification. Existing password sessions end, including their webmail
-  logins. Users add their own passkeys after a single sign-on: administrators
-  and setup links cannot add one for them.
+  logins. Users add their own passkeys after signing in without a password:
+  administrators and setup links cannot add one for them.
 * Mail apps use OAuth2, or authentication tokens that the user creates after
   signing in. Tokens and OAuth2 grants created by a password session stop
   working, including all those from before this setting existed, and the API
   cannot create tokens for these mailboxes.
 
-``SSO_BREAK_GLASS`` (default: unset) lists global administrators in those
-domains who keep their password, for when the identity provider is down. Every
-use of it is logged as a warning. Addresses that are not global administrators
-are ignored.
+Passkeys, tokens and OAuth2 grants do not depend on the identity provider:
+disabling someone there does not stop them. Disable their mailbox in Mailu
+as well.
+
+``PASSWORDLESS_BREAK_GLASS`` (default: unset) lists global administrators in
+those domains who keep their password for web sign-in only, for when the
+identity provider is down. It still does not work for mail, WebDAV, webmail,
+or for tokens and OAuth2 grants. Every use is logged as a warning. Addresses
+that are not global administrators are ignored.
 
 Set up header authentication, or have users add a passkey, before turning this
 on: otherwise these mailboxes cannot sign in.

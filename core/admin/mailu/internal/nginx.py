@@ -1,4 +1,4 @@
-from mailu import models, sso_policy, utils
+from mailu import models, passwordless, utils
 from flask import current_app as app
 from socrate import system
 
@@ -58,8 +58,8 @@ def check_credentials(user, password, ip, protocol=None, auth_port=None, source_
     if utils.is_app_token(password):
         for token in user.tokens:
             if token.check_password(password):
-                if not sso_policy.allowed(user, token.auth_method):
-                    app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: token-{token.id} was not created after a single sign-on: {token.comment or ""!r}')
+                if not passwordless.allowed(user, token.auth_method):
+                    app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: token-{token.id} was created by a password session: {token.comment or ""!r}')
                     return False
                 if not token.ip or utils.is_ip_in_subnet(ip, token.ip):
                     app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: success: token-{token.id}: {token.comment or ""!r}')
@@ -70,8 +70,8 @@ def check_credentials(user, password, ip, protocol=None, auth_port=None, source_
         # an app-token-shaped secret that matched no token is a failure; do not fall
         # through to the (expensive, rate-limit-exempt) password check
         return False
-    if sso_policy.required(user):
-        app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: single sign-on is required')
+    if passwordless.required(user):
+        app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: password sign-in is disabled')
         return False
     if user.check_password(password):
         if app.config['AUTH_REQUIRE_TOKENS'] and not protocol in ['web', 'sso']:
@@ -79,7 +79,6 @@ def check_credentials(user, password, ip, protocol=None, auth_port=None, source_
             return False
         else:
             app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: success: password')
-            sso_policy.password_used(user, protocol)
             return True
     app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: badauth: {utils.truncated_pw_hash(password)}')
     return False

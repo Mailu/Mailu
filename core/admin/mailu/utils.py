@@ -27,7 +27,7 @@ from tld import get_tld
 from tld import exceptions as tld_exceptions
 
 from multiprocessing import Value
-from mailu import limiter, sso_policy
+from mailu import limiter, passwordless
 from flask import current_app as app
 
 import flask
@@ -643,7 +643,7 @@ def verify_temp_token(user, token):
             if sessid := app.session_store.get(token):
                 session = MailuSession(sessid, app)
                 if session.get('_user_id', '') == user.get_id():
-                    return sso_policy.allowed(user, session.get(sso_policy.SESSION_KEY, sso_policy.PASSWORD))
+                    return passwordless.allowed(user, session.get(passwordless.SESSION_KEY, passwordless.PASSWORD))
     except:
         pass
 
@@ -761,7 +761,7 @@ def check_credentials_for_api(user, password, ip):
     if is_app_token(password):
         for token in user.tokens:
             if token.check_password(password):
-                if not sso_policy.allowed(user, token.auth_method):
+                if not passwordless.allowed(user, token.auth_method):
                     return False
                 if not token.ip or is_ip_in_subnet(ip, token.ip):
                     return True

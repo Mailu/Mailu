@@ -1,4 +1,4 @@
-"""Mailboxes in SSO_REQUIRED_DOMAINS sign in through single sign-on only."""
+"""Mailboxes in PASSWORDLESS_DOMAINS cannot use their password."""
 
 import base64
 import hashlib
@@ -13,7 +13,7 @@ import sqlalchemy as sa
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
 
-from mailu import models, setup_tokens, sso_policy, utils
+from mailu import models, setup_tokens, passwordless, utils
 from mailu.internal.nginx import check_credentials
 
 TOKEN = 'b' * 32
@@ -22,7 +22,7 @@ TOKEN = 'b' * 32
 @pytest.fixture
 def users(app):
     app.config.update(
-        SSO_REQUIRED_DOMAINS='sso.example', SSO_BREAK_GLASS='admin@sso.example',
+        PASSWORDLESS_DOMAINS='sso.example', PASSWORDLESS_BREAK_GLASS='admin@sso.example',
         PROXY_AUTH_WHITELIST={ipaddress.ip_network('127.0.0.0/8')}, WTF_CSRF_ENABLED=False,
         HOSTNAME='mail.example.org', TLS_FLAVOR='cert', AUTH_REQUIRE_TOKENS=False,
     )
@@ -67,29 +67,33 @@ def test_password_is_refused_everywhere(client, users):
     assert signed_in(client)
 
 
-def test_break_glass_keeps_password_with_warning(app, client, users, caplog):
+def test_break_glass_keeps_password_for_web_sign_in_only(app, client, users, caplog):
     caplog.set_level(logging.WARNING)
-    assert check_credentials(users['admin'], 'password', '127.0.0.1', 'imap')
     assert password_login(client, 'admin@sso.example').status_code == 302
     assert signed_in(client)
     assert [r.message for r in caplog.records if 'Break-glass' in r.message] == [
-        'Break-glass password used by admin@sso.example for imap',
-        'Break-glass password used by admin@sso.example for web',
+        'Break-glass password used by admin@sso.example for web sign-in',
     ]
+    for protocol in ('imap', 'smtp', 'web'):
+        assert not check_credentials(users['admin'], 'password', '127.0.0.1', protocol)
+    assert not check_credentials(users['admin'], webmail_token(client), '127.0.0.1', 'imap', '10143')
+    request(client, 'POST', '/admin/token/create', data={'raw_password': 'e' * 32})
+    assert models.Token.query.count() == 3
+
     users['admin'].global_admin = False
     models.db.session.commit()
-    assert not check_credentials(users['admin'], 'password', '127.0.0.1', 'imap')
+    assert not signed_in(client)
 
 
 def test_proxy_session_is_kept_and_password_session_ends(app, client, users):
     proxy_login(client, 'alice@sso.example')
     assert signed_in(client)
 
-    app.config['SSO_REQUIRED_DOMAINS'] = ''
+    app.config['PASSWORDLESS_DOMAINS'] = ''
     other = app.test_client()
     password_login(other, 'alice@sso.example')
     assert signed_in(other)
-    app.config['SSO_REQUIRED_DOMAINS'] = 'sso.example'
+    app.config['PASSWORDLESS_DOMAINS'] = 'sso.example'
     assert not signed_in(other)
     assert signed_in(client)
 
@@ -99,11 +103,11 @@ def webmail_token(client):
 
 
 def test_webmail_token_needs_a_single_sign_on_session(app, client, users):
-    app.config['SSO_REQUIRED_DOMAINS'] = ''
+    app.config['PASSWORDLESS_DOMAINS'] = ''
     password_login(client, 'alice@sso.example')
     token = webmail_token(client)
     assert check_credentials(users['alice'], token, '127.0.0.1', 'imap', '10143')
-    app.config['SSO_REQUIRED_DOMAINS'] = 'sso.example'
+    app.config['PASSWORDLESS_DOMAINS'] = 'sso.example'
     assert not check_credentials(users['alice'], token, '127.0.0.1', 'imap', '10143')
 
     proxy_login(client, 'alice@sso.example')
@@ -126,10 +130,10 @@ def test_passkeys_are_added_by_the_user_after_single_sign_on(client, users):
 
 
 def test_unverified_passkey_is_not_single_sign_on(users):
-    assert sso_policy.allowed(users['alice'], sso_policy.PASSKEY)
-    assert not sso_policy.allowed(users['alice'], sso_policy.PASSKEY_UNVERIFIED)
-    assert not sso_policy.allowed(users['alice'], None)
-    assert sso_policy.allowed(users['bob'], None)
+    assert passwordless.allowed(users['alice'], passwordless.PASSKEY)
+    assert not passwordless.allowed(users['alice'], passwordless.PASSKEY_UNVERIFIED)
+    assert not passwordless.allowed(users['alice'], None)
+    assert passwordless.allowed(users['bob'], None)
 
 
 def test_tokens_need_a_single_sign_on_session(client, users):
@@ -141,7 +145,7 @@ def test_tokens_need_a_single_sign_on_session(client, users):
     proxy_login(client, 'alice@sso.example')
     secret = 'c' * 32
     request(client, 'POST', '/admin/token/create', data={'raw_password': secret, 'comment': 'phone'})
-    assert models.Token.query.filter_by(comment='phone').one().auth_method == sso_policy.PROXY
+    assert models.Token.query.filter_by(comment='phone').one().auth_method == passwordless.PROXY
     models.db.session.expire_all()
     assert check_credentials(users['alice'], secret, '127.0.0.1', 'imap')
     assert utils.check_credentials_for_api(users['alice'], secret, '127.0.0.1')
@@ -179,7 +183,7 @@ def introspect(client, tokens):
 def test_oauth_grants_need_a_single_sign_on_session(app, client, users):
     proxy_login(client, 'alice@sso.example')
     tokens = authorize(client)
-    assert models.OAuth2Grant.query.one().auth_method == sso_policy.PROXY
+    assert models.OAuth2Grant.query.one().auth_method == passwordless.PROXY
     assert introspect(client, tokens)
 
     models.OAuth2Grant.query.one().auth_method = None

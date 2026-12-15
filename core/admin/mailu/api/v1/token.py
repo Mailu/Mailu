@@ -6,7 +6,7 @@ from passlib import pwd
 
 from . import api, response_fields
 from .. import common
-from ... import models, sso_policy, utils
+from ... import models, passwordless, utils
 
 db = models.db
 
@@ -73,8 +73,8 @@ class Tokens(Resource):
             return {'code': 404, 'message': f'User {email} cannot be found'}, 404
         tokens = user_found.tokens
 
-        if sso_policy.required(user_found):
-            return {'code': 409, 'message': f'User {email} must create tokens after a single sign-on'}, 409
+        if passwordless.required(user_found):
+            return {'code': 409, 'message': f'User {email} must create tokens after signing in without a password'}, 409
         token_new = models.Token(user_email=data['email'])
         if 'comment' in data:
             token_new.comment = data['comment']
@@ -148,8 +148,8 @@ class Token(Resource):
         if not user_found:
             return {'code': 404, 'message': f'User {email} cannot be found'}, 404
 
-        if sso_policy.required(user_found):
-            return {'code': 409, 'message': f'User {email} must create tokens after a single sign-on'}, 409
+        if passwordless.required(user_found):
+            return {'code': 409, 'message': f'User {email} must create tokens after signing in without a password'}, 409
         token_new = models.Token(user_email=email)
         if 'comment' in data:
             token_new.comment = data['comment']

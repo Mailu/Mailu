@@ -1,0 +1,1 @@
+Add PASSWORDLESS_DOMAINS, so that the mailboxes of some domains cannot use their password and sign in through header authentication or a passkey, and PASSWORDLESS_BREAK_GLASS for global administrators who keep their password for web sign-in, for when the identity provider is down.

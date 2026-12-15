@@ -1,4 +1,4 @@
-from mailu import models, utils, oauth2, sso_policy
+from mailu import models, utils, oauth2, passwordless
 from mailu.ui import ui, forms, access
 
 from passlib import pwd
@@ -30,11 +30,11 @@ def token_create(user_email):
         form.raw_password.data = pwd.genword(entropy=128, length=32, charset="hex")
     form.displayed_password.data = form.raw_password.data
     utils.formatCSVField(form.ip)
-    if not sso_policy.allowed(user, sso_policy.session_method()):
-        flask.flash('Tokens for this user must be created after a single sign-on', 'error')
+    if not passwordless.allowed(user, passwordless.session_method()):
+        flask.flash('Tokens for this user must be created after signing in without a password', 'error')
         return flask.redirect(flask.url_for('.token_list', user_email=user.email))
     if form.validate_on_submit():
-        token = models.Token(user=user, auth_method=sso_policy.session_method())
+        token = models.Token(user=user, auth_method=passwordless.session_method())
         token.set_password(form.raw_password.data)
         form.populate_obj(token)
         if form.ip.data:

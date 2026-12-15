@@ -1,5 +1,5 @@
 from werkzeug.utils import redirect
-from mailu import models, utils, auth_flow, signin, sso_policy, webmail, passkeys as passkey_utils
+from mailu import models, utils, auth_flow, signin, passwordless, webmail, passkeys as passkey_utils
 from mailu.sso import sso, forms
 from mailu.ui import access
 
@@ -75,7 +75,7 @@ def login(target):
         if user:
             login_destination = destination
             signin.clear()
-            sso_policy.login(user, sso_policy.PASSWORD)
+            passwordless.login(user, passwordless.PASSWORD)
             passkeys_url = flask.url_for('ui.passkey_list')
             nudge_body = Markup(_('For phishing-resistant sign-in, use a passkey next time. <a href="{}">Manage passkeys</a>.')).format(passkeys_url)
             nudge = Markup('<span {}>{}</span>').format(
@@ -137,7 +137,7 @@ def pw_change():
             return flask.redirect(flask.url_for('sso.pw_change'))
         user = models.User.login(flask_login.current_user.email, form.oldpw.data)
         if user:
-            sso_policy.login(user, sso_policy.PASSWORD)
+            passwordless.login(user, passwordless.PASSWORD)
             user.set_password(form.pw.data, keep_sessions=set(flask.session))
             user.change_pw_next_login = False
             models.db.session.commit()
@@ -193,7 +193,7 @@ def _proxy():
 
     user = models.User.get(email)
     if user:
-        sso_policy.login(user, sso_policy.PROXY)
+        passwordless.login(user, passwordless.PROXY)
         flask.current_app.logger.info(f'Login succeeded by proxy created user: {user} from {client_ip} through {flask.request.remote_addr}.')
         if actions := auth_flow.user_required_actions(user):
             auth_flow.require_actions(flask.session, actions, url)
@@ -220,7 +220,7 @@ def _proxy():
     user.set_password(secrets.token_urlsafe(), keep_sessions=set(flask.session))
     models.db.session.add(user)
     models.db.session.commit()
-    sso_policy.login(user, sso_policy.PROXY)
+    passwordless.login(user, passwordless.PROXY)
     user.send_welcome()
     flask.current_app.logger.info(f'Login succeeded by proxy created user: {user} from {client_ip} through {flask.request.remote_addr}.')
     if actions := auth_flow.user_required_actions(user):

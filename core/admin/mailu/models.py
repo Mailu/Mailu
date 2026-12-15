@@ -963,17 +963,17 @@ set() containing the sessions to keep
     @classmethod
     def login(cls, email, password):
         """ login user when enabled and password is valid """
-        from mailu import sso_policy
+        from mailu import passwordless
         user = db.session.get(cls, email)
         if not (
             user and user.enabled
             and not app.config.get('PASSKEY_REQUIRED', False)
             and not user.passkeys
-            and not sso_policy.required(user)
+            and passwordless.password_sign_in(user)
             and user.check_password(password)
         ):
             return None
-        sso_policy.password_used(user, 'web')
+        passwordless.password_used(user)
         return user
 
 
@@ -1184,7 +1184,7 @@ class Token(Base):
         backref=db.backref('tokens', cascade='all, delete-orphan'))
     password = db.Column(db.String(255), nullable=False)
     ip = db.Column(CommaSeparatedList, nullable=True, default=list)
-    # how the session that created it signed in; see sso_policy
+    # how the session that created it signed in; see passwordless
     auth_method = db.Column(db.String(32), nullable=True)
 
     def check_password(self, password):

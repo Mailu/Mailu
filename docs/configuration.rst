@@ -577,7 +577,9 @@ password is then refused everywhere: on the sign-in form, for WebDAV, and for
 IMAP, POP3, SMTP and Sieve.
 
 * Web sessions must come from header authentication or from a passkey with
-  user verification. Existing password sessions end.
+  user verification. Existing password sessions end, including their webmail
+  logins. Users add their own passkeys after a single sign-on: administrators
+  and setup links cannot add one for them.
 * Mail apps use OAuth2, or authentication tokens that the user creates after
   signing in. Tokens and OAuth2 grants created by a password session stop
   working, including all those from before this setting existed, and the API

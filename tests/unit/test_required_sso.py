@@ -13,7 +13,7 @@ import sqlalchemy as sa
 from alembic.migration import MigrationContext
 from alembic.operations import Operations
 
-from mailu import models, sso_policy
+from mailu import models, setup_tokens, sso_policy, utils
 from mailu.internal.nginx import check_credentials
 
 TOKEN = 'b' * 32
@@ -94,6 +94,37 @@ def test_proxy_session_is_kept_and_password_session_ends(app, client, users):
     assert signed_in(client)
 
 
+def webmail_token(client):
+    return request(client, 'GET', '/internal/auth/user').headers['X-User-Token']
+
+
+def test_webmail_token_needs_a_single_sign_on_session(app, client, users):
+    app.config['SSO_REQUIRED_DOMAINS'] = ''
+    password_login(client, 'alice@sso.example')
+    token = webmail_token(client)
+    assert check_credentials(users['alice'], token, '127.0.0.1', 'imap', '10143')
+    app.config['SSO_REQUIRED_DOMAINS'] = 'sso.example'
+    assert not check_credentials(users['alice'], token, '127.0.0.1', 'imap', '10143')
+
+    proxy_login(client, 'alice@sso.example')
+    assert check_credentials(users['alice'], webmail_token(client), '127.0.0.1', 'imap', '10143')
+
+
+def test_passkeys_are_added_by_the_user_after_single_sign_on(client, users):
+    admin = client.application.test_client()
+    password_login(admin, 'admin@sso.example')
+    assert request(admin, 'POST', '/admin/user/passkeys/alice@sso.example/options').status_code == 403
+    assert request(admin, 'POST', '/admin/user/passkeys/alice@sso.example').status_code == 403
+    assert request(admin, 'POST', '/admin/user/passkeys/bob@other.example/options').status_code == 200
+
+    link, _ = setup_tokens.issue(users['alice'], 3600)
+    models.db.session.commit()
+    assert request(client, 'POST', f'/sso/account/setup/{link}/options').status_code == 403
+    proxy_login(client, 'alice@sso.example')
+    assert request(client, 'POST', f'/sso/account/setup/{link}/options').status_code == 200
+    assert request(client, 'POST', '/admin/user/passkeys/options').status_code == 200
+
+
 def test_unverified_passkey_is_not_single_sign_on(users):
     assert sso_policy.allowed(users['alice'], sso_policy.PASSKEY)
     assert not sso_policy.allowed(users['alice'], sso_policy.PASSKEY_UNVERIFIED)
@@ -104,6 +135,8 @@ def test_unverified_passkey_is_not_single_sign_on(users):
 def test_tokens_need_a_single_sign_on_session(client, users):
     assert not check_credentials(users['alice'], TOKEN, '127.0.0.1', 'imap')
     assert check_credentials(users['bob'], TOKEN, '127.0.0.1', 'imap')
+    assert not utils.check_credentials_for_api(users['alice'], TOKEN, '127.0.0.1')
+    assert utils.check_credentials_for_api(users['bob'], TOKEN, '127.0.0.1')
 
     proxy_login(client, 'alice@sso.example')
     secret = 'c' * 32
@@ -111,6 +144,7 @@ def test_tokens_need_a_single_sign_on_session(client, users):
     assert models.Token.query.filter_by(comment='phone').one().auth_method == sso_policy.PROXY
     models.db.session.expire_all()
     assert check_credentials(users['alice'], secret, '127.0.0.1', 'imap')
+    assert utils.check_credentials_for_api(users['alice'], secret, '127.0.0.1')
 
     admin = client.application.test_client()
     password_login(admin, 'admin@sso.example')

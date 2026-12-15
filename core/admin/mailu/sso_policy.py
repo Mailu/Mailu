@@ -42,6 +42,16 @@ def allowed(user, method):
     return method in SSO_METHODS or not required(user)
 
 
+def may_add_passkey(user):
+    """ Whether the current session may add a passkey to user. Mailboxes that must sign in
+    through single sign-on add their own, so an administrator or a setup link cannot. """
+    current = flask_login.current_user
+    return not required(user) or (current.is_authenticated and current.email == user.email)
+
+
+NO_PASSKEY = 'This user must add their passkeys themselves, after a single sign-on.'
+
+
 def password_used(user, where):
     if is_break_glass(user):
         flask.current_app.logger.warning(f'Break-glass password used by {user.email} for {where}')

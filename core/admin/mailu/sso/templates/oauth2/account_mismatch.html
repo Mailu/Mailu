@@ -6,9 +6,14 @@
 
 {% block content %}
 <p>{% trans sitename=config['SITENAME'], hint=login_hint, email=current_user.email %}Your mail app asked for access to {{ hint }}, but you are signed in to {{ sitename }} as {{ email }}.{% endtrans %}</p>
+{% if form %}
 <p>{% trans %}Sign out, then sign in as the requested account to continue.{% endtrans %}</p>
 <form method="post" action="{{ url_for('oauth2.switch_account') }}">
   {{ form.hidden_tag() }}
   {{ form.submit(class_='btn btn-primary') }}
 </form>
+{% else %}
+<p>{% trans %}Sign out, then try again from your mail app and sign in as the requested account.{% endtrans %}</p>
+<a class="btn btn-primary" href="{{ url_for('sso.logout') }}">{% trans %}Sign out{% endtrans %}</a>
+{% endif %}
 {% endblock %}

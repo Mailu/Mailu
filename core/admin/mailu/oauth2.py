@@ -25,6 +25,7 @@ from wtforms import HiddenField, SelectMultipleField, SubmitField
 from wtforms.widgets import CheckboxInput
 
 from mailu import models, signin, utils
+from mailu.sso.views.base import sign_out
 
 
 CLIENT_ID = 'mailu'
@@ -301,7 +302,8 @@ def authorize():
         # A token for another mailbox would fail the mail login's username check.
         login_hint = flask.request.args.get('login_hint', '').strip().lower()
         if utils.is_valid_email(login_hint) and login_hint != flask_login.current_user.email:
-            form = SwitchAccountForm(next=flask.request.full_path)
+            # Header authentication would sign the same account in again.
+            form = None if _proxy_authenticated() else SwitchAccountForm(next=flask.request.full_path)
             return flask.render_template('oauth2/account_mismatch.html', form=form, login_hint=login_hint)
         request_id = secrets.token_urlsafe(16)
         pending[request_id] = {
@@ -409,13 +411,16 @@ def switch_account():
     """Sign out, then resume the mail app's authorization request at sign-in."""
     form = SwitchAccountForm()
     target = signin.local_destination(form.next.data)
-    if not form.validate_on_submit() or not target or urlsplit(target).path != urlsplit(auth_url()).path:
+    if (not form.validate_on_submit() or not target or _proxy_authenticated()
+            or urlsplit(target).path != urlsplit(auth_url()).path):
         flask.abort(400)
-    flask_login.logout_user()
-    flask.session.clear()
-    flask.session.regenerate()
+    response = sign_out(flask.url_for('sso.login'))
     signin.remember(target)
-    return flask.redirect(flask.url_for('sso.login'))
+    return response
+
+
+def _proxy_authenticated():
+    return bool(flask.request.headers.get(app.config['PROXY_AUTH_HEADER']))
 
 
 def _issue_tokens(user_email, client_id, scope, grant=None):

@@ -313,9 +313,20 @@ def test_oauth_authorization_refuses_a_login_hint_for_another_mailbox(app, clien
     response = client.get('/admin/oauth2/authorize', query_string={**authorization, 'login_hint': 'OAuth@example.org'})
     assert b'Allow access' in response.data
 
-    assert client.post('/admin/oauth2/switch', data={'csrf_token': token, 'next': '/admin/user/settings'}).status_code == 400
-    response = client.post('/admin/oauth2/switch', data={'csrf_token': token, 'next': '/admin/oauth2/authorize?login_hint=other%40example.org'})
+    switch = {'csrf_token': token, 'next': '/admin/oauth2/authorize?login_hint=other%40example.org'}
+    assert client.post('/admin/oauth2/switch', data={**switch, 'next': '/admin/user/settings'}).status_code == 400
+    assert client.post('/admin/oauth2/switch', data=switch, headers={'X-Auth-Email': 'other@example.org'}).status_code == 400
+    response = client.get('/admin/oauth2/authorize', headers={'X-Auth-Email': 'oauth@example.org'},
+                          query_string={**authorization, 'login_hint': 'other@example.org'})
+    assert b'/sso/logout' in response.data and b'/admin/oauth2/switch' not in response.data
+
+    app.session_store.put('token-switch', b'webmail', 60)
+    with client.session_transaction() as session:
+        session['webmail_token'] = 'token-switch'
+    response = client.post('/admin/oauth2/switch', data=switch)
     assert urlsplit(response.headers['Location']).path == '/sso/login'
+    assert b'token-switch' not in app.session_store.list()
+    assert any(c.startswith('roundcube_sessid=empty') for c in response.headers.getlist('Set-Cookie'))
     with client.session_transaction() as session:
         assert '_user_id' not in session
         assert session['signin_destination']['path'] == '/admin/oauth2/authorize?login_hint=other%40example.org'

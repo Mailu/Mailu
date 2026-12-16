@@ -332,6 +332,22 @@ def test_oauth_authorization_refuses_a_login_hint_for_another_mailbox(app, clien
         assert session['signin_destination']['path'] == '/admin/oauth2/authorize?login_hint=other%40example.org'
 
 
+def test_oauth_authorization_matches_a_punycode_login_hint(app, client):
+    models.db.session.add(models.Domain(name='bücher.example'))
+    user = models.User(localpart='oauth', domain_name='bücher.example')
+    user.set_password('password')
+    models.db.session.add(user)
+    models.db.session.commit()
+    sign_in_test_user(client, user)
+    _, challenge = pkce_pair()
+    response = client.get('/admin/oauth2/authorize', query_string={
+        'client_id': 'mailu', 'response_type': 'code', 'redirect_uri': 'http://127.0.0.1/',
+        'scope': 'imap', 'code_challenge': challenge, 'code_challenge_method': 'S256',
+        'login_hint': 'OAuth@xn--bcher-kva.example',
+    })
+    assert b'Allow access' in response.data
+
+
 def test_mailu_publishes_authorization_server_metadata(app, client):
     app.config.update(
         HOSTNAME='mail.example.org',

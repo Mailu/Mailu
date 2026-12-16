@@ -17,6 +17,7 @@ from urllib.parse import urlencode, urlsplit
 import flask
 import flask_login
 import flask_wtf
+import idna
 from flask import current_app as app
 from flask_babel import lazy_gettext as _
 from sqlalchemy import and_, or_
@@ -300,8 +301,8 @@ def authorize():
         if error:
             return error
         # A token for another mailbox would fail the mail login's username check.
-        login_hint = flask.request.args.get('login_hint', '').strip().lower()
-        if utils.is_valid_email(login_hint) and login_hint != flask_login.current_user.email:
+        login_hint = _mailbox(flask.request.args.get('login_hint', ''))
+        if login_hint and login_hint != flask_login.current_user.email:
             # Header authentication would sign the same account in again.
             form = None if _proxy_authenticated() else SwitchAccountForm(next=flask.request.full_path)
             return flask.render_template('oauth2/account_mismatch.html', form=form, login_hint=login_hint)
@@ -421,6 +422,15 @@ def switch_account():
 
 def _proxy_authenticated():
     return bool(flask.request.headers.get(app.config['PROXY_AUTH_HEADER']))
+
+
+def _mailbox(address):
+    """Return the address as Mailu spells mailboxes (Unicode domain), or None."""
+    address = address.strip().lower()
+    if not utils.is_valid_email(address):
+        return None
+    localpart, domain = address.rsplit('@', 1)
+    return f'{localpart}@{idna.decode(idna.encode(domain))}'
 
 
 def _issue_tokens(user_email, client_id, scope, grant=None):

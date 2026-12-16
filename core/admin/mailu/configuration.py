@@ -84,6 +84,8 @@ DEFAULT_CONFIG = {
     'AUTH_REQUIRE_TOKENS': True,
     'API': False,
     'API_TOKEN': None,
+    'SCIM_TOKEN': '',
+    'SCIM_DOMAINS': '',
     'FULL_TEXT_SEARCH': 'en',
     'FULL_TEXT_SEARCH_ATTACHMENTS': False,
     'LOG_LEVEL': 'INFO',

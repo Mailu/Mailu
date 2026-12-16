@@ -1298,7 +1298,7 @@ class UserSchema(BaseSchema):
         # import/export. Passkeys are included below with binary-safe fields.
         exclude = [
             '_email', 'domain', 'localpart', 'domain_name', 'quota_bytes_used',
-            'oauth2_authorization_codes',
+            'oauth2_authorization_codes', 'scim_user',
         ]
         include_by_context = {('secrets',): {'oauth2_grants'}}
 

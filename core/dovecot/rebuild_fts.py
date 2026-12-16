@@ -11,6 +11,8 @@ import urllib.error
 
 from socrate.system import mailbox_shard
 
+from imap_status import PROGRESS_FILE
+
 MARKER = "/mail/.fts-rebuild-pending"
 INDEX_MARKER = "/mail/.index-rebuild-pending"
 FTS_PREPARED_MARKER = "/mail/.fts-rebuild-prepared"
@@ -22,6 +24,18 @@ STARTED = time.monotonic()
 def log(message):
     elapsed = int(time.monotonic() - STARTED)
     print(f"[index-rebuild +{elapsed}s] {message}", flush=True)
+
+
+def report_progress(phase, **progress):
+    temporary = PROGRESS_FILE.with_suffix(".tmp")
+    try:
+        temporary.write_text(
+            json.dumps({"phase": phase, "sampled_at": int(time.time()), **progress}) + "\n",
+            encoding="utf-8",
+        )
+        temporary.replace(PROGRESS_FILE)
+    except OSError as error:
+        log(f"Could not publish index rebuild progress: {error}")
 
 
 def users():
@@ -154,7 +168,7 @@ def mailbox_progress(email, mailbox):
         if status is not None and status.returncode == 0 and status.stdout.strip()
         else "mailbox status unavailable"
     )
-    return f"{fts_line}; {status_line}"
+    return f"{fts_line}; {status_line}", fts[:2] if fts else None
 
 
 def mailboxes_for_user(email):
@@ -197,6 +211,9 @@ def wait_for_indexing(emails, phase, queued_count, seen_errors):
     last_report = started - REPORT_INTERVAL
     seen_errors = set(seen_errors)
     failed_mailboxes = set()
+    previous_pending = None
+    previous_watermarks = {}
+    last_progress_at = None
     while True:
         pending = pending_index_requests(emails)
         now = time.monotonic()
@@ -213,20 +230,40 @@ def wait_for_indexing(emails, phase, queued_count, seen_errors):
 
         if not pending:
             elapsed = int(time.monotonic() - started)
+            report_progress(
+                phase, active=0, queued=0, phase_elapsed_seconds=elapsed,
+                last_progress_at=int(time.time()),
+            )
             log(f"{phase} complete: {queued_count} request(s) drained in {elapsed}s.")
             return failed_mailboxes
 
         if now - last_report >= REPORT_INTERVAL:
             working = sum("working" in request.get("status", "") for request in pending)
             queued = len(pending) - working
-            current = ", ".join(
-                f"{request.get('username')}:{request.get('mailbox')} ({request.get('status')}; "
-                f"{mailbox_progress(request.get('username'), request.get('mailbox'))})"
-                for request in pending[:3]
-            )
+            sampled_at = int(time.time())
+            samples = []
+            progressed = previous_pending is not None and len(pending) < previous_pending
+            active_first = sorted(pending, key=lambda request: "working" not in request.get("status", ""))
+            for request in active_first[:3]:
+                target = (request.get("username"), request.get("mailbox"))
+                summary, watermark = mailbox_progress(*target)
+                samples.append(f"{target[0]}:{target[1]} ({request.get('status')}; {summary})")
+                if watermark is not None:
+                    old = previous_watermarks.get(target)
+                    if old is not None and (watermark[0] > old[0] or watermark[1] > old[1]):
+                        progressed = True
+                    previous_watermarks[target] = watermark
+            if progressed:
+                last_progress_at = int(time.time())
+            previous_pending = len(pending)
+            current = ", ".join(samples)
             if len(pending) > 3:
                 current += f", and {len(pending) - 3} more"
             elapsed = int(now - started)
+            report_progress(
+                phase, active=working, queued=queued, phase_elapsed_seconds=elapsed, sampled_at=sampled_at,
+                last_progress_at=last_progress_at,
+            )
             log(
                 f"{phase} progress: {len(pending)} request(s) remain for "
                 f"{queued_count} target mailbox(es); "
@@ -298,6 +335,7 @@ def mailbox_message_count(email):
 
 
 if os.path.exists(MARKER) or os.path.exists(INDEX_MARKER):
+    report_progress("Preparing index rebuild")
     # Supervisord starts this after the Dovecot daemon has initialized.
     time.sleep(2)
     log("Rebuilding mailbox indexes. This can take a long time; progress will be reported while Dovecot works.")
@@ -356,6 +394,7 @@ if os.path.exists(MARKER) or os.path.exists(INDEX_MARKER):
             queue_indexing(index_emails, "*", "Remaining mailbox indexing")
         )
 
+    report_progress("Finalizing index rebuild", active=0, queued=0, last_progress_at=int(time.time()))
     for index, user in enumerate(work_users, start=1):
         email = user["email"]
         if email in index_queue:

@@ -24,6 +24,8 @@ def check_attachment_search(env, mailbox):
     message["Subject"] = "Attachment search test"
     message.set_content("The searchable text is in the attachment.")
     pdf = (HERE / "fixtures" / "attachment-search.pdf").read_bytes()
+    # Keep the keyword in the PDF's compressed content stream so raw MIME search cannot find it.
+    assert KEYWORD.encode() not in pdf
     message.add_attachment(pdf, maintype="application", subtype="pdf", filename="document.pdf")
 
     with imaplib.IMAP4_SSL("localhost", timeout=30) as imap:

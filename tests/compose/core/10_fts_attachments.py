@@ -1,0 +1,74 @@
+"""Verify that IMAP BODY search finds text inside a PDF attachment."""
+
+import imaplib
+import os
+import subprocess
+from email.message import EmailMessage
+from pathlib import Path
+
+
+HERE = Path(__file__).parent
+COMPOSE = [
+    "docker", "compose", "-f", str(HERE / "docker-compose.yml"),
+    "-f", str(HERE / "docker-compose.fts-attachments.yml"),
+]
+USER = "user@mailu.io"
+KEYWORD = "mailupdfkeyword"
+TIKA_IMAGES = ("apache/tika:3.3.3.1-full", "apache/tika:4.3.0-1-full")
+
+
+def check_attachment_search(env, mailbox):
+    message = EmailMessage()
+    message["From"] = USER
+    message["To"] = USER
+    message["Subject"] = "Attachment search test"
+    message.set_content("The searchable text is in the attachment.")
+    pdf = (HERE / "fixtures" / "attachment-search.pdf").read_bytes()
+    message.add_attachment(pdf, maintype="application", subtype="pdf", filename="document.pdf")
+
+    with imaplib.IMAP4_SSL("localhost", timeout=30) as imap:
+        imap.login(USER, "password")
+        status, response = imap.create(mailbox)
+        assert status == "OK", response
+        status, response = imap.append(mailbox, None, None, message.as_bytes())
+        assert status == "OK", response
+
+        # Index explicitly so the assertion does not depend on the background indexer.
+        subprocess.run(
+            [*COMPOSE, "exec", "-T", "imap", "doveadm", "index", "-u", USER, mailbox],
+            env=env, check=True, timeout=60,
+        )
+
+        status, response = imap.select(mailbox, readonly=True)
+        assert status == "OK", response
+        status, expected = imap.uid("SEARCH", None, "ALL")
+        assert status == "OK" and len(expected[0].split()) == 1, expected
+        status, found = imap.uid("SEARCH", None, "BODY", KEYWORD)
+        assert status == "OK" and found == expected, f"Expected UID {expected}, got {status} {found}"
+
+
+def main():
+    for version, image in enumerate(TIKA_IMAGES, start=1):
+        print(f"Testing attachment search with {image}", flush=True)
+        env = os.environ | {"MAILU_TEST_TIKA_IMAGE": image}
+        try:
+            subprocess.run(
+                [*COMPOSE, "up", "--wait", "--wait-timeout", "120", "tika"],
+                env=env, check=True,
+            )
+            # Recreate IMAP with attachment indexing enabled, leaving other test services up.
+            subprocess.run(
+                [*COMPOSE, "up", "--wait", "--wait-timeout", "120", "--no-deps",
+                 "--force-recreate", "imap"],
+                env=env, check=True,
+            )
+            check_attachment_search(env, f"attachment-search-{version}")
+        except Exception:
+            subprocess.run([*COMPOSE, "logs", "--tail", "30", "tika"], env=env)
+            raise
+        finally:
+            subprocess.run([*COMPOSE, "rm", "--stop", "--force", "tika"], env=env)
+
+
+if __name__ == "__main__":
+    main()

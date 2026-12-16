@@ -1,0 +1,3 @@
+Fix attachment full-text indexing by using Apache Tika's ``/tika`` endpoint.
+Rebuild the affected mailboxes' full-text indexes to make attachments that
+were skipped before the fix searchable.

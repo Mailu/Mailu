@@ -41,6 +41,14 @@
       "overridePackageName": "docker.io/library/alpine"
     },
     {
+      "description": "Take the Node engine from the Docker image's tags, so it waits for the admin assets builder image",
+      "matchManagers": ["npm"],
+      "matchDepTypes": ["engines"],
+      "matchPackageNames": ["node"],
+      "overrideDatasource": "docker",
+      "versioning": "docker"
+    },
+    {
       "matchPackageNames": ["roundcube/roundcubemail"],
       "allowedVersions": "1.6.x"
     }

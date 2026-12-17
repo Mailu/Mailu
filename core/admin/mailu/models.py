@@ -33,7 +33,7 @@ from sqlalchemy.orm.attributes import flag_modified
 from sqlalchemy.orm import validates
 from werkzeug.utils import cached_property
 
-from mailu import dkim, utils
+from mailu import dkim, passwordless, utils
 
 
 def snappymail_storage_localpart(localpart):
@@ -963,7 +963,6 @@ set() containing the sessions to keep
     @classmethod
     def login(cls, email, password):
         """ login user when enabled and password is valid """
-        from mailu import passwordless
         user = db.session.get(cls, email)
         if not (
             user and user.enabled

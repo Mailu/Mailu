@@ -156,7 +156,7 @@ def test_tokens_need_a_single_sign_on_session(client, users):
     assert response.status_code == 302 and models.Token.query.count() == 4
 
     api = client.post('/api/v1/token', json={'email': 'alice@sso.example'}, headers={'Authorization': 'Bearer not-empty'})
-    assert api.status_code == 409
+    assert api.status_code == 403 and 'without a password' in api.get_json()['message']
 
 
 def authorize(client):

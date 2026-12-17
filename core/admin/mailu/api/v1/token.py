@@ -58,7 +58,7 @@ class Tokens(Resource):
     @token.expect(token_user_fields_post)
     @token.response(200, 'Success', token_user_post_response)
     @token.response(400, 'Input validation exception', response_fields)
-    @token.doc(responses={401: 'Authorization header missing', 403: 'Invalid authorization header'})
+    @token.doc(responses={401: 'Authorization header missing', 403: 'Invalid authorization header, or the user is in a passwordless domain'})
     @token.response(404, 'User not found', response_fields)
     @token.doc(security='Bearer')
     @common.api_token_authorization
@@ -74,7 +74,7 @@ class Tokens(Resource):
         tokens = user_found.tokens
 
         if passwordless.required(user_found):
-            return {'code': 409, 'message': f'User {email} must create tokens after signing in without a password'}, 409
+            return {'code': 403, 'message': f'User {email} must create tokens after signing in without a password'}, 403
         token_new = models.Token(user_email=data['email'])
         if 'comment' in data:
             token_new.comment = data['comment']
@@ -135,7 +135,7 @@ class Token(Resource):
     @token.expect(token_user_fields_post2)
     @token.response(200, 'Success', token_user_post_response)
     @token.response(400, 'Input validation exception', response_fields)
-    @token.doc(responses={401: 'Authorization header missing', 403: 'Invalid authorization header'})
+    @token.doc(responses={401: 'Authorization header missing', 403: 'Invalid authorization header, or the user is in a passwordless domain'})
     @token.response(404, 'User not found', response_fields)
     @token.doc(security='Bearer')
     @common.api_token_authorization
@@ -149,7 +149,7 @@ class Token(Resource):
             return {'code': 404, 'message': f'User {email} cannot be found'}, 404
 
         if passwordless.required(user_found):
-            return {'code': 409, 'message': f'User {email} must create tokens after signing in without a password'}, 409
+            return {'code': 403, 'message': f'User {email} must create tokens after signing in without a password'}, 403
         token_new = models.Token(user_email=email)
         if 'comment' in data:
             token_new.comment = data['comment']

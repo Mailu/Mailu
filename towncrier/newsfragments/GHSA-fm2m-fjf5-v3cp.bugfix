@@ -1,0 +1,1 @@
+Use PHP 8.3.37 from Alpine 3.24 for webmail to address CVE-2026-126714 / GHSA-fm2m-fjf5-v3cp (https://github.com/php/php-src/security/advisories/GHSA-fm2m-fjf5-v3cp) and the other security fixes in that release (https://www.php.net/ChangeLog-8.php#8.3.37).

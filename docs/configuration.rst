@@ -580,10 +580,12 @@ Sieve. Only the primary domain of a mailbox counts, not alternative domains.
   user verification. Existing password sessions end, including their webmail
   logins. Users add their own passkeys after signing in without a password:
   administrators and setup links cannot add one for them.
-* Mail apps use OAuth2, or authentication tokens that the user creates after
-  signing in. Tokens and OAuth2 grants created by a password session stop
-  working, including all those from before this setting existed, and the API
-  cannot create tokens for these mailboxes.
+* Mail apps use OAuth2, or authentication tokens created after signing in.
+  Tokens and OAuth2 grants created by a password session stop working,
+  including all those from before this setting existed, and the API cannot
+  create tokens for these mailboxes. A token records how its creator signed
+  in, so an administrator who signed in without a password can create working
+  tokens for these users.
 
 Passkeys, tokens and OAuth2 grants do not depend on the identity provider:
 disabling someone there does not stop them. Disable their mailbox in Mailu

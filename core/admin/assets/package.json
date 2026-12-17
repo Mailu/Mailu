@@ -17,7 +17,7 @@
   "dependencies": {
     "@fortawesome/fontawesome-free": "7.3.1",
     "@popperjs/core": "2.11.8",
-    "admin-lte": "4.10.4",
+    "admin-lte": "4.10.5",
     "bootstrap": "5.3.9",
     "compression-webpack-plugin": "^12.0.0",
     "css-loader": "^7.1.5",

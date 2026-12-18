@@ -36,7 +36,7 @@ gunicorn[http2]==27.0.1
 h2==4.4.1
 hpack==4.2.0
 hyperframe==6.1.0
-idna==3.21
+idna==3.22
 importlib-resources==7.1.0
 infinity==1.5
 intervals==0.9.2

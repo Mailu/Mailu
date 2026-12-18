@@ -107,7 +107,7 @@ COPY snappymail/defaults/default.json /defaults/
 
 # set perms
 RUN set -euxo pipefail \
-  ; chmod -R a+rX /var/www/snappymail \
+  ; chmod -R a=rX /var/www/snappymail \
   ; chown -R root:root /var/www/snappymail \
   ; chown -R mailu:mailu /var/www/snappymail/data \
   ; chown -R root:root /var/www/roundcube/ \

@@ -58,7 +58,6 @@ def test_mailu_issues_pkce_tokens_and_supports_refresh_and_revocation(app, clien
     form_data = dict(
         authorization,
         csrf_token=csrf_token(response),
-        selected_scopes=['imap', 'smtp', 'offline_access'],
         approve='Allow access',
     )
     response = client.post('/admin/oauth2/authorize', data=form_data)
@@ -268,6 +267,65 @@ def test_mailu_requires_registered_loopback_redirect_and_s256(app, client, creat
     })
     assert response.status_code == 302
     assert parse_qs(urlsplit(response.headers['Location']).query)['error'] == ['invalid_request']
+
+
+
+def test_consent_grants_exactly_the_requested_scope(app, client, create_user_and_token):
+    # Thunderbird reuses a saved token only if its scope covers the requested one.
+    user, _ = create_user_and_token(email='nopop@example.org')
+    user.enable_pop = False
+    models.db.session.commit()
+    sign_in_test_user(client, user)
+    verifier, challenge = pkce_pair()
+    authorization = {
+        'client_id': 'mailu',
+        'response_type': 'code',
+        'redirect_uri': 'http://127.0.0.1/',
+        'scope': 'imap smtp pop3 sieve offline_access',
+        'code_challenge': challenge,
+        'code_challenge_method': 'S256',
+    }
+    response = client.get('/admin/oauth2/authorize', query_string=authorization)
+    assert b'<strong>POP3</strong>: Retrieve mail with POP3 <span' in response.data
+    assert b'not enabled for this mailbox' in response.data
+
+    response = client.post('/admin/oauth2/authorize', data={
+        'csrf_token': csrf_token(response),
+        'selected_scopes': ['imap'],
+        'approve': 'Allow access',
+    })
+    code = parse_qs(urlsplit(response.headers['Location']).query)['code'][0]
+    tokens = client.post('/admin/oauth2/token', data={
+        'grant_type': 'authorization_code',
+        'client_id': 'mailu',
+        'code': code,
+        'redirect_uri': 'http://127.0.0.1/',
+        'code_verifier': verifier,
+    }).get_json()
+    assert tokens['scope'] == 'imap offline_access pop3 sieve smtp'
+    introspect = lambda protocol: client.post(
+        '/internal/oauth2/introspect', data={'token': tokens['access_token']},
+        headers={'X-Dovecot-Auth-Protocol': protocol},
+    ).get_json()['active']
+    assert introspect('smtp') is True
+    assert introspect('pop3') is False
+
+
+def test_pop3_only_request_is_refused_without_pop3(app, client, create_user_and_token):
+    user, _ = create_user_and_token(email='nopop@example.org')
+    user.enable_pop = False
+    models.db.session.commit()
+    sign_in_test_user(client, user)
+    _, challenge = pkce_pair()
+    response = client.get('/admin/oauth2/authorize', query_string={
+        'client_id': 'mailu',
+        'response_type': 'code',
+        'redirect_uri': 'http://127.0.0.1/',
+        'scope': 'pop3 offline_access',
+        'code_challenge': challenge,
+        'code_challenge_method': 'S256',
+    })
+    assert parse_qs(urlsplit(response.headers['Location']).query)['error'] == ['invalid_scope']
 
 
 def test_oauth_authorization_returns_to_the_request_after_mailu_login(app, client):

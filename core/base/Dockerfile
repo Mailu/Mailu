@@ -2,7 +2,7 @@
 
 # base system image (intermediate)
 # When updating this tag, first mirror it with .github/workflows/mirror.yml.
-ARG DISTRO=ghcr.io/mailu/alpine:3.25.0
+ARG DISTRO=ghcr.io/mailu/alpine:3.25.1
 FROM $DISTRO AS system
 
 ENV TZ=Etc/UTC LANG=C.UTF-8

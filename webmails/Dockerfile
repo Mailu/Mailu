@@ -73,7 +73,7 @@ COPY roundcube/config/config.inc.carddav.php /conf/
 
 # snappymail
 
-ENV SNAPPYMAIL_VERSION=3.3.1
+ENV SNAPPYMAIL_VERSION=3.3.3
 ENV SNAPPYMAIL_URL=https://github.com/the-djmaze/snappymail/releases/download/v${SNAPPYMAIL_VERSION}/snappymail-${SNAPPYMAIL_VERSION}.tar.gz
 
 RUN --mount=type=secret,id=github_token,required=false set -euxo pipefail \
@@ -107,7 +107,7 @@ COPY snappymail/defaults/default.json /defaults/
 
 # set perms
 RUN set -euxo pipefail \
-  ; chmod -R a+rX /var/www/snappymail \
+  ; chmod -R a=rX /var/www/snappymail \
   ; chown -R root:root /var/www/snappymail \
   ; chown -R mailu:mailu /var/www/snappymail/data \
   ; chown -R root:root /var/www/roundcube/ \

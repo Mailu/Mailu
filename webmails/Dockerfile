@@ -19,9 +19,9 @@ RUN set -euxo pipefail \
     gpg gpg-agent patch gd libsodium \
     aspell-uk aspell-ru aspell-fr aspell-de aspell-en \
   ; apk add --no-cache \
-    --repository=https://dl-cdn.alpinelinux.org/alpine/v3.24/main \
-    --repository=https://dl-cdn.alpinelinux.org/alpine/v3.24/community \
-    'php83>=8.3.37-r0' 'php83-fpm>=8.3.37-r0' php83-mbstring php83-zip php83-xml php83-simplexml php83-pecl-apcu \
+    --repository=https://dl-cdn.alpinelinux.org/alpine/v3.25/main \
+    --repository=https://dl-cdn.alpinelinux.org/alpine/v3.25/community \
+    'php83>=8.3.38-r0' 'php83-fpm>=8.3.38-r0' php83-mbstring php83-zip php83-xml php83-simplexml php83-pecl-apcu \
     php83-dom php83-curl php83-exif php83-gd php83-iconv php83-intl php83-openssl php83-ctype \
     php83-pdo_sqlite php83-pdo_mysql php83-pdo_pgsql php83-pdo php83-sodium php83-tidy \
     php83-pspell php83-opcache php83-session php83-sockets php83-fileinfo php83-xmlreader php83-xmlwriter \
@@ -65,7 +65,7 @@ COPY roundcube/config/config.inc.carddav.php /var/www/roundcube/plugins/carddav/
 
 # snappymail
 
-ENV SNAPPYMAIL_VERSION=3.3.1
+ENV SNAPPYMAIL_VERSION=3.3.3
 ENV SNAPPYMAIL_URL=https://github.com/the-djmaze/snappymail/releases/download/v${SNAPPYMAIL_VERSION}/snappymail-${SNAPPYMAIL_VERSION}.tar.gz
 
 RUN set -euxo pipefail \
@@ -86,7 +86,7 @@ COPY snappymail/defaults/default.json /defaults/
 
 # set perms
 RUN set -euxo pipefail \
-  ; chmod -R a+rX /var/www/snappymail \
+  ; chmod -R a=rX /var/www/snappymail \
   ; chown -R root:root /var/www/snappymail \
   ; chown -R mailu:mailu /var/www/snappymail/data \
   ; chown -R root:root /var/www/roundcube/ \

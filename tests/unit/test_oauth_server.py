@@ -289,6 +289,65 @@ def test_oauth_authorization_returns_to_the_request_after_mailu_login(app, clien
         assert session['signin_destination']['path'].startswith('/admin/oauth2/authorize?')
 
 
+def test_oauth_authorization_refuses_a_login_hint_for_another_mailbox(app, client, create_user_and_token):
+    user, _ = create_user_and_token(email='oauth@example.org')
+    sign_in_test_user(client, user)
+    _, challenge = pkce_pair()
+    authorization = {
+        'client_id': 'mailu',
+        'response_type': 'code',
+        'redirect_uri': 'http://127.0.0.1/',
+        'scope': 'imap smtp offline_access',
+        'code_challenge': challenge,
+        'code_challenge_method': 'S256',
+    }
+
+    response = client.get('/admin/oauth2/authorize', query_string={**authorization, 'login_hint': 'Other@example.org'})
+    assert response.status_code == 200
+    assert b'other@example.org' in response.data
+    assert b'Allow access' not in response.data
+    with client.session_transaction() as session:
+        assert not session.get('oauth2_authorization_requests')
+    token = csrf_token(response)
+
+    response = client.get('/admin/oauth2/authorize', query_string={**authorization, 'login_hint': 'OAuth@example.org'})
+    assert b'Allow access' in response.data
+
+    switch = {'csrf_token': token, 'next': '/admin/oauth2/authorize?login_hint=other%40example.org'}
+    assert client.post('/admin/oauth2/switch', data={**switch, 'next': '/admin/user/settings'}).status_code == 400
+    assert client.post('/admin/oauth2/switch', data=switch, headers={'X-Auth-Email': 'other@example.org'}).status_code == 400
+    response = client.get('/admin/oauth2/authorize', headers={'X-Auth-Email': 'oauth@example.org'},
+                          query_string={**authorization, 'login_hint': 'other@example.org'})
+    assert b'/sso/logout' in response.data and b'/admin/oauth2/switch' not in response.data
+
+    app.session_store.put('token-switch', b'webmail', 60)
+    with client.session_transaction() as session:
+        session['webmail_token'] = 'token-switch'
+    response = client.post('/admin/oauth2/switch', data=switch)
+    assert urlsplit(response.headers['Location']).path == '/sso/login'
+    assert b'token-switch' not in app.session_store.list()
+    assert any(c.startswith('roundcube_sessid=empty') for c in response.headers.getlist('Set-Cookie'))
+    with client.session_transaction() as session:
+        assert '_user_id' not in session
+        assert session['signin_destination']['path'] == '/admin/oauth2/authorize?login_hint=other%40example.org'
+
+
+def test_oauth_authorization_matches_a_punycode_login_hint(app, client):
+    models.db.session.add(models.Domain(name='bücher.example'))
+    user = models.User(localpart='oauth', domain_name='bücher.example')
+    user.set_password('password')
+    models.db.session.add(user)
+    models.db.session.commit()
+    sign_in_test_user(client, user)
+    _, challenge = pkce_pair()
+    response = client.get('/admin/oauth2/authorize', query_string={
+        'client_id': 'mailu', 'response_type': 'code', 'redirect_uri': 'http://127.0.0.1/',
+        'scope': 'imap', 'code_challenge': challenge, 'code_challenge_method': 'S256',
+        'login_hint': 'OAuth@xn--bcher-kva.example',
+    })
+    assert b'Allow access' in response.data
+
+
 def test_mailu_publishes_authorization_server_metadata(app, client):
     app.config.update(
         HOSTNAME='mail.example.org',

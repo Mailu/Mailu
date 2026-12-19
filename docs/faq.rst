@@ -405,7 +405,7 @@ Administrators can also supply Roundcube CardDAV presets through
 .. _`Dovecot config upgrader`: https://dovecot.org/upgrader/
 .. _`Dovecot 2.3 to 2.4 upgrade guide`: https://doc.dovecot.org/latest/installation/upgrade/2.3-to-2.4.html
 .. _`NGINX`:     https://nginx.org/en/docs/
-.. _`Rspamd`:    https://www.rspamd.com/doc/configuration/index.html
+.. _`Rspamd`:    https://docs.rspamd.com/configuration/
 .. _`Roundcube`: https://github.com/roundcube/roundcubemail/wiki/Configuration#customize-the-look
 
 .. _`125`: https://github.com/Mailu/Mailu/issues/125

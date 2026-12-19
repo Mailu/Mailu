@@ -3,6 +3,8 @@
 import flask
 from urllib.parse import urljoin, urlparse
 
+from mailu import passwordless
+
 
 SESSION_ACTIONS = 'required_actions'
 SESSION_DESTINATION = 'required_actions_destination'
@@ -39,7 +41,7 @@ def user_required_actions(user):
         return []
     required = passkeys_required(user)
     actions = []
-    if user.change_pw_next_login and not required:
+    if user.change_pw_next_login and not required and passwordless.password_sign_in(user):
         actions.append('password_change')
     if user.passkey_enroll_next_login or required:
         actions.append('passkey_enrollment')

@@ -27,7 +27,7 @@ from tld import get_tld
 from tld import exceptions as tld_exceptions
 
 from multiprocessing import Value
-from mailu import limiter
+from mailu import limiter, passwordless
 from flask import current_app as app
 
 import flask
@@ -637,13 +637,13 @@ cleaned = Value('i', False)
 session = MailuSessionExtension()
 
 # this is used by the webmail to authenticate IMAP/SMTP
-def verify_temp_token(email, token):
+def verify_temp_token(user, token):
     try:
         if token.startswith('token-'):
             if sessid := app.session_store.get(token):
                 session = MailuSession(sessid, app)
-                if session.get('_user_id', '') == email:
-                    return True
+                if session.get('_user_id', '') == user.get_id():
+                    return passwordless.allowed(user, session.get(passwordless.SESSION_KEY, passwordless.PASSWORD))
     except:
         pass
 
@@ -761,6 +761,8 @@ def check_credentials_for_api(user, password, ip):
     if is_app_token(password):
         for token in user.tokens:
             if token.check_password(password):
+                if not passwordless.allowed(user, token.auth_method):
+                    return False
                 if not token.ip or is_ip_in_subnet(ip, token.ip):
                     return True
                 else:

@@ -1,413 +1,1603 @@
-
+# Swedish translations for Mailu.
+# Copyright (C) 2026 Mailu contributors
+# This file is distributed under the same license as the Mailu project.
+# Jaume Barber <jaumebarber@gmail.com>, 2021.
+# Claes Norin <info@infraverket.eu>, 2026.
+#
 msgid ""
 msgstr ""
-"Project-Id-Version:  Mailu\n"
-"Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2022-05-22 18:47+0200\n"
-"PO-Revision-Date: 2021-03-04 18:46+0000\n"
-"Last-Translator: Jaume Barber <jaumebarber@gmail.com>\n"
+"Project-Id-Version: Mailu\n"
+"Report-Msgid-Bugs-To: https://github.com/Mailu/Mailu/issues\n"
+"POT-Creation-Date: 2026-12-03 17:43+0300\n"
+"PO-Revision-Date: 2026-12-18 22:30+0000\n"
+"Last-Translator: Claes Norin <info@infraverket.eu>\n"
 "Language: sv\n"
-"Language-Team: Swedish "
-"<https://translate.tedomum.net/projects/mailu/admin/sv/>\n"
-"Plural-Forms: nplurals=2; plural=n != 1\n"
+"Language-Team: Swedish\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Generated-By: Babel 2.3.4\n"
+"Generated-By: Babel 2.19.0\n"
 
-#: mailu/sso/forms.py:8 mailu/ui/forms.py:79
+#: mailu/oauth2.py:43
+msgid "Read and manage mail with IMAP"
+msgstr "Läsa och hantera e-post med IMAP"
+
+#: mailu/oauth2.py:44
+msgid "Retrieve mail with POP3"
+msgstr "Hämta e-post med POP3"
+
+#: mailu/oauth2.py:45
+msgid "Send mail with SMTP"
+msgstr "Skicka e-post med SMTP"
+
+#: mailu/oauth2.py:46
+msgid "Manage server-side mail filters with Sieve"
+msgstr "Hantera e-postfilter på servern med Sieve"
+
+#: mailu/oauth2.py:48
+msgid "Allow this app to refresh access without asking you to sign in again"
+msgstr "Tillåta den här appen att förnya åtkomsten utan att be dig logga in igen"
+
+#: mailu/oauth2.py:60
+msgid "Allow access"
+msgstr "Tillåt åtkomst"
+
+#: mailu/oauth2.py:61 mailu/ui/templates/confirm.html:16
+#: mailu/ui/templates/macros.html:122
+#: mailu/ui/templates/quarantine/confirm_delete.html:19
+#: mailu/ui/templates/quarantine/release.html:18
+msgid "Cancel"
+msgstr "Avbryt"
+
+#: mailu/oauth2.py:345
+msgid "Choose at least one mail access scope."
+msgstr "Välj minst ett åtkomstomfång för e-post."
+
+#: mailu/passkeys.py:89
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask the domain"
+" administrator to allow its AAGUID."
+msgstr ""
+"Den här autentiseraren blockeras av domänens AAGUID-policy. Be "
+"domänadministratören att tillåta dess AAGUID."
+
+#: mailu/passkeys.py:97
+msgid ""
+"This domain only allows device-bound passkeys, but this authenticator is "
+"synced, backed up, or reports a multi-device credential."
+msgstr ""
+"Den här domänen tillåter bara enhetsbundna passkeys, men den här "
+"autentiseraren är synkroniserad, säkerhetskopierad eller rapporterar "
+"inloggningsuppgifter för flera enheter."
+
+#: mailu/passkeys.py:103
+#, python-format
+msgid "This passkey does not meet the domain backup policy: %(reasons)s."
+msgstr ""
+"Denna passkey uppfyller inte domänens policy för säkerhetskopiering: "
+"%(reasons)s."
+
+#: mailu/passkeys.py:109
+msgid ""
+"the domain requires an attestation statement, but this authenticator "
+"provided none"
+msgstr ""
+"domänen kräver en attesteringsförsäkran, men den här autentiseraren "
+"lämnade ingen"
+
+#: mailu/passkeys.py:111
+msgid ""
+"the domain denies attestation statements, but this authenticator provided"
+" one"
+msgstr ""
+"domänen förbjuder attesteringsförsäkringar, men den här autentiseraren "
+"lämnade en"
+
+#: mailu/passkeys.py:113
+#, python-format
+msgid "Attestation policy rejected this passkey: %(detail)s."
+msgstr "Attesteringspolicyn avvisade denna passkey: %(detail)s."
+
+#: mailu/passkeys.py:218
+msgid ""
+"the domain requires a backup-eligible passkey, but this passkey is not "
+"backup-eligible"
+msgstr ""
+"domänen kräver en passkey som kan säkerhetskopieras, men denna passkey "
+"kan inte säkerhetskopieras"
+
+#: mailu/passkeys.py:220
+msgid ""
+"the domain denies backup-eligible passkeys, but this passkey is backup-"
+"eligible"
+msgstr ""
+"domänen förbjuder passkeys som kan säkerhetskopieras, men denna passkey "
+"kan säkerhetskopieras"
+
+#: mailu/passkeys.py:222
+msgid ""
+"the domain requires a currently backed-up passkey, but this passkey is "
+"not backed up"
+msgstr ""
+"domänen kräver en passkey som för närvarande är säkerhetskopierad, men "
+"denna passkey är inte säkerhetskopierad"
+
+#: mailu/passkeys.py:224
+msgid ""
+"the domain denies currently backed-up passkeys, but this passkey is "
+"backed up"
+msgstr ""
+"domänen förbjuder passkeys som för närvarande är säkerhetskopierade, men "
+"denna passkey är säkerhetskopierad"
+
+#: mailu/sso/forms.py:6 mailu/ui/forms.py:224
 msgid "E-mail"
 msgstr "E-post"
 
-#: mailu/sso/forms.py:9 mailu/ui/forms.py:80 mailu/ui/forms.py:93
-#: mailu/ui/forms.py:112 mailu/ui/forms.py:166
-#: mailu/ui/templates/client.html:32 mailu/ui/templates/client.html:57
+#: mailu/sso/forms.py:7 mailu/ui/forms.py:239 mailu/ui/forms.py:262
+#: mailu/ui/forms.py:269 mailu/ui/forms.py:363
+#: mailu/ui/templates/client.html:82 mailu/ui/templates/user/signup.html:30
 msgid "Password"
 msgstr "Lösenord"
 
-#: mailu/sso/forms.py:10 mailu/sso/forms.py:11 mailu/sso/templates/login.html:4
-#: mailu/ui/templates/sidebar.html:142
+#: mailu/sso/forms.py:8
+msgid "After sign-in"
+msgstr "Efter inloggning"
+
+#: mailu/sso/forms.py:8 mailu/ui/templates/sidebar.html:145
+#: mailu/ui/templates/user/settings.html:26
+msgid "Webmail"
+msgstr "Webbmejl"
+
+#: mailu/sso/forms.py:8
+msgid "Account settings"
+msgstr "Kontoinställningar"
+
+#: mailu/sso/forms.py:10 mailu/sso/forms.py:12 mailu/sso/forms.py:13
+#: mailu/sso/templates/base_sso.html:7 mailu/sso/templates/base_sso.html:19
+#: mailu/sso/templates/login.html:4 mailu/sso/templates/sidebar_sso.html:50
+#: mailu/ui/templates/sidebar.html:196
 msgid "Sign in"
 msgstr "Logga in"
 
-#: mailu/sso/templates/base_sso.html:8 mailu/ui/templates/base.html:8
-msgid "Admin page for"
+#: mailu/sso/forms.py:16 mailu/ui/forms.py:268
+msgid "Current password"
+msgstr "Nuvarande lösenord"
+
+#: mailu/sso/forms.py:17 mailu/sso/forms.py:24
+msgid "New password"
+msgstr "Nytt lösenord"
+
+#: mailu/sso/forms.py:18 mailu/sso/forms.py:25
+msgid "New password (again)"
+msgstr "Nytt lösenord (igen)"
+
+#: mailu/sso/forms.py:20 mailu/sso/templates/base_sso.html:7
+#: mailu/sso/templates/base_sso.html:19
+msgid "Change password"
+msgstr "Byt lösenord"
+
+#: mailu/sso/forms.py:29
+msgid "Set password"
+msgstr "Ange lösenord"
+
+#: mailu/sso/templates/account_setup.html:3
+msgid "Set up your account"
+msgstr "Konfigurera ditt konto"
+
+#: mailu/sso/templates/account_setup.html:6
+msgid "Set up sign-in for"
+msgstr "Konfigurera inloggning för"
+
+#: mailu/sso/templates/account_setup.html:10
+#: mailu/sso/templates/pw_change.html:7
+#: mailu/ui/templates/user/passkey_create.html:14
+#: mailu/ui/templates/user/passkeys.html:62
+#: mailu/ui/templates/user/password.html:16
+msgid ""
+"Password changes and passkey creation are disabled for this user on the "
+"demo server. You can create other users to try these features."
 msgstr ""
+"Lösenordsbyten och skapande av passkeys är inaktiverade för den här "
+"användaren på demoservern. Du kan skapa andra användare för att testa de "
+"här funktionerna."
 
-#: mailu/sso/templates/base_sso.html:19 mailu/ui/templates/base.html:19
-msgid "toggle sidebar"
+#: mailu/sso/templates/account_setup.html:15
+msgid "Set a password"
+msgstr "Ange ett lösenord"
+
+#: mailu/sso/templates/account_setup.html:25
+msgid "Or set up a passkey"
+msgstr "Eller konfigurera en passkey"
+
+#: mailu/sso/templates/account_setup.html:29
+msgid "A passkey is required for this account. Set one up to continue."
+msgstr "En passkey krävs för det här kontot. Konfigurera en för att fortsätta."
+
+#: mailu/sso/templates/account_setup.html:36
+msgid "Passkey name"
+msgstr "Namn på passkey"
+
+#: mailu/sso/templates/account_setup.html:37
+#: mailu/ui/templates/user/passkey_create.html:23
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "New passkey"
+msgstr "Ny passkey"
+
+#: mailu/sso/templates/account_setup.html:39
+#: mailu/ui/templates/user/passkeys.html:7
+msgid "Set up a passkey"
+msgstr "Konfigurera en passkey"
+
+#: mailu/sso/templates/account_setup.html:64
+msgid "This browser does not support passkey registration."
+msgstr "Den här webbläsaren har inte stöd för registrering av passkeys."
+
+#: mailu/sso/templates/account_setup.html:88
+msgid "Passkey registration succeeded but no login redirect was returned."
 msgstr ""
+"Registreringen av passkey lyckades, men ingen omdirigering för inloggning"
+" returnerades."
 
-#: mailu/sso/templates/base_sso.html:37 mailu/ui/templates/base.html:37
-msgid "change language"
+#: mailu/sso/templates/account_setup.html:91
+msgid ""
+"Passkey setup was cancelled or timed out. Start again and complete the "
+"prompt on your device."
 msgstr ""
+"Konfigurationen av passkey avbröts eller tog för lång tid. Börja om och "
+"slutför uppmaningen på din enhet."
 
-#: mailu/sso/templates/sidebar_sso.html:4 mailu/ui/templates/sidebar.html:94
-msgid "Go to"
-msgstr "Gå till"
+#: mailu/sso/templates/account_setup.html:92
+msgid "Passkey registration failed."
+msgstr "Registreringen av passkey misslyckades."
 
-#: mailu/sso/templates/sidebar_sso.html:9 mailu/ui/templates/client.html:4
-#: mailu/ui/templates/sidebar.html:50 mailu/ui/templates/sidebar.html:107
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Show password"
+msgstr "Visa lösenord"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copied"
+msgstr "Kopierat"
+
+#: mailu/sso/templates/base_sso.html:4 mailu/ui/templates/base.html:4
+msgid "Copy failed. Select and copy the text."
+msgstr "Kunde inte kopiera. Markera och kopiera texten manuellt."
+
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:9
+#: mailu/ui/templates/client.html:4 mailu/ui/templates/sidebar.html:90
+#: mailu/ui/templates/sidebar.html:153
 msgid "Client setup"
-msgstr ""
+msgstr "Klientkonfiguration"
 
-#: mailu/sso/templates/sidebar_sso.html:16 mailu/ui/templates/sidebar.html:114
-msgid "Website"
-msgstr "Websida"
-
-#: mailu/sso/templates/sidebar_sso.html:22 mailu/ui/templates/sidebar.html:120
+#: mailu/sso/templates/base_sso.html:24 mailu/sso/templates/sidebar_sso.html:22
+#: mailu/ui/templates/sidebar.html:174
 msgid "Help"
 msgstr "Hjälp"
 
-#: mailu/sso/templates/sidebar_sso.html:35
-#: mailu/ui/templates/domain/signup.html:4 mailu/ui/templates/sidebar.html:127
-msgid "Register a domain"
-msgstr ""
-
-#: mailu/sso/templates/sidebar_sso.html:49 mailu/ui/forms.py:95
-#: mailu/ui/templates/sidebar.html:149 mailu/ui/templates/user/signup.html:4
+#: mailu/sso/templates/base_sso.html:25 mailu/sso/templates/sidebar_sso.html:64
+#: mailu/ui/forms.py:242 mailu/ui/templates/sidebar.html:203
+#: mailu/ui/templates/user/signup.html:4
 #: mailu/ui/templates/user/signup_domain.html:4
 msgid "Sign up"
+msgstr "Registrera dig"
+
+#: mailu/sso/templates/base_sso.html:26 mailu/sso/templates/sidebar_sso.html:35
+#: mailu/ui/templates/domain/signup.html:4 mailu/ui/templates/sidebar.html:181
+msgid "Register a domain"
+msgstr "Registrera en domän"
+
+#: mailu/sso/templates/base_sso.html:27 mailu/sso/templates/sidebar_sso.html:43
+#: mailu/ui/templates/sidebar.html:8 mailu/ui/templates/sidebar.html:189
+msgid "Sign out"
+msgstr "Logga ut"
+
+#: mailu/sso/templates/base_sso.html:30 mailu/ui/templates/base.html:39
+msgid "change language"
+msgstr "Byt språk"
+
+#: mailu/sso/templates/login.html:8
+msgid "or"
+msgstr "eller"
+
+#: mailu/sso/templates/login.html:9
+msgid "Use a passkey"
+msgstr "Använd en passkey"
+
+#: mailu/sso/templates/login.html:71
+msgid ""
+"This server requires passkey sign-in. Use a supported browser or device; "
+"accounts without a passkey need an account setup link from an "
+"administrator."
 msgstr ""
+"Den här servern kräver inloggning med passkey. Använd en webbläsare eller"
+" enhet som stöds; konton utan passkey behöver en konfigurationslänk från "
+"en administratör."
 
-#: mailu/ui/forms.py:33 mailu/ui/forms.py:36
+#: mailu/sso/templates/login.html:79
+msgid "Waiting for passkey..."
+msgstr "Väntar på passkey..."
+
+#: mailu/sso/templates/login.html:106
+msgid ""
+"This browser does not support passkey sign-in. Use a supported browser or"
+" device."
+msgstr ""
+"Den här webbläsaren har inte stöd för inloggning med passkey. Använd en "
+"webbläsare eller enhet som stöds."
+
+#: mailu/sso/templates/login.html:107
+msgid ""
+"This browser does not support passkey sign-in. Use your email and "
+"password instead."
+msgstr ""
+"Den här webbläsaren har inte stöd för inloggning med passkey. Använd din "
+"e-postadress och ditt lösenord i stället."
+
+#: mailu/sso/templates/login.html:129
+msgid "No passkey was selected. Try again."
+msgstr "Ingen passkey valdes. Försök igen."
+
+#: mailu/sso/templates/login.html:130
+msgid "No passkey was selected. Try again or sign in with your password."
+msgstr "Ingen passkey valdes. Försök igen eller logga in med ditt lösenord."
+
+#: mailu/sso/templates/login.html:136 mailu/sso/templates/login.html:179
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again."
+msgstr ""
+"Ingen passkey valdes, den var inte tillgänglig eller begäran tog för lång"
+" tid. Försök igen."
+
+#: mailu/sso/templates/login.html:137 mailu/sso/templates/login.html:180
+msgid ""
+"No passkey was selected, it was unavailable, or the request timed out. "
+"Try again, or sign in with your email and password."
+msgstr ""
+"Ingen passkey valdes, den var inte tillgänglig eller begäran tog för lång"
+" tid. Försök igen eller logga in med din e-postadress och ditt lösenord."
+
+#: mailu/sso/templates/login.html:139 mailu/sso/templates/login.html:182
+msgid ""
+"Passkey sign-in is blocked for this site. Check that you are using the "
+"configured Mailu hostname over HTTPS."
+msgstr ""
+"Inloggning med passkey är blockerad för den här webbplatsen. Kontrollera "
+"att du använder det konfigurerade värdnamnet för Mailu över HTTPS."
+
+#: mailu/sso/templates/login.html:142 mailu/sso/templates/login.html:185
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or device."
+msgstr ""
+"Den här webbläsaren eller enheten har inte stöd för inloggning med "
+"passkey. Använd en webbläsare eller enhet som stöds."
+
+#: mailu/sso/templates/login.html:143 mailu/sso/templates/login.html:186
+msgid ""
+"This browser or device does not support passkey sign-in. Use a supported "
+"browser or sign in with your password."
+msgstr ""
+"Den här webbläsaren eller enheten har inte stöd för inloggning med "
+"passkey. Använd en webbläsare som stöds eller logga in med ditt lösenord."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again."
+msgstr "Inloggning med passkey misslyckades. Försök igen."
+
+#: mailu/sso/templates/login.html:145
+msgid "Passkey sign-in failed. Try again or use your password."
+msgstr ""
+"Inloggning med passkey misslyckades. Försök igen eller använd ditt "
+"lösenord."
+
+#: mailu/sso/templates/login.html:188
+msgid "Passkey autofill sign-in failed. Select “Use a passkey” to try again."
+msgstr ""
+"Automatisk inloggning med passkey misslyckades. Välj ”Använd en passkey” "
+"för att försöka igen."
+
+#: mailu/sso/templates/pw_change.html:18
+msgid "Set up a passkey instead"
+msgstr "Konfigurera en passkey i stället"
+
+#: mailu/sso/templates/sidebar_sso.html:4 mailu/ui/templates/sidebar.html:140
+msgid "Go to"
+msgstr "Gå till"
+
+#: mailu/sso/templates/sidebar_sso.html:16 mailu/ui/templates/sidebar.html:168
+msgid "Website"
+msgstr "Webbplats"
+
+#: mailu/sso/templates/oauth2/authorize.html:4
+msgid "Authorize mail access"
+msgstr "Auktorisera e-poståtkomst"
+
+#: mailu/sso/templates/oauth2/authorize.html:8
+#, python-format
+msgid ""
+"%(sitename)s is asking you to allow the mail application identified by "
+"public client ID <code>mailu</code> to access the mailbox for %(email)s."
+msgstr ""
+"%(sitename)s ber dig att låta e-postappen med det publika klient-ID:t "
+"<code>mailu</code> få åtkomst till e-postlådan för %(email)s."
+
+#: mailu/sso/templates/oauth2/authorize.html:9
+msgid ""
+"This public client ID does not verify the name or identity of the "
+"application requesting access."
+msgstr ""
+"Det här publika klient-ID:t verifierar inte namnet på eller identiteten "
+"för den app som begär åtkomst."
+
+#: mailu/sso/templates/oauth2/authorize.html:13
+msgid "Choose what this app can access"
+msgstr "Välj vad den här appen ska ha åtkomst till"
+
+#: mailu/sso/templates/oauth2/authorize.html:14
+msgid "Mail access scopes"
+msgstr "Åtkomstomfång för e-post"
+
+#: mailu/sso/templates/oauth2/authorize.html:24
+msgid ""
+"Offline access lets the app refresh its access token without asking you "
+"to sign in again. If you turn it off, you will need to authorize the app "
+"again after the access token expires."
+msgstr ""
+"Offlineåtkomst gör att appen kan förnya sin åtkomsttoken utan att be dig "
+"logga in igen. Om du stänger av detta behöver du auktorisera appen på "
+"nytt när åtkomsttoken löper ut."
+
+#: mailu/sso/views/base.py:41
+msgid ""
+"After signing in, you will be redirected to approve this mail app’s "
+"requested access."
+msgstr ""
+"Efter inloggningen omdirigeras du för att godkänna den åtkomst som "
+"e-postappen begär."
+
+#: mailu/sso/views/base.py:70
+msgid "Too many attempts from your IP (rate-limit)"
+msgstr "För många försök från din IP-adress (anropsgräns)"
+
+#: mailu/sso/views/base.py:73
+msgid "Too many attempts for this user (rate-limit)"
+msgstr "För många försök för den här användaren (anropsgräns)"
+
+#: mailu/sso/views/base.py:82
+#, python-brace-format
+msgid ""
+"For phishing-resistant sign-in, use a passkey next time. <a "
+"href=\"{}\">Manage passkeys</a>."
+msgstr ""
+"För nätfiskeskyddad inloggning kan du använda en passkey nästa gång. <a "
+"href=\"{}\">Hantera passkeys</a>."
+
+#: mailu/sso/views/base.py:108
+msgid "This account uses passkeys. Select “Use a passkey” to sign in."
+msgstr ""
+"Det här kontot använder passkeys. Välj ”Använd en passkey” för att logga "
+"in."
+
+#: mailu/sso/views/base.py:111
+msgid "Wrong e-mail or password"
+msgstr "Fel e-postadress eller lösenord"
+
+#: mailu/sso/views/base.py:123 mailu/ui/views/users.py:211
+msgid "Password sign-in is disabled because passkeys are required."
+msgstr "Inloggning med lösenord är inaktiverad eftersom passkeys krävs."
+
+#: mailu/sso/views/base.py:135
+msgid "The new password can't be the same as the old password"
+msgstr "Det nya lösenordet får inte vara samma som det gamla lösenordet"
+
+#: mailu/sso/views/base.py:138
+msgid "The new passwords don't match"
+msgstr "De nya lösenorden stämmer inte överens"
+
+#: mailu/sso/views/base.py:149
+msgid "The current password is incorrect!"
+msgstr "Det nuvarande lösenordet är felaktigt!"
+
+#: mailu/sso/views/passkeys.py:137
+msgid ""
+"That email address is no longer available. Start signup again with a "
+"different address."
+msgstr ""
+"Den e-postadressen är inte längre tillgänglig. Börja om registreringen "
+"med en annan adress."
+
+#: mailu/sso/views/passkeys.py:197
+msgid "Your account is ready. You can now sign in with your passkey."
+msgstr "Ditt konto är klart. Du kan nu logga in med din passkey."
+
+#: mailu/sso/views/passkeys.py:253
+msgid "Passkey added. You can now sign in."
+msgstr "Passkey tillagd. Du kan nu logga in."
+
+#: mailu/sso/views/passkeys.py:271 mailu/ui/forms.py:19
+msgid "Passwords should not start or end with whitespaces"
+msgstr "Lösenord får inte börja eller sluta med blanksteg"
+
+#: mailu/sso/views/passkeys.py:283
+msgid "Password set. You can now sign in."
+msgstr "Lösenordet har angetts. Du kan nu logga in."
+
+#: mailu/sso/views/passkeys.py:370
+msgid ""
+"This passkey is not available for an enabled account. Check the email "
+"address and choose a passkey registered to that account."
+msgstr ""
+"Denna passkey är inte tillgänglig för något aktivt konto. Kontrollera "
+"e-postadressen och välj en passkey som är registrerad för det kontot."
+
+#: mailu/sso/views/passkeys.py:383
+msgid ""
+"This authenticator is blocked by the domain AAGUID policy. Ask your "
+"domain administrator to allow this authenticator."
+msgstr ""
+"Den här autentiseraren blockeras av domänens AAGUID-policy. Be din "
+"domänadministratör att tillåta den här autentiseraren."
+
+#: mailu/sso/views/passkeys.py:412
+msgid ""
+"This domain requires user verification. Retry and complete PIN, "
+"biometric, or device verification on your passkey."
+msgstr ""
+"Den här domänen kräver användarverifiering. Försök igen och slutför "
+"verifiering med PIN-kod, biometri eller enhet på din passkey."
+
+#: mailu/sso/views/passkeys.py:417 mailu/sso/views/passkeys.py:449
+msgid ""
+"This domain requires the passkey signature counter to increase, but it "
+"did not. Use another passkey or ask your domain administrator to change "
+"this requirement."
+msgstr ""
+"Den här domänen kräver att signaturräknaren för passkey ökar, men det "
+"gjorde den inte. Använd en annan passkey eller be din domänadministratör "
+"att ändra det här kravet."
+
+#: mailu/sso/views/passkeys.py:422
+msgid ""
+"The passkey response could not be verified. Its signature, site, or sign-"
+"in challenge did not match; check the Mailu hostname and try again."
+msgstr ""
+"Svaret från din passkey kunde inte verifieras. Dess signatur, webbplats "
+"eller inloggningsutmaning stämde inte; kontrollera värdnamnet för Mailu "
+"och försök igen."
+
+#: mailu/sso/views/passkeys.py:437
+#, python-format
+msgid ""
+"This passkey does not meet the domain backup policy: %(reasons)s. Change "
+"the backup eligibility or backup state policy, or use a passkey that "
+"meets it."
+msgstr ""
+"Denna passkey uppfyller inte domänens policy för säkerhetskopiering: "
+"%(reasons)s. Ändra policyn för säkerhetskopieringsbarhet eller "
+"säkerhetskopieringsstatus, eller använd en passkey som uppfyller den."
+
+#: mailu/sso/views/passkeys.py:466
+msgid ""
+"This domain only allows device-bound passkeys. This passkey is synced, "
+"backed up, or reported as a multi-device credential; use a device-bound "
+"passkey or ask your domain administrator to change this requirement."
+msgstr ""
+"Den här domänen tillåter bara enhetsbundna passkeys. Denna passkey är "
+"synkroniserad, säkerhetskopierad eller rapporterad som "
+"inloggningsuppgifter för flera enheter; använd en enhetsbunden passkey "
+"eller be din domänadministratör att ändra det här kravet."
+
+#: mailu/ui/forms.py:24 mailu/ui/forms.py:42 mailu/ui/forms.py:45
 msgid "Invalid email address."
-msgstr "Ogiltig adress"
+msgstr "Ogiltig e-postadress."
 
-#: mailu/ui/forms.py:45
+#: mailu/ui/forms.py:55
+msgid "Invalid list of folders."
+msgstr "Ogiltig mapplista."
+
+#: mailu/ui/forms.py:64
 msgid "Confirm"
 msgstr "Bekräfta"
 
-#: mailu/ui/forms.py:48 mailu/ui/forms.py:58
-#: mailu/ui/templates/domain/details.html:26
+#: mailu/ui/forms.py:69
+msgid "Trusted ARC signer domains"
+msgstr "Betrodda ARC-signeringsdomäner"
+
+#: mailu/ui/forms.py:70
+msgid "Greylist whitelist IPs and CIDRs"
+msgstr "Tillåtna IP-adresser och CIDR-intervall för grålistning"
+
+#: mailu/ui/forms.py:71
+msgid "Greylist whitelist domains"
+msgstr "Tillåtna domäner för grålistning"
+
+#: mailu/ui/forms.py:72
+msgid "URL patterns to reject"
+msgstr "URL-mönster som ska avvisas"
+
+#: mailu/ui/forms.py:73
+msgid "Blacklisted sender domains"
+msgstr "Blockerade avsändardomäner"
+
+#: mailu/ui/forms.py:74
+msgid "Whitelisted sender domains"
+msgstr "Tillåtna avsändardomäner"
+
+#: mailu/ui/forms.py:75
+msgid "URL redirector domains"
+msgstr "Domäner för URL-omdirigering"
+
+#: mailu/ui/forms.py:76
+msgid "Enable quarantine summary emails"
+msgstr "Aktivera e-postsammanfattningar för karantän"
+
+#: mailu/ui/forms.py:77
+msgid "Summary frequency"
+msgstr "Intervall för sammanfattning"
+
+#: mailu/ui/forms.py:78
+msgid "Every day"
+msgstr "Varje dag"
+
+#: mailu/ui/forms.py:79
+msgid "Every week"
+msgstr "Varje vecka"
+
+#: mailu/ui/forms.py:80
+msgid "Every month"
+msgstr "Varje månad"
+
+#: mailu/ui/forms.py:82
+msgid "Summary email subject"
+msgstr "Ämne för sammanfattningsmejl"
+
+#: mailu/ui/forms.py:84 mailu/ui/forms.py:373
+msgid "Enter a subject on one line."
+msgstr "Ange ett ämne på en enda rad."
+
+#: mailu/ui/forms.py:86
+msgid "Summary email template (HTML)"
+msgstr "Mall för sammanfattningsmejl (HTML)"
+
+#: mailu/ui/forms.py:89
+msgid "Send me a test"
+msgstr "Skicka ett test till mig"
+
+#: mailu/ui/forms.py:90
+msgid "Save spam settings"
+msgstr "Spara skräppostinställningar"
+
+#: mailu/ui/forms.py:98 mailu/ui/forms.py:202
+#: mailu/ui/templates/domain/details.html:20
 #: mailu/ui/templates/domain/list.html:19 mailu/ui/templates/relay/list.html:18
 msgid "Domain name"
 msgstr "Domännamn"
 
-#: mailu/ui/forms.py:49
+#: mailu/ui/forms.py:99
 msgid "Maximum user count"
-msgstr "Max antal användare"
+msgstr "Maximalt antal användare"
 
-#: mailu/ui/forms.py:50
+#: mailu/ui/forms.py:100
 msgid "Maximum alias count"
-msgstr "Max antal alias"
+msgstr "Maximalt antal alias"
 
-#: mailu/ui/forms.py:51
+#: mailu/ui/forms.py:101
 msgid "Maximum user quota"
-msgstr "Max användar-quota"
+msgstr "Maximal användarkvot"
 
-#: mailu/ui/forms.py:52
+#: mailu/ui/forms.py:102
+msgid "Maximum domain storage"
+msgstr "Maximalt lagringsutrymme för domän"
+
+#: mailu/ui/forms.py:103 mailu/ui/templates/domain/list.html:24
 msgid "Enable sign-up"
-msgstr ""
+msgstr "Tillåt registrering"
 
-#: mailu/ui/forms.py:53 mailu/ui/forms.py:74 mailu/ui/forms.py:86
-#: mailu/ui/forms.py:132 mailu/ui/forms.py:144
-#: mailu/ui/templates/alias/list.html:22 mailu/ui/templates/domain/list.html:22
-#: mailu/ui/templates/relay/list.html:20 mailu/ui/templates/token/list.html:20
-#: mailu/ui/templates/user/list.html:24
+#: mailu/ui/forms.py:104
+msgid "Enable Global Anonymous Email Service"
+msgstr "Aktivera global anonym e-posttjänst"
+
+#: mailu/ui/forms.py:105 mailu/ui/forms.py:152
+msgid "Require all users to enroll a passkey"
+msgstr "Kräv att alla användare registrerar en passkey"
+
+#: mailu/ui/forms.py:106 mailu/ui/forms.py:153
+msgid "Enforce AAGUID restrictions"
+msgstr "Tillämpa AAGUID-begränsningar"
+
+#: mailu/ui/forms.py:107 mailu/ui/forms.py:154
+msgid "AAGUID list behavior"
+msgstr "Beteende för AAGUID-lista"
+
+#: mailu/ui/forms.py:108 mailu/ui/forms.py:155
+msgid "Allow only listed AAGUIDs"
+msgstr "Tillåt endast listade AAGUID:er"
+
+#: mailu/ui/forms.py:109 mailu/ui/forms.py:156
+msgid "Block listed AAGUIDs"
+msgstr "Blockera listade AAGUID:er"
+
+#: mailu/ui/forms.py:111 mailu/ui/forms.py:158
+msgid "AAGUIDs (one UUID per line)"
+msgstr "AAGUID:er (ett UUID per rad)"
+
+#: mailu/ui/forms.py:112 mailu/ui/forms.py:159
+msgid "Require user verification (PIN or biometrics)"
+msgstr "Kräv användarverifiering (PIN-kod eller biometri)"
+
+#: mailu/ui/forms.py:113 mailu/ui/forms.py:160
+msgid "Backup eligibility policy"
+msgstr "Policy för säkerhetskopieringsbarhet"
+
+#: mailu/ui/forms.py:114 mailu/ui/forms.py:119 mailu/ui/forms.py:125
+#: mailu/ui/forms.py:161 mailu/ui/forms.py:166 mailu/ui/forms.py:172
+msgid "Optional"
+msgstr "Valfritt"
+
+#: mailu/ui/forms.py:115 mailu/ui/forms.py:162
+msgid "Require backup-eligible passkeys"
+msgstr "Kräv passkeys som kan säkerhetskopieras"
+
+#: mailu/ui/forms.py:116 mailu/ui/forms.py:163
+msgid "Deny backup-eligible passkeys"
+msgstr "Förbjud passkeys som kan säkerhetskopieras"
+
+#: mailu/ui/forms.py:118 mailu/ui/forms.py:165
+msgid "Backup state policy"
+msgstr "Policy för säkerhetskopieringsstatus"
+
+#: mailu/ui/forms.py:120 mailu/ui/forms.py:167
+msgid "Require passkeys to be currently backed up"
+msgstr "Kräv att passkeys för närvarande är säkerhetskopierade"
+
+#: mailu/ui/forms.py:121 mailu/ui/forms.py:168
+msgid "Deny currently backed-up passkeys"
+msgstr "Förbjud passkeys som för närvarande är säkerhetskopierade"
+
+#: mailu/ui/forms.py:123 mailu/ui/forms.py:170
+msgid "Require signature counter to increase at every login"
+msgstr "Kräv att signaturräknaren ökar vid varje inloggning"
+
+#: mailu/ui/forms.py:124 mailu/ui/forms.py:171
+msgid "Authenticator attestation policy"
+msgstr "Attesteringspolicy för autentiserare"
+
+#: mailu/ui/forms.py:126 mailu/ui/forms.py:173
+msgid "Require an attestation statement"
+msgstr "Kräv en attesteringsförsäkran"
+
+#: mailu/ui/forms.py:127 mailu/ui/forms.py:174
+msgid "Deny an attestation statement"
+msgstr "Förbjud attesteringsförsäkran"
+
+#: mailu/ui/forms.py:129 mailu/ui/forms.py:176
+msgid "Only allow device-bound passkeys"
+msgstr "Tillåt endast enhetsbundna passkeys"
+
+#: mailu/ui/forms.py:131 mailu/ui/forms.py:177
+msgid "Resident passkey preference"
+msgstr "Inställning för lagrad passkey"
+
+#: mailu/ui/forms.py:132 mailu/ui/forms.py:178
+msgid "Discouraged"
+msgstr "Avråds"
+
+#: mailu/ui/forms.py:133 mailu/ui/forms.py:179
+msgid "Preferred"
+msgstr "Föredras"
+
+#: mailu/ui/forms.py:134 mailu/ui/forms.py:180
+msgid "Required"
+msgstr "Krävs"
+
+#: mailu/ui/forms.py:137 mailu/ui/forms.py:219 mailu/ui/forms.py:230
+#: mailu/ui/forms.py:309 mailu/ui/forms.py:329
+#: mailu/ui/templates/alias/list.html:22
+#: mailu/ui/templates/domain/details.html:23
+#: mailu/ui/templates/domain/list.html:23 mailu/ui/templates/relay/list.html:20
+#: mailu/ui/templates/token/list.html:26 mailu/ui/templates/user/list.html:25
 msgid "Comment"
 msgstr "Kommentar"
 
-#: mailu/ui/forms.py:54 mailu/ui/forms.py:68 mailu/ui/forms.py:75
-#: mailu/ui/forms.py:88 mailu/ui/forms.py:136 mailu/ui/forms.py:145
+#: mailu/ui/forms.py:138 mailu/ui/forms.py:182 mailu/ui/forms.py:213
+#: mailu/ui/forms.py:220 mailu/ui/forms.py:234 mailu/ui/forms.py:330
 msgid "Save"
 msgstr "Spara"
 
-#: mailu/ui/forms.py:59
+#: mailu/ui/forms.py:198
+msgid "Enter valid AAGUID UUIDs, one per line."
+msgstr "Ange giltiga AAGUID-UUID:er, ett per rad."
+
+#: mailu/ui/forms.py:203
 msgid "Initial admin"
-msgstr ""
+msgstr "Initial administratör"
 
-#: mailu/ui/forms.py:60
+#: mailu/ui/forms.py:204
 msgid "Admin password"
-msgstr ""
+msgstr "Administratörslösenord"
 
-#: mailu/ui/forms.py:61 mailu/ui/forms.py:81 mailu/ui/forms.py:94
+#: mailu/ui/forms.py:205 mailu/ui/forms.py:240
 msgid "Confirm password"
 msgstr "Bekräfta lösenord"
 
-#: mailu/ui/forms.py:63
+#: mailu/ui/forms.py:208
 msgid "Create"
 msgstr "Skapa"
 
-#: mailu/ui/forms.py:67
+#: mailu/ui/forms.py:212
 msgid "Alternative name"
-msgstr "Aleternativt namn"
+msgstr "Alternativt namn"
 
-#: mailu/ui/forms.py:72
+#: mailu/ui/forms.py:217
 msgid "Relayed domain name"
-msgstr "Reläade domännamn"
+msgstr "Relädomännamn"
 
-#: mailu/ui/forms.py:73 mailu/ui/templates/relay/list.html:19
+#: mailu/ui/forms.py:218 mailu/ui/templates/relay/list.html:19
 msgid "Remote host"
-msgstr "Server"
+msgstr "Fjärrvärd"
 
-#: mailu/ui/forms.py:82 mailu/ui/templates/user/list.html:23
-#: mailu/ui/templates/user/signup_domain.html:16
+#: mailu/ui/forms.py:225 mailu/ui/templates/domain/list.html:22
+#: mailu/ui/templates/user/list.html:24
+#: mailu/ui/templates/user/signup_domain.html:17
 msgid "Quota"
-msgstr "Quota"
+msgstr "Kvot"
 
-#: mailu/ui/forms.py:83
+#: mailu/ui/forms.py:226
 msgid "Allow IMAP access"
-msgstr "Tillåt IMAP"
+msgstr "Tillåt IMAP-åtkomst"
 
-#: mailu/ui/forms.py:84
+#: mailu/ui/forms.py:227
 msgid "Allow POP3 access"
-msgstr "Tillåt POP3"
+msgstr "Tillåt POP3-åtkomst"
 
-#: mailu/ui/forms.py:85 mailu/ui/forms.py:101
-#: mailu/ui/templates/user/settings.html:15
+#: mailu/ui/forms.py:228
+msgid "Allow the user to spoof the sender (send email as anyone)"
+msgstr ""
+"Tillåt användaren att förfalska avsändaren (skicka e-post som vem som "
+"helst)"
+
+#: mailu/ui/forms.py:229 mailu/ui/forms.py:249
+#: mailu/ui/templates/user/settings.html:21
 msgid "Displayed name"
-msgstr "Visat namn"
+msgstr "Visningsnamn"
 
-#: mailu/ui/forms.py:87
+#: mailu/ui/forms.py:231
 msgid "Enabled"
-msgstr ""
+msgstr "Aktiverad"
 
-#: mailu/ui/forms.py:92
+#: mailu/ui/forms.py:232
+msgid "Force password change at next login"
+msgstr "Tvinga lösenordsbyte vid nästa inloggning"
+
+#: mailu/ui/forms.py:233
+msgid "Require passkey"
+msgstr "Kräv passkey"
+
+#: mailu/ui/forms.py:238
 msgid "Email address"
-msgstr ""
+msgstr "E-postadress"
 
-#: mailu/ui/forms.py:102
+#: mailu/ui/forms.py:248
+msgid "Preferred webmail"
+msgstr "Föredragen webbmejl"
+
+#: mailu/ui/forms.py:250
+msgid "OpenPGP public key"
+msgstr "Publik OpenPGP-nyckel"
+
+#: mailu/ui/forms.py:251
+msgid "Publish OpenPGP key"
+msgstr "Publicera OpenPGP-nyckel"
+
+#: mailu/ui/forms.py:252
 msgid "Enable spam filter"
-msgstr "Aktivera spamfilter"
+msgstr "Aktivera skräppostfilter"
 
-#: mailu/ui/forms.py:103
+#: mailu/ui/forms.py:253
 msgid "Enable marking spam mails as read"
-msgstr ""
+msgstr "Markera skräppost som läst"
 
-#: mailu/ui/forms.py:104
+#: mailu/ui/forms.py:254
 msgid "Spam filter tolerance"
-msgstr ""
+msgstr "Tolerans för skräppostfilter"
 
-#: mailu/ui/forms.py:105
+#: mailu/ui/forms.py:255
 msgid "Enable forwarding"
-msgstr "Aktivera vidarebefordring"
+msgstr "Aktivera vidarebefordran"
 
-#: mailu/ui/forms.py:106
+#: mailu/ui/forms.py:256
 msgid "Keep a copy of the emails"
 msgstr "Behåll en kopia av e-posten"
 
-#: mailu/ui/forms.py:107 mailu/ui/forms.py:143
+#: mailu/ui/forms.py:257 mailu/ui/forms.py:328
+#: mailu/ui/templates/alias/anonaliases.html:29
 #: mailu/ui/templates/alias/list.html:21
 msgid "Destination"
-msgstr "Destination"
+msgstr "Måladress"
 
-#: mailu/ui/forms.py:108
+#: mailu/ui/forms.py:258
 msgid "Save settings"
 msgstr "Spara inställningar"
 
-#: mailu/ui/forms.py:113
+#: mailu/ui/forms.py:263 mailu/ui/forms.py:270
 msgid "Password check"
-msgstr "Lösenordskoll"
+msgstr "Bekräfta lösenord"
 
-#: mailu/ui/forms.py:114 mailu/ui/templates/sidebar.html:25
+#: mailu/ui/forms.py:265 mailu/ui/forms.py:272
+#: mailu/ui/templates/sidebar.html:44
 msgid "Update password"
 msgstr "Uppdatera lösenord"
 
-#: mailu/ui/forms.py:118
+#: mailu/ui/forms.py:275
 msgid "Enable automatic reply"
-msgstr "Aktivera autosvar"
+msgstr "Aktivera automatiskt svar"
 
-#: mailu/ui/forms.py:119
+#: mailu/ui/forms.py:276
 msgid "Reply subject"
-msgstr "Svar ämne"
+msgstr "Ämne för svar"
 
-#: mailu/ui/forms.py:120
-msgid "Reply body"
-msgstr "Svar meddelande"
+#: mailu/ui/forms.py:277
+msgid "Message"
+msgstr "Meddelande"
 
-#: mailu/ui/forms.py:122
-msgid "Start of vacation"
-msgstr ""
+#: mailu/ui/forms.py:279 mailu/ui/templates/user/reply.html:15
+msgid "When to reply"
+msgstr "När svar ska skickas"
 
-#: mailu/ui/forms.py:123
-msgid "End of vacation"
-msgstr ""
+#: mailu/ui/forms.py:279
+msgid "On selected dates"
+msgstr "Under valda datum"
 
-#: mailu/ui/forms.py:124
-msgid "Update"
-msgstr "Uppdatera"
+#: mailu/ui/forms.py:279
+msgid "Until I turn it off"
+msgstr "Tills jag stänger av det"
 
-#: mailu/ui/forms.py:129
-msgid "Your token (write it down, as it will never be displayed again)"
-msgstr "Din token (notera, eftersom den inte kommer att visas igen)"
+#: mailu/ui/forms.py:280
+msgid "First day away"
+msgstr "Första frånvarodag"
 
-#: mailu/ui/forms.py:134 mailu/ui/templates/token/list.html:21
+#: mailu/ui/forms.py:281
+msgid "Last day away"
+msgstr "Sista frånvarodag"
+
+#: mailu/ui/forms.py:282
+msgid "Save automatic reply"
+msgstr "Spara automatiskt svar"
+
+#: mailu/ui/forms.py:296
+msgid "Choose both the first and last day away."
+msgstr "Välj både första och sista frånvarodag."
+
+#: mailu/ui/forms.py:299
+msgid "The last day away must be on or after the first day."
+msgstr "Sista frånvarodagen måste vara samma dag som eller efter den första dagen."
+
+#: mailu/ui/forms.py:306
+msgid "Authentication token (shown once)"
+msgstr "Autentiseringstoken (visas bara en gång)"
+
+#: mailu/ui/forms.py:311 mailu/ui/templates/token/list.html:27
 msgid "Authorized IP"
-msgstr "Autentiserat IP"
+msgstr "Tillåten IP-adress"
 
-#: mailu/ui/forms.py:140
+#: mailu/ui/forms.py:313
+msgid "Create and activate token"
+msgstr "Skapa och aktivera token"
+
+#: mailu/ui/forms.py:325 mailu/ui/templates/alias/anonaliases.html:27
 msgid "Alias"
 msgstr "Alias"
 
-#: mailu/ui/forms.py:142
+#: mailu/ui/forms.py:327
 msgid "Use SQL LIKE Syntax (e.g. for catch-all aliases)"
-msgstr "Använd SQL-liknande syntax (t.ex. för catch-all alias)"
+msgstr "Använd SQL LIKE-syntax (t.ex. för catch-all-alias)"
 
-#: mailu/ui/forms.py:149
-msgid "Admin email"
-msgstr "Admin e-post"
+#: mailu/ui/forms.py:334 mailu/ui/forms.py:339 mailu/ui/forms.py:344
+msgid "Accounts"
+msgstr "Konton"
 
-#: mailu/ui/forms.py:150 mailu/ui/forms.py:155 mailu/ui/forms.py:168
+#: mailu/ui/forms.py:335 mailu/ui/forms.py:340 mailu/ui/forms.py:368
 msgid "Submit"
-msgstr "Skicka in"
+msgstr "Skicka"
 
-#: mailu/ui/forms.py:154
-msgid "Manager email"
-msgstr "Manager e-post"
+#: mailu/ui/forms.py:345 mailu/ui/templates/manager/access_create.html:18
+#: mailu/ui/templates/manager/access_list.html:12
+msgid "Grant access"
+msgstr "Bevilja åtkomst"
 
-#: mailu/ui/forms.py:159
+#: mailu/ui/forms.py:349 mailu/ui/templates/alias/anonaliases.html:28
+#: mailu/ui/templates/user/signup_domain.html:15
+msgid "Domain"
+msgstr "Domän"
+
+#: mailu/ui/forms.py:350
+msgid "Hostname (optional)"
+msgstr "Värdnamn (valfritt)"
+
+#: mailu/ui/forms.py:351
+msgid "Note (optional)"
+msgstr "Anteckning (valfritt)"
+
+#: mailu/ui/forms.py:352 mailu/ui/templates/alias/anonaliases.html:13
+msgid "Generate alias"
+msgstr "Generera alias"
+
+#: mailu/ui/forms.py:356
 msgid "Protocol"
 msgstr "Protokoll"
 
-#: mailu/ui/forms.py:162
+#: mailu/ui/forms.py:359
 msgid "Hostname or IP"
-msgstr "Hostnamn eller IP"
+msgstr "Värdnamn eller IP-adress"
 
-#: mailu/ui/forms.py:163 mailu/ui/templates/client.html:20
-#: mailu/ui/templates/client.html:45
+#: mailu/ui/forms.py:360 mailu/ui/templates/client.html:24
+#: mailu/ui/templates/client.html:49
 msgid "TCP port"
-msgstr "TCP port"
+msgstr "TCP-port"
 
-#: mailu/ui/forms.py:164
+#: mailu/ui/forms.py:361
 msgid "Enable TLS"
 msgstr "Aktivera TLS"
 
-#: mailu/ui/forms.py:165 mailu/ui/templates/client.html:28
-#: mailu/ui/templates/client.html:53 mailu/ui/templates/fetch/list.html:21
+#: mailu/ui/forms.py:362 mailu/ui/templates/client.html:32
+#: mailu/ui/templates/client.html:57 mailu/ui/templates/client.html:78
+#: mailu/ui/templates/fetch/list.html:21
 msgid "Username"
 msgstr "Användarnamn"
 
-#: mailu/ui/forms.py:167
+#: mailu/ui/forms.py:364
 msgid "Keep emails on the server"
 msgstr "Behåll e-post på servern"
 
-#: mailu/ui/forms.py:200
+#: mailu/ui/forms.py:365
+msgid "Rescan emails locally"
+msgstr "Skanna e-post på nytt lokalt"
+
+#: mailu/ui/forms.py:366
 msgid "Keep original metadata"
 msgstr "Behåll ursprunglig metadata"
 
-#: mailu/ui/forms.py:172
+#: mailu/ui/forms.py:367
+msgid "Folders to fetch on the server"
+msgstr "Mappar att hämta från servern"
+
+#: mailu/ui/forms.py:372
 msgid "Announcement subject"
-msgstr "Publikt meddelande ämne"
+msgstr "Ämne för tillkännagivande"
 
-#: mailu/ui/forms.py:174
+#: mailu/ui/forms.py:374
 msgid "Announcement body"
-msgstr "Publikt meddelande"
+msgstr "Meddelandetext för tillkännagivande"
 
-#: mailu/ui/forms.py:176
+#: mailu/ui/forms.py:376
 msgid "Send"
 msgstr "Skicka"
 
-#: mailu/ui/templates/announcement.html:4
-msgid "Public announcement"
-msgstr "Publikt meddelande"
+#: mailu/ui/user_picker.py:37
+msgid "Already has access"
+msgstr "Har redan åtkomst"
 
-#: mailu/ui/templates/antispam.html:4 mailu/ui/templates/sidebar.html:80
-#: mailu/ui/templates/user/settings.html:19
-msgid "Antispam"
-msgstr "Antispam"
+#: mailu/ui/user_picker.py:69
+msgid "Search by email or name; select one or more accounts"
+msgstr "Sök efter e-postadress eller namn; välj ett eller flera konton"
 
-#: mailu/ui/templates/antispam.html:8
-msgid "RSPAMD status page"
+#: mailu/ui/user_picker.py:70
+msgid "No matching accounts"
+msgstr "Inga matchande konton"
+
+#: mailu/ui/templates/alias/create.html:21 mailu/ui/user_picker.py:71
+msgid "Searching…"
+msgstr "Söker…"
+
+#: mailu/ui/user_picker.py:72
+msgid "Could not load accounts. Try searching again."
+msgstr "Kunde inte läsa in konton. Försök söka igen."
+
+#: mailu/ui/user_picker.py:73
+msgid "More than 50 matches. Keep typing to narrow the search."
+msgstr "Fler än 50 träffar. Fortsätt skriva för att begränsa sökningen."
+
+#: mailu/ui/user_picker.py:74
+msgid "_COUNT_ accounts selected"
+msgstr "Valda konton: _COUNT_"
+
+#: mailu/ui/user_picker.py:84
+msgid "Some selected accounts are unavailable or outside your permissions."
 msgstr ""
+"Vissa valda konton är inte tillgängliga eller ligger utanför dina "
+"behörigheter."
+
+#: mailu/ui/templates/announcement.html:2 mailu/ui/templates/sidebar.html:116
+msgid "Announcement"
+msgstr "Tillkännagivande"
+
+#: mailu/ui/templates/announcement.html:3
+msgid "Send an email to all mailboxes"
+msgstr "Skicka ett e-postmeddelande till alla e-postlådor"
+
+#: mailu/ui/templates/announcement.html:5
+msgid ""
+"Delivery failed for these mailboxes. Preview again to retry only these "
+"recipients."
+msgstr ""
+"Leveransen misslyckades för de här e-postlådorna. Förhandsgranska igen "
+"för att bara försöka skicka till dessa mottagare på nytt."
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Review announcement"
+msgstr "Granska tillkännagivande"
+
+#: mailu/ui/templates/announcement.html:11
+msgid "Compose announcement"
+msgstr "Skriv tillkännagivande"
+
+#: mailu/ui/templates/announcement.html:13
+#: mailu/ui/templates/quarantine/detail.html:7
+msgid "From"
+msgstr "Från"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "To"
+msgstr "Till"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "Failed deliveries only"
+msgstr "Endast misslyckade leveranser"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "All mailboxes"
+msgstr "Alla e-postlådor"
+
+#: mailu/ui/templates/announcement.html:14
+msgid "recipients"
+msgstr "mottagare"
+
+#: mailu/ui/templates/announcement.html:18
+msgid "Plain-text version"
+msgstr "Oformaterad textversion"
+
+#: mailu/ui/templates/announcement.html:22
+msgid "Confirm to send this message to the recipients shown above."
+msgstr ""
+"Bekräfta för att skicka det här meddelandet till mottagarna som visas "
+"ovan."
+
+#: mailu/ui/templates/announcement.html:26
+msgid ""
+"Send a test copy to yourself to check how the message appears in your "
+"mail client."
+msgstr ""
+"Skicka en testkopia till dig själv för att kontrollera hur meddelandet "
+"ser ut i din e-postklient."
+
+#: mailu/ui/templates/announcement.html:31
+msgid "Send announcement"
+msgstr "Skicka tillkännagivande"
+
+#: mailu/ui/templates/announcement.html:32
+#: mailu/ui/templates/user/reply.html:39
+msgid "Back to editing"
+msgstr "Tillbaka till redigering"
+
+#: mailu/ui/templates/announcement.html:34
+#: mailu/ui/templates/user/reply.html:34
+msgid "Preview"
+msgstr "Förhandsgranska"
+
+#: mailu/ui/templates/announcement.html:35
+msgid "Send me a test email"
+msgstr "Skicka ett testmejl till mig"
+
+#: mailu/ui/templates/antispam.html:4 mailu/ui/templates/sidebar.html:134
+#: mailu/ui/templates/user/settings.html:41
+msgid "Antispam"
+msgstr "Skräppostskydd"
+
+#: mailu/ui/templates/antispam.html:8 mailu/ui/templates/antispam.html:12
+msgid "RSPAMD status page"
+msgstr "Statussida för Rspamd"
+
+#: mailu/ui/templates/base.html:8
+msgid "Admin page for"
+msgstr "Administrationssida för"
+
+#: mailu/ui/templates/base.html:21
+msgid "toggle sidebar"
+msgstr "Växla sidopanel"
+
+#: mailu/ui/templates/base.html:76
+msgid "You are managing another account:"
+msgstr "Du hanterar ett annat konto:"
 
 #: mailu/ui/templates/client.html:8
 msgid "configure your email client"
-msgstr ""
+msgstr "Konfigurera din e-postklient"
 
 #: mailu/ui/templates/client.html:13
+msgid ""
+"Create a separate authentication token for each email app or device. "
+"Enter the token in the app's password field for both incoming (IMAP) and "
+"outgoing (SMTP) mail, and let the app remember it."
+msgstr ""
+"Skapa en separat autentiseringstoken för varje e-postapp eller enhet. "
+"Ange token i appens lösenordsfält för både inkommande (IMAP) och utgående"
+" (SMTP) e-post och låt appen komma ihåg den."
+
+#: mailu/ui/templates/client.html:14 mailu/ui/templates/token/create.html:4
+#: mailu/ui/templates/user/settings.html:15
+msgid "Create an authentication token"
+msgstr "Skapa en autentiseringstoken"
+
+#: mailu/ui/templates/client.html:15
+msgid "Download Thunderbird OAuth2 add-on (.xpi)"
+msgstr "Ladda ner OAuth2-tillägg för Thunderbird (.xpi)"
+
+#: mailu/ui/templates/client.html:17
 msgid "Incoming mail"
-msgstr ""
+msgstr "Inkommande e-post"
 
-#: mailu/ui/templates/client.html:16 mailu/ui/templates/client.html:41
+#: mailu/ui/templates/client.html:20 mailu/ui/templates/client.html:45
 msgid "Mail protocol"
-msgstr ""
+msgstr "E-postprotokoll"
 
-#: mailu/ui/templates/client.html:24 mailu/ui/templates/client.html:49
+#: mailu/ui/templates/client.html:28 mailu/ui/templates/client.html:53
 msgid "Server name"
-msgstr ""
+msgstr "Servernamn"
 
-#: mailu/ui/templates/client.html:38
+#: mailu/ui/templates/client.html:36 mailu/ui/templates/client.html:61
+msgid "Authentication token"
+msgstr "Autentiseringstoken"
+
+#: mailu/ui/templates/client.html:42
 msgid "Outgoing mail"
-msgstr ""
+msgstr "Utgående e-post"
+
+#: mailu/ui/templates/client.html:67 mailu/ui/templates/sidebar.html:161
+msgid "Contacts and calendars"
+msgstr "Kontakter och kalendrar"
+
+#: mailu/ui/templates/client.html:70
+msgid "Protocols"
+msgstr "Protokoll"
+
+#: mailu/ui/templates/client.html:74
+msgid "Server URL"
+msgstr "Server-URL"
+
+#: mailu/ui/templates/client.html:83
+msgid "Use an authentication token for this device."
+msgstr "Använd en autentiseringstoken för den här enheten."
+
+#: mailu/ui/templates/client.html:87
+msgid "Manage contacts and calendars"
+msgstr "Hantera kontakter och kalendrar"
+
+#: mailu/ui/templates/client.html:90
+msgid "If you use an Apple device,"
+msgstr "Om du använder en Apple-enhet,"
+
+#: mailu/ui/templates/client.html:91
+msgid "click here to auto-configure it."
+msgstr "klicka här för att konfigurera den automatiskt."
 
 #: mailu/ui/templates/confirm.html:4
 msgid "Confirm action"
-msgstr "Bekräfta"
+msgstr "Bekräfta åtgärd"
 
 #: mailu/ui/templates/confirm.html:13
 #, python-format
 msgid "You are about to %(action)s. Please confirm your action."
-msgstr "Du håller på att %(action)s. Vänligen bekräfta."
+msgstr "Du är på väg att %(action)s. Bekräfta åtgärden."
 
 #: mailu/ui/templates/docker-error.html:4
 msgid "Docker error"
-msgstr "Docker fel"
+msgstr "Docker-fel"
 
 #: mailu/ui/templates/docker-error.html:12
 msgid "An error occurred while talking to the Docker server."
-msgstr "Ett fel inträffade vid kommunikation med Docker."
+msgstr "Ett fel uppstod vid kommunikation med Docker-servern."
 
-#: mailu/ui/templates/macros.html:129
+#: mailu/ui/templates/macros.html:20
+msgid "Appearance"
+msgstr "Utseende"
+
+#: mailu/ui/templates/macros.html:24
+msgid "Light"
+msgstr "Ljust"
+
+#: mailu/ui/templates/macros.html:25
+msgid "Dark"
+msgstr "Mörkt"
+
+#: mailu/ui/templates/macros.html:26
+msgid "System"
+msgstr "System"
+
+#: mailu/ui/templates/macros.html:98
+msgid "Quota unit"
+msgstr "Kvotenhet"
+
+#: mailu/ui/templates/macros.html:106
+msgid "Quota amount; enter 0 for unlimited"
+msgstr "Kvotmängd; ange 0 för obegränsat"
+
+#: mailu/ui/templates/macros.html:110
+msgid "0 means unlimited."
+msgstr "0 betyder obegränsat."
+
+#: mailu/ui/templates/macros.html:157
+msgid "Search"
+msgstr "Sök"
+
+#: mailu/ui/templates/macros.html:158
+msgid "Show _MENU_ entries"
+msgstr "Visa _MENU_ poster"
+
+#: mailu/ui/templates/macros.html:159
+msgid "No matching records found"
+msgstr "Inga matchande poster hittades"
+
+#: mailu/ui/templates/macros.html:160
+msgid "No records yet"
+msgstr "Inga poster ännu"
+
+#: mailu/ui/templates/macros.html:161
+msgid "Clear search"
+msgstr "Rensa sökning"
+
+#: mailu/ui/templates/macros.html:162
+msgid "_START_–_END_ of _TOTAL_ records"
+msgstr "_START_–_END_ av totalt _TOTAL_"
+
+#: mailu/ui/templates/macros.html:163
+msgid "Previous"
+msgstr "Föregående"
+
+#: mailu/ui/templates/macros.html:164
+msgid "Next"
+msgstr "Nästa"
+
+#: mailu/ui/templates/macros.html:187
 msgid "copy to clipboard"
-msgstr ""
+msgstr "Kopiera till urklipp"
 
-#: mailu/ui/templates/sidebar.html:15
+#: mailu/ui/templates/oauth2_tokens.html:4 mailu/ui/templates/sidebar.html:77
+msgid "Authorized mail apps"
+msgstr "Auktoriserade e-postappar"
+
+#: mailu/ui/templates/oauth2_tokens.html:9
+msgid ""
+"These OAuth sessions let mail apps connect without storing an app token. "
+"Revoke a session if you no longer use that device. Your existing "
+"authentication tokens are managed separately."
+msgstr ""
+"De här OAuth-sessionerna låter e-postappar ansluta utan att spara en "
+"apptoken. Återkalla en session om du inte längre använder enheten. Dina "
+"befintliga autentiseringstokens hanteras separat."
+
+#: mailu/ui/templates/admin/list.html:17
+#: mailu/ui/templates/alias/anonaliases.html:26
+#: mailu/ui/templates/alias/list.html:19
+#: mailu/ui/templates/alternative/list.html:19
+#: mailu/ui/templates/domain/list.html:17 mailu/ui/templates/fetch/list.html:19
+#: mailu/ui/templates/manager/access_list.html:19
+#: mailu/ui/templates/manager/list.html:19
+#: mailu/ui/templates/oauth2_tokens.html:14
+#: mailu/ui/templates/quarantine/list.html:18
+#: mailu/ui/templates/relay/list.html:17 mailu/ui/templates/token/list.html:24
+#: mailu/ui/templates/user/list.html:19
+#: mailu/ui/templates/user/passkeys.html:21
+msgid "Actions"
+msgstr "Åtgärder"
+
+#: mailu/ui/templates/oauth2_tokens.html:15
+msgid "Mail app"
+msgstr "E-postapp"
+
+#: mailu/ui/templates/alias/anonaliases.html:32
+#: mailu/ui/templates/alias/list.html:23
+#: mailu/ui/templates/alternative/list.html:21
+#: mailu/ui/templates/domain/details.html:24
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/list.html:26 mailu/ui/templates/fetch/list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:16
+#: mailu/ui/templates/relay/list.html:21 mailu/ui/templates/token/list.html:28
+#: mailu/ui/templates/user/list.html:26
+#: mailu/ui/templates/user/passkeys.html:23
+msgid "Created"
+msgstr "Skapad"
+
+#: mailu/ui/templates/oauth2_tokens.html:17
+msgid "Last re-authentication"
+msgstr "Senaste omautentisering"
+
+#: mailu/ui/templates/oauth2_tokens.html:18
+msgid "Last token rotation"
+msgstr "Senaste tokenrotation"
+
+#: mailu/ui/templates/oauth2_tokens.html:19
+msgid "Permissions"
+msgstr "Behörigheter"
+
+#: mailu/ui/templates/oauth2_tokens.html:26
+msgid "Force re-authentication"
+msgstr "Tvinga ny autentisering"
+
+#: mailu/ui/templates/manager/access_list.html:27
+#: mailu/ui/templates/oauth2_tokens.html:27
+msgid "Revoke"
+msgstr "Återkalla"
+
+#: mailu/ui/templates/oauth2_tokens.html:31
+#: mailu/ui/templates/user/passkeys.html:44
+msgid "Never"
+msgstr "Aldrig"
+
+#: mailu/ui/templates/sidebar.html:27
 msgid "My account"
 msgstr "Mitt konto"
 
-#: mailu/ui/templates/sidebar.html:19 mailu/ui/templates/user/list.html:37
+#: mailu/ui/templates/sidebar.html:31 mailu/ui/templates/user/list.html:37
 msgid "Settings"
 msgstr "Inställningar"
 
-#: mailu/ui/templates/sidebar.html:31 mailu/ui/templates/user/list.html:38
+#: mailu/ui/templates/quarantine/list.html:2 mailu/ui/templates/sidebar.html:37
+msgid "Quarantine"
+msgstr "Karantän"
+
+#: mailu/ui/templates/sidebar.html:51 mailu/ui/templates/user/list.html:38
+#: mailu/ui/templates/user/list.html:49
+msgid "Manage passkeys"
+msgstr "Hantera passkeys"
+
+#: mailu/ui/templates/sidebar.html:57 mailu/ui/templates/user/list.html:41
 msgid "Auto-reply"
 msgstr "Autosvar"
 
-#: mailu/ui/templates/fetch/list.html:4 mailu/ui/templates/sidebar.html:37
-#: mailu/ui/templates/user/list.html:39
+#: mailu/ui/templates/fetch/list.html:4 mailu/ui/templates/sidebar.html:64
+#: mailu/ui/templates/user/list.html:43
 msgid "Fetched accounts"
 msgstr "Hämtade konton"
 
-#: mailu/ui/templates/sidebar.html:43 mailu/ui/templates/token/list.html:4
+#: mailu/ui/templates/sidebar.html:71 mailu/ui/templates/token/list.html:4
+#: mailu/ui/templates/user/list.html:40
 msgid "Authentication tokens"
-msgstr "Autentiserade tokens"
+msgstr "Autentiseringstokens"
 
-#: mailu/ui/templates/sidebar.html:56
+#: mailu/ui/templates/alias/anonaliases.html:4
+#: mailu/ui/templates/sidebar.html:83
+msgid "Anonymous Aliases"
+msgstr "Anonyma alias"
+
+#: mailu/ui/templates/sidebar.html:96
 msgid "Administration"
 msgstr "Administration"
 
-#: mailu/ui/templates/sidebar.html:62
-msgid "Announcement"
-msgstr "Meddelande"
+#: mailu/ui/templates/sidebar.html:102
+msgid "Mail domains"
+msgstr "E-postdomäner"
 
-#: mailu/ui/templates/sidebar.html:68
+#: mailu/ui/templates/sidebar.html:108 mailu/ui/templates/spam_settings.html:4
+msgid "Spam settings"
+msgstr "Skräppostinställningar"
+
+#: mailu/ui/templates/sidebar.html:122
 msgid "Administrators"
 msgstr "Administratörer"
 
-#: mailu/ui/templates/sidebar.html:74
+#: mailu/ui/templates/sidebar.html:128
 msgid "Relayed domains"
-msgstr "Reläade domäner"
+msgstr "Relädomäner"
 
-#: mailu/ui/templates/sidebar.html:88
-msgid "Mail domains"
-msgstr "Domäner"
+#: mailu/ui/templates/spam_settings.html:5
+msgid "Shared Rspamd maps"
+msgstr "Delade Rspamd-listor"
 
-#: mailu/ui/templates/sidebar.html:99
-msgid "Webmail"
-msgstr "Webmail"
+#: mailu/ui/templates/spam_settings.html:11
+msgid ""
+"These settings apply to every domain. Enter one map value per line; blank"
+" lines and lines starting with # are ignored. Updates are picked up by "
+"Rspamd maps without restarting the service."
+msgstr ""
+"De här inställningarna gäller för alla domäner. Ange ett värde per rad; "
+"tomma rader och rader som börjar med # ignoreras. Uppdateringar läses in "
+"av Rspamd utan att tjänsten behöver startas om."
 
-#: mailu/ui/templates/sidebar.html:135
-msgid "Sign out"
-msgstr "Logga ut"
+#: mailu/ui/templates/spam_settings.html:13
+msgid "Trusted ARC signers"
+msgstr "Betrodda ARC-signerare"
+
+#: mailu/ui/templates/spam_settings.html:14
+msgid ""
+"ARC signatures from these domains may be trusted when evaluating "
+"forwarded mail."
+msgstr ""
+"ARC-signaturer från de här domänerna kan betros vid bedömning av "
+"vidarebefordrad e-post."
+
+#: mailu/ui/templates/spam_settings.html:18
+msgid "Greylist allowlists"
+msgstr "Tillåtelselistor för grålistning"
+
+#: mailu/ui/templates/spam_settings.html:19
+msgid ""
+"The built-in IP and domain feeds remain enabled. Add local IPs or CIDRs "
+"and domains below. The configured greylist whitelist domain file is also "
+"kept in the map sources."
+msgstr ""
+"De inbyggda IP- och domänflödena förblir aktiverade. Lägg till lokala IP-"
+"adresser eller CIDR-intervall samt domäner nedan. Den konfigurerade filen"
+" med tillåtna domäner för grålistning behålls också som listkälla."
+
+#: mailu/ui/templates/spam_settings.html:26
+msgid "Local URL and sender rules"
+msgstr "Lokala URL- och avsändarregler"
+
+#: mailu/ui/templates/spam_settings.html:27
+msgid ""
+"URL entries are regular expressions in Rspamd map format, such as "
+"/example\\\\.invalid/i. Sender allowlist and denylist entries are "
+"domains."
+msgstr ""
+"URL-poster är reguljära uttryck i Rspamd-listformat, till exempel "
+"/example\\\\.invalid/i. Poster i tillåtelse- och blockeringslistor för "
+"avsändare anges som domäner."
+
+#: mailu/ui/templates/spam_settings.html:35
+msgid "URL redirectors"
+msgstr "URL-omdirigerare"
+
+#: mailu/ui/templates/spam_settings.html:36
+msgid ""
+"The upstream Rspamd redirector list remains enabled; add local redirector"
+" hostnames here."
+msgstr ""
+"Uppströmslistan för omdirigerare i Rspamd förblir aktiverad; lägg till "
+"lokala värdnamn för omdirigerare här."
+
+#: mailu/ui/templates/spam_settings.html:40
+msgid "Quarantine email summaries"
+msgstr "E-postsammanfattningar för karantän"
+
+#: mailu/ui/templates/spam_settings.html:41
+msgid ""
+"Send each mailbox a summary of messages addressed to it. Items are linked"
+" directly to that mailbox's quarantine view. The Admin job checks hourly "
+"and sends summaries when their selected interval is due."
+msgstr ""
+"Skicka en sammanfattning till varje e-postlåda över meddelanden som "
+"adresserats till den. Posterna länkar direkt till karantänvyn för "
+"respektive e-postlåda. Administrationsjobbet kontrollerar varje timme och"
+" skickar sammanfattningar när det valda intervallet har passerat."
+
+#: mailu/ui/templates/spam_settings.html:60
+msgid ""
+"Available placeholders: mailbox, period, quarantine_url, and "
+"quarantine_table. Include quarantine_table exactly once. HTML is "
+"sanitized before sending."
+msgstr ""
+"Tillgängliga platshållare: mailbox, period, quarantine_url och "
+"quarantine_table. Inkludera quarantine_table exakt en gång. HTML rensas "
+"före utskick."
 
 #: mailu/ui/templates/working.html:4
 msgid "We are still working on this feature!"
-msgstr "Vi arbetar fortfarande på den här funktionen!"
+msgstr "Vi arbetar fortfarande med den här funktionen!"
 
 #: mailu/ui/templates/admin/create.html:4
 msgid "Add a global administrator"
 msgstr "Lägg till en global administratör"
+
+#: mailu/ui/templates/admin/create.html:11
+#: mailu/ui/templates/manager/create.html:15
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"add them together."
+msgstr ""
+"Sök efter konton med e-postadress eller visningsnamn. Välj flera konton "
+"för att lägga till dem samtidigt."
 
 #: mailu/ui/templates/admin/list.html:4
 msgid "Global administrators"
@@ -417,32 +1607,119 @@ msgstr "Globala administratörer"
 msgid "Add administrator"
 msgstr "Lägg till administratör"
 
-#: mailu/ui/templates/admin/list.html:17 mailu/ui/templates/alias/list.html:19
-#: mailu/ui/templates/alternative/list.html:19
-#: mailu/ui/templates/domain/list.html:17 mailu/ui/templates/fetch/list.html:19
-#: mailu/ui/templates/manager/list.html:19
-#: mailu/ui/templates/relay/list.html:17 mailu/ui/templates/token/list.html:19
-#: mailu/ui/templates/user/list.html:19
-msgid "Actions"
-msgstr "Handling"
-
 #: mailu/ui/templates/admin/list.html:18 mailu/ui/templates/alias/list.html:20
 #: mailu/ui/templates/manager/list.html:20 mailu/ui/templates/user/list.html:21
 msgid "Email"
 msgstr "E-post"
 
-#: mailu/ui/templates/admin/list.html:25 mailu/ui/templates/alias/list.html:32
-#: mailu/ui/templates/alternative/list.html:29
-#: mailu/ui/templates/domain/list.html:34 mailu/ui/templates/fetch/list.html:34
+#: mailu/ui/templates/admin/list.html:25 mailu/ui/templates/alias/list.html:31
+#: mailu/ui/templates/domain/list.html:35 mailu/ui/templates/fetch/list.html:35
 #: mailu/ui/templates/manager/list.html:27
-#: mailu/ui/templates/relay/list.html:30 mailu/ui/templates/token/list.html:30
-#: mailu/ui/templates/user/list.html:34
+#: mailu/ui/templates/relay/list.html:29 mailu/ui/templates/user/list.html:34
+msgid "Edit"
+msgstr "Redigera"
+
+#: mailu/ui/templates/admin/list.html:26
+#: mailu/ui/templates/alias/anonaliases.html:46
+#: mailu/ui/templates/alias/list.html:32
+#: mailu/ui/templates/alternative/list.html:29
+#: mailu/ui/templates/domain/details.html:90
+#: mailu/ui/templates/domain/list.html:37 mailu/ui/templates/fetch/list.html:36
+#: mailu/ui/templates/manager/list.html:28
+#: mailu/ui/templates/quarantine/list.html:40
+#: mailu/ui/templates/relay/list.html:30 mailu/ui/templates/token/list.html:36
+#: mailu/ui/templates/user/passkeys.html:40
 msgid "Delete"
-msgstr "Radera"
+msgstr "Ta bort"
+
+#: mailu/ui/templates/alias/anonaliases.html:8
+msgid "Anonymous Email Service (Anonymous Aliases)"
+msgstr "Anonym e-posttjänst (anonyma alias)"
+
+#: mailu/ui/templates/alias/anonaliases.html:20
+msgid ""
+"You do not have access to any domains for creating anonymous aliases. "
+"Please contact your administrator to grant you access."
+msgstr ""
+"Du har inte åtkomst till några domäner för att skapa anonyma alias. "
+"Kontakta din administratör för att få åtkomst."
+
+#: mailu/ui/templates/alias/anonaliases.html:30
+msgid "Note"
+msgstr "Anteckning"
+
+#: mailu/ui/templates/alias/anonaliases.html:31
+msgid "Hostname"
+msgstr "Värdnamn"
+
+#: mailu/ui/templates/alias/anonaliases.html:33
+#: mailu/ui/templates/fetch/list.html:26
+msgid "Status"
+msgstr "Status"
+
+#: mailu/ui/templates/alias/anonaliases.html:41
+msgid "Enable"
+msgstr "Aktivera"
+
+#: mailu/ui/templates/alias/anonaliases.html:43
+msgid "Disable"
+msgstr "Inaktivera"
+
+#: mailu/ui/templates/alias/anonaliases.html:45
+msgid "Copy"
+msgstr "Kopiera"
+
+#: mailu/ui/templates/alias/anonaliases.html:56 mailu/ui/views/users.py:294
+msgid "Active"
+msgstr "Aktiv"
+
+#: mailu/ui/templates/alias/anonaliases.html:58
+msgid "Disabled"
+msgstr "Inaktiverad"
+
+#: mailu/ui/templates/alias/anonaliases_create.html:4
+msgid "Generate Anonymous Alias"
+msgstr "Generera anonymt alias"
 
 #: mailu/ui/templates/alias/create.html:4
 msgid "Create alias"
 msgstr "Skapa alias"
+
+#: mailu/ui/templates/alias/create.html:18
+msgid ""
+"When enabled, % matches zero or more characters and _ matches exactly one"
+" character in the alias."
+msgstr ""
+"När alternativet är aktiverat matchar % noll eller flera tecken och _ "
+"matchar exakt ett tecken i aliaset."
+
+#: mailu/ui/templates/alias/create.html:19
+msgid ""
+"For example, sales% matches sales and sales-team. Use % alone for a "
+"catch-all alias."
+msgstr ""
+"Till exempel matchar sales% både sales och sales-team. Använd enbart % "
+"för ett catch-all-alias."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Search managed addresses or enter an external email"
+msgstr "Sök bland hanterade adresser eller ange en extern e-postadress"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "No matching addresses"
+msgstr "Inga matchande adresser"
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "Could not load addresses. Try searching again."
+msgstr "Kunde inte läsa in adresser. Försök söka igen."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "More than 50 addresses. Keep typing to narrow the search."
+msgstr "Fler än 50 adresser. Fortsätt skriva för att begränsa sökningen."
+
+#: mailu/ui/templates/alias/create.html:21
+msgid "_COUNT_ destinations selected"
+msgstr "Valda måladresser: _COUNT_"
 
 #: mailu/ui/templates/alias/edit.html:4
 msgid "Edit alias"
@@ -450,33 +1727,24 @@ msgstr "Redigera alias"
 
 #: mailu/ui/templates/alias/list.html:4
 msgid "Alias list"
-msgstr "Alias-lista"
+msgstr "Aliaslista"
 
 #: mailu/ui/templates/alias/list.html:12
 msgid "Add alias"
-msgstr "Skapa alias"
-
-#: mailu/ui/templates/alias/list.html:23
-#: mailu/ui/templates/alternative/list.html:21
-#: mailu/ui/templates/domain/list.html:23 mailu/ui/templates/fetch/list.html:25
-#: mailu/ui/templates/relay/list.html:21 mailu/ui/templates/token/list.html:22
-#: mailu/ui/templates/user/list.html:25
-msgid "Created"
-msgstr "Skapad"
+msgstr "Lägg till alias"
 
 #: mailu/ui/templates/alias/list.html:24
 #: mailu/ui/templates/alternative/list.html:22
-#: mailu/ui/templates/domain/list.html:24 mailu/ui/templates/fetch/list.html:26
-#: mailu/ui/templates/relay/list.html:22 mailu/ui/templates/token/list.html:23
-#: mailu/ui/templates/user/list.html:26
+#: mailu/ui/templates/domain/details.html:25
+#: mailu/ui/templates/domain/list.html:27 mailu/ui/templates/fetch/list.html:28
+#: mailu/ui/templates/relay/list.html:22 mailu/ui/templates/token/list.html:29
+#: mailu/ui/templates/user/list.html:27
 msgid "Last edit"
 msgstr "Senast redigerad"
 
-#: mailu/ui/templates/alias/list.html:31 mailu/ui/templates/domain/list.html:33
-#: mailu/ui/templates/fetch/list.html:33 mailu/ui/templates/relay/list.html:29
-#: mailu/ui/templates/user/list.html:33
-msgid "Edit"
-msgstr "Redigera"
+#: mailu/ui/templates/alias/list.html:29
+msgid "Anonymous Alias"
+msgstr "Anonymt alias"
 
 #: mailu/ui/templates/alternative/create.html:4
 msgid "Create alternative domain"
@@ -499,45 +1767,155 @@ msgstr "Namn"
 msgid "New domain"
 msgstr "Ny domän"
 
+#: mailu/ui/templates/domain/create.html:25
+#, python-format
+msgid ""
+"Current mailbox usage: %(usage)s. The domain limit is checked when "
+"incoming SMTP recipients are accepted and may be exceeded by concurrent "
+"deliveries."
+msgstr ""
+"Aktuell användning i e-postlådor: %(usage)s. Domängränsen kontrolleras "
+"när inkommande SMTP-mottagare accepteras och kan överskridas vid "
+"samtidiga leveranser."
+
+#: mailu/ui/templates/domain/create.html:31
+msgid "Passkey policy"
+msgstr "Passkey-policy"
+
+#: mailu/ui/templates/domain/create.html:32
+msgid "These settings apply to passkeys for users in this domain."
+msgstr ""
+"De här inställningarna gäller för passkeys hos användare i den här "
+"domänen."
+
+#: mailu/ui/templates/domain/create.html:37
+msgid ""
+"Users without a passkey must enroll one after signing in. New users will "
+"also be required to enroll."
+msgstr ""
+"Användare utan passkey måste registrera en efter inloggning. Nya "
+"användare kommer också att behöva registrera en."
+
+#: mailu/ui/templates/domain/create.html:42
+msgid ""
+"When disabled, the AAGUID list does not restrict passkey enrollment or "
+"sign-in."
+msgstr ""
+"När detta är inaktiverat begränsar inte AAGUID-listan registrering eller "
+"inloggning med passkey."
+
+#: mailu/ui/templates/domain/create.html:84
+msgid ""
+"User presence is always required by WebAuthn. Signature-counter "
+"enforcement rejects authenticators that do not provide a strictly "
+"increasing counter. Attestation requests a statement from the "
+"authenticator; it does not by itself establish manufacturer trust."
+msgstr ""
+"Användarnärvaro krävs alltid enligt WebAuthn. Krav på signaturräknare "
+"avvisar autentiserare som inte tillhandahåller en strikt ökande räknare. "
+"Attestering begär en försäkran från autentiseraren; det fastställer inte "
+"i sig tillit till tillverkaren."
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save domain settings"
+msgstr "Spara domäninställningar"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Save passkey policy"
+msgstr "Spara passkey-policy"
+
+#: mailu/ui/templates/domain/create.html:103
+msgid "Create domain"
+msgstr "Skapa domän"
+
 #: mailu/ui/templates/domain/details.html:4
 msgid "Domain details"
 msgstr "Domändetaljer"
 
-#: mailu/ui/templates/domain/details.html:15
-msgid "Regenerate keys"
-msgstr "Generera nycklar"
+#: mailu/ui/templates/domain/details.html:13
+msgid "Download zonefile"
+msgstr "Ladda ner zonfil"
 
-#: mailu/ui/templates/domain/details.html:17
-msgid "Generate keys"
-msgstr ""
-
-#: mailu/ui/templates/domain/details.html:30
+#: mailu/ui/templates/domain/details.html:27
+#: mailu/ui/templates/domain/details.html:120
 msgid "DNS MX entry"
-msgstr "DNS MX post"
+msgstr "DNS-post för MX"
 
-#: mailu/ui/templates/domain/details.html:34
+#: mailu/ui/templates/domain/details.html:31
+#: mailu/ui/templates/domain/details.html:124
 msgid "DNS SPF entries"
-msgstr "DNS SPF post"
+msgstr "DNS-poster för SPF"
 
-#: mailu/ui/templates/domain/details.html:40
-msgid "DKIM public key"
-msgstr "Publik DKIM-nyckel"
-
-#: mailu/ui/templates/domain/details.html:44
+#: mailu/ui/templates/domain/details.html:37
+#: mailu/ui/templates/domain/details.html:130
 msgid "DNS DKIM entry"
-msgstr "DNS DKIM post"
+msgstr "DNS-post för DKIM"
 
-#: mailu/ui/templates/domain/details.html:48
+#: mailu/ui/templates/domain/details.html:41
+#: mailu/ui/templates/domain/details.html:134
 msgid "DNS DMARC entry"
-msgstr "DNS DMARC post"
+msgstr "DNS-post för DMARC"
 
-#: mailu/ui/templates/domain/details.html:58
+#: mailu/ui/templates/domain/details.html:52
 msgid "DNS TLSA entry"
-msgstr ""
+msgstr "DNS-post för TLSA"
 
-#: mailu/ui/templates/domain/details.html:63
+#: mailu/ui/templates/domain/details.html:57
 msgid "DNS client auto-configuration entries"
-msgstr ""
+msgstr "DNS-poster för automatisk klientkonfiguration"
+
+#: mailu/ui/templates/domain/details.html:65
+#: mailu/ui/templates/domain/list.html:25
+msgid "Anonymous Email Service"
+msgstr "Anonym e-posttjänst"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "enabled"
+msgstr "aktiverad"
+
+#: mailu/ui/templates/domain/details.html:66
+msgid "disabled"
+msgstr "inaktiverad"
+
+#: mailu/ui/templates/domain/details.html:73
+msgid "DKIM keys"
+msgstr "DKIM-nycklar"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:86
+msgid "Signing"
+msgstr "Signerar"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:88
+msgid "Retired"
+msgstr "Avvecklad"
+
+#: mailu/ui/templates/domain/details.html:75
+#: mailu/ui/templates/domain/details.html:84
+msgid "Staged"
+msgstr "Förberedd"
+
+#: mailu/ui/templates/domain/details.html:81
+#: mailu/ui/templates/domain/details.html:82
+msgid "DKIM status"
+msgstr "DKIM-status"
+
+#: mailu/ui/templates/domain/details.html:101
+msgid "DKIM key management"
+msgstr "Hantering av DKIM-nycklar"
+
+#: mailu/ui/templates/domain/details.html:103
+msgid "Stage DKIM RSA key"
+msgstr "Förbered DKIM-nyckel (RSA)"
+
+#: mailu/ui/templates/domain/details.html:104
+msgid "Stage DKIM Ed25519 key"
+msgstr "Förbered DKIM-nyckel (Ed25519)"
+
+#: mailu/ui/templates/domain/details.html:116
+msgid "Alternative Domain name"
+msgstr "Alternativt domännamn"
 
 #: mailu/ui/templates/domain/edit.html:4
 msgid "Edit domain"
@@ -549,43 +1927,61 @@ msgstr "Domänlista"
 
 #: mailu/ui/templates/domain/list.html:18
 msgid "Manage"
-msgstr "Managera"
+msgstr "Hantera"
 
 #: mailu/ui/templates/domain/list.html:20
 msgid "Mailbox count"
-msgstr "Antal mailboxar"
+msgstr "Antal e-postlådor"
 
 #: mailu/ui/templates/domain/list.html:21
 msgid "Alias count"
 msgstr "Antal alias"
 
-#: mailu/ui/templates/domain/list.html:31
+#: mailu/ui/templates/domain/list.html:34
 msgid "Details"
 msgstr "Detaljer"
 
-#: mailu/ui/templates/domain/list.html:38
+#: mailu/ui/templates/domain/list.html:41
 msgid "Users"
 msgstr "Användare"
 
-#: mailu/ui/templates/domain/list.html:39
+#: mailu/ui/templates/domain/list.html:42
 msgid "Aliases"
 msgstr "Alias"
 
-#: mailu/ui/templates/domain/list.html:40
+#: mailu/ui/templates/domain/list.html:43
 msgid "Managers"
-msgstr "Managers"
+msgstr "Domänansvariga"
 
-#: mailu/ui/templates/domain/list.html:42
+#: mailu/ui/templates/domain/list.html:44
+msgid "Anonalias Access"
+msgstr "Åtkomst till anonyma alias"
+
+#: mailu/ui/templates/domain/list.html:46
 msgid "Alternatives"
 msgstr "Alternativ"
 
-#: mailu/ui/templates/domain/signup.html:13
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "yes"
+msgstr "ja"
+
+#: mailu/ui/templates/domain/list.html:54
+#: mailu/ui/templates/domain/list.html:55 mailu/ui/templates/fetch/list.html:40
+#: mailu/ui/templates/fetch/list.html:41
+msgid "no"
+msgstr "nej"
+
+#: mailu/ui/templates/domain/signup.html:12
 msgid ""
 "In order to register a new domain, you must first setup the\n"
 "    domain zone so that the domain <code>MX</code> points to this server"
 msgstr ""
+"För att registrera en ny domän måste du först konfigurera domänzonen så "
+"att domänens <code>MX</code>-post pekar på den här servern"
 
-#: mailu/ui/templates/domain/signup.html:18
+#: mailu/ui/templates/domain/signup.html:17
 msgid ""
 "If you do not know how to setup an <code>MX</code> record for your DNS "
 "zone,\n"
@@ -595,6 +1991,10 @@ msgid ""
 "cache\n"
 "    expires."
 msgstr ""
+"Om du inte vet hur du konfigurerar en <code>MX</code>-post för din DNS-"
+"zon kan du kontakta din DNS-leverantör eller administratör. Vänta också "
+"några minuter efter att <code>MX</code>-posten har konfigurerats så att "
+"den lokala servercachen hinner löpa ut."
 
 #: mailu/ui/templates/fetch/create.html:4
 msgid "Add a fetched account"
@@ -602,7 +2002,7 @@ msgstr "Lägg till hämtat konto"
 
 #: mailu/ui/templates/fetch/edit.html:4
 msgid "Update a fetched account"
-msgstr "Uppdatera ett hämtat konto"
+msgstr "Uppdatera hämtat konto"
 
 #: mailu/ui/templates/fetch/list.html:12
 msgid "Add an account"
@@ -614,71 +2014,306 @@ msgstr "Slutpunkt"
 
 #: mailu/ui/templates/fetch/list.html:22
 msgid "Keep emails"
-msgstr "Behåll e-posten"
+msgstr "Behåll e-post"
 
 #: mailu/ui/templates/fetch/list.html:23
-msgid "Last check"
-msgstr "Senaste koll"
+msgid "Rescan emails"
+msgstr "Skanna e-post på nytt"
 
 #: mailu/ui/templates/fetch/list.html:24
-msgid "Status"
+msgid "Folders"
+msgstr "Mappar"
+
+#: mailu/ui/templates/fetch/list.html:25
+msgid "Last check"
+msgstr "Senaste kontroll"
+
+#: mailu/ui/templates/manager/access_create.html:4
+msgid "Grant Anonymous Email Access"
+msgstr "Bevilja åtkomst till anonym e-post"
+
+#: mailu/ui/templates/manager/access_create.html:12
+msgid "Back to list"
+msgstr "Tillbaka till listan"
+
+#: mailu/ui/templates/manager/access_create.html:21
+msgid ""
+"Search for accounts by email or display name. Select several accounts to "
+"grant access together."
 msgstr ""
+"Sök efter konton med e-postadress eller visningsnamn. Välj flera konton "
+"för att bevilja åtkomst samtidigt."
 
-#: mailu/ui/templates/fetch/list.html:38
-msgid "yes"
-msgstr "ja"
+#: mailu/ui/templates/manager/access_list.html:4
+msgid "Anonymous Email Access"
+msgstr "Åtkomst till anonym e-post"
 
-#: mailu/ui/templates/fetch/list.html:38
-msgid "no"
-msgstr "nej"
+#: mailu/ui/templates/manager/access_list.html:20
+msgid "User"
+msgstr "Användare"
 
 #: mailu/ui/templates/manager/create.html:4
 msgid "Add a manager"
-msgstr "Lägg till en manager"
+msgstr "Lägg till en domänansvarig"
 
 #: mailu/ui/templates/manager/list.html:4
 msgid "Manager list"
-msgstr "Managerlista"
+msgstr "Lista över domänansvariga"
 
 #: mailu/ui/templates/manager/list.html:12
 msgid "Add manager"
-msgstr "Skapa manager"
+msgstr "Lägg till domänansvarig"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:3
+msgid "Flush all held messages"
+msgstr "Töm alla kvarhållna meddelanden"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:5
+msgid "Delete held message"
+msgstr "Ta bort kvarhållet meddelande"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:11
+#, python-format
+msgid ""
+"Permanently delete all %(count)s held messages visible to you and their "
+"metadata?"
+msgstr ""
+"Vill du ta bort alla kvarhållna meddelanden som är synliga för dig "
+"(%(count)s st) och deras metadata permanent?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:13
+msgid "Permanently delete this saved message and its metadata?"
+msgstr "Vill du ta bort det här sparade meddelandet och dess metadata permanent?"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:14
+#: mailu/ui/templates/quarantine/list.html:24
+#: mailu/ui/templates/quarantine/release.html:9
+msgid "(no subject)"
+msgstr "(inget ämne)"
+
+#: mailu/ui/templates/quarantine/confirm_delete.html:18
+#: mailu/ui/templates/quarantine/detail.html:34
+msgid "Delete permanently"
+msgstr "Ta bort permanent"
+
+#: mailu/ui/templates/quarantine/detail.html:2
+msgid "Quarantined message"
+msgstr "Meddelande i karantän"
+
+#: mailu/ui/templates/quarantine/detail.html:6
+#: mailu/ui/templates/quarantine/list.html:12
+msgid "Received"
+msgstr "Mottaget"
+
+#: mailu/ui/templates/quarantine/detail.html:8
+#: mailu/ui/templates/quarantine/list.html:15
+msgid "Recipients"
+msgstr "Mottagare"
+
+#: mailu/ui/templates/quarantine/detail.html:9
+#: mailu/ui/templates/quarantine/list.html:16
+msgid "Score"
+msgstr "Poäng"
+
+#: mailu/ui/templates/quarantine/detail.html:10
+#: mailu/ui/templates/quarantine/list.html:17
+msgid "Size"
+msgstr "Storlek"
+
+#: mailu/ui/templates/quarantine/detail.html:13
+msgid "Spam symbols"
+msgstr "Skräppostsymboler"
+
+#: mailu/ui/templates/quarantine/detail.html:23
+msgid "Additional scan data"
+msgstr "Ytterligare skanningsdata"
+
+#: mailu/ui/templates/quarantine/detail.html:31
+msgid "Message preview"
+msgstr "Förhandsgranskning av meddelande"
+
+#: mailu/ui/templates/quarantine/detail.html:33
+#: mailu/ui/templates/quarantine/list.html:39
+msgid "Release"
+msgstr "Frisläpp"
+
+#: mailu/ui/templates/quarantine/detail.html:35
+msgid "Back"
+msgstr "Tillbaka"
+
+#: mailu/ui/templates/quarantine/list.html:3
+msgid ""
+"Review rejected and greylisted messages, then release or remove their "
+"saved copies."
+msgstr ""
+"Granska avvisade och grålistade meddelanden och välj sedan att frisläppa "
+"eller ta bort deras sparade kopior."
+
+#: mailu/ui/templates/quarantine/list.html:6
+msgid "Flush all"
+msgstr "Töm alla"
+
+#: mailu/ui/templates/quarantine/list.html:13
+msgid "Subject"
+msgstr "Ämne"
+
+#: mailu/ui/templates/quarantine/list.html:14
+msgid "Sender"
+msgstr "Avsändare"
+
+#: mailu/ui/templates/quarantine/list.html:32
+msgid "Release now"
+msgstr "Frisläpp nu"
+
+#: mailu/ui/templates/quarantine/list.html:34
+msgid "Greylisted · awaiting retry"
+msgstr "Grålistat · väntar på nytt försök"
+
+#: mailu/ui/templates/quarantine/list.html:36
+msgid "Delete copy"
+msgstr "Ta bort kopia"
+
+#: mailu/ui/templates/quarantine/list.html:38
+msgid "View"
+msgstr "Visa"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release greylisted message"
+msgstr "Frisläpp grålistat meddelande"
+
+#: mailu/ui/templates/quarantine/release.html:2
+msgid "Release quarantined message"
+msgstr "Frisläpp meddelande i karantän"
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Re-inject this saved message through Mailu to the selected recipients "
+"now, without waiting for the sender to retry."
+msgstr ""
+"Leverera det här sparade meddelandet genom Mailu till de valda mottagarna"
+" nu, utan att vänta på att avsändaren försöker igen."
+
+#: mailu/ui/templates/quarantine/release.html:5
+msgid ""
+"Choose which recipients should receive this quarantined message. Mailu "
+"will apply its normal delivery routing."
+msgstr ""
+"Välj vilka mottagare som ska få det här meddelandet från karantän. Mailu "
+"tillämpar sin normala leveransdirigering."
+
+#: mailu/ui/templates/quarantine/release.html:17
+msgid "Release selected"
+msgstr "Frisläpp valda"
 
 #: mailu/ui/templates/relay/create.html:4
 msgid "New relay domain"
-msgstr "Ny relä-domän"
+msgstr "Ny relädomän"
 
 #: mailu/ui/templates/relay/edit.html:4
 msgid "Edit relayed domain"
-msgstr "Redigera reläade domäner"
+msgstr "Redigera relädomän"
 
 #: mailu/ui/templates/relay/list.html:4
 msgid "Relayed domain list"
-msgstr "Reläade domäner"
+msgstr "Lista över relädomäner"
 
 #: mailu/ui/templates/relay/list.html:9
 msgid "New relayed domain"
-msgstr "Ny reläad domän"
+msgstr "Ny relädomän"
 
-#: mailu/ui/templates/token/create.html:4
-msgid "Create an authentication token"
-msgstr "Skapa en autentiseringstoken"
+#: mailu/ui/templates/token/create.html:13
+msgid ""
+"Create one token per email app or device. Copy the token below before "
+"saving: it cannot be displayed again. Save it in your app's password "
+"field for both incoming and outgoing mail, then let the app remember it."
+msgstr ""
+"Skapa en token per e-postapp eller enhet. Kopiera token nedan innan du "
+"sparar: den kan inte visas igen. Spara den i appens lösenordsfält för "
+"både inkommande och utgående e-post och låt sedan appen komma ihåg den."
 
 #: mailu/ui/templates/token/list.html:12
 msgid "New token"
 msgstr "Ny token"
 
+#: mailu/ui/templates/token/list.html:17
+msgid ""
+"Authentication tokens are designed to be set once and forgotten in your "
+"email app (MUA). Create one per app or device, paste it into the app's "
+"incoming and outgoing mail password fields, and save it there. The app "
+"will reuse it automatically; you do not need to enter it each time."
+msgstr ""
+"Autentiseringstokens är avsedda att anges en gång i din e-postapp (MUA). "
+"Skapa en per app eller enhet, klistra in den i lösenordsfälten för "
+"inkommande och utgående e-post i appen och spara den där. Appen "
+"återanvänder den automatiskt; du behöver inte ange den varje gång."
+
+#: mailu/ui/templates/token/list.html:18
+msgid ""
+"Give each token a recognizable app or device name. Delete its token when "
+"you stop using that app or device, or if the token is exposed. Saved "
+"tokens cannot be displayed again."
+msgstr ""
+"Ge varje token ett tydligt app- eller enhetsnamn. Ta bort den när du "
+"slutar använda appen eller enheten, eller om token har röjts. Sparade "
+"tokens kan inte visas igen."
+
+#: mailu/ui/templates/token/list.html:19
+msgid "Manage mail apps signed in with OAuth"
+msgstr "Hantera e-postappar inloggade med OAuth"
+
+#: mailu/ui/templates/token/list.html:25
+msgid "ID"
+msgstr "ID"
+
 #: mailu/ui/templates/user/create.html:4
 msgid "New user"
 msgstr "Ny användare"
 
-#: mailu/ui/templates/user/create.html:15
+#: mailu/ui/templates/user/create.html:17
 msgid "General"
 msgstr "Allmänt"
 
-#: mailu/ui/templates/user/create.html:23
+#: mailu/ui/templates/user/create.html:20
+msgid ""
+"A one-time account setup link will be generated after the account is "
+"created. The user can use it to choose a password or set up a passkey."
+msgstr ""
+"En engångslänk för kontokonfiguration genereras när kontot har skapats. "
+"Användaren kan använda den för att välja lösenord eller konfigurera en "
+"passkey."
+
+#: mailu/ui/templates/user/create.html:34
+msgid "Account setup and recovery"
+msgstr "Kontokonfiguration och återställning"
+
+#: mailu/ui/templates/user/create.html:37
+msgid "One-time account setup or recovery link, valid until"
+msgstr "Engångslänk för kontokonfiguration eller återställning, giltig till"
+
+#: mailu/ui/templates/user/create.html:38
+msgid "One-time account setup or recovery link"
+msgstr "Engångslänk för kontokonfiguration eller återställning"
+
+#: mailu/ui/templates/user/create.html:41
+msgid "Copy to clipboard"
+msgstr "Kopiera till urklipp"
+
+#: mailu/ui/templates/user/create.html:45
+msgid "Generate one-time setup or recovery link"
+msgstr "Generera engångslänk för konfiguration eller återställning"
+
+#: mailu/ui/templates/user/create.html:46
+msgid ""
+"The link expires after the configured lifetime and can be used once to "
+"set a password or add a passkey to this account."
+msgstr ""
+"Länken löper ut efter den konfigurerade giltighetstiden och kan användas "
+"en gång för att ange ett lösenord eller lägga till en passkey på det här "
+"kontot."
+
+#: mailu/ui/templates/user/create.html:50
 msgid "Features and quotas"
-msgstr "Funktioner och quota"
+msgstr "Funktioner och kvoter"
 
 #: mailu/ui/templates/user/edit.html:4
 msgid "Edit user"
@@ -696,86 +2331,416 @@ msgstr "Lägg till användare"
 msgid "User settings"
 msgstr "Användarinställningar"
 
-#: mailu/ui/templates/user/list.html:22
+#: mailu/ui/templates/user/list.html:22 mailu/ui/templates/user/passkeys.html:3
+msgid "Passkeys"
+msgstr "Passkeys"
+
+#: mailu/ui/templates/user/list.html:23
 msgid "Features"
 msgstr "Funktioner"
 
-#: mailu/ui/templates/user/password.html:4
+#: mailu/ui/templates/user/list.html:39
+msgid "OAuth sessions"
+msgstr "OAuth-sessioner"
+
+#: mailu/ui/templates/user/passkey_create.html:3
+msgid "Add a passkey"
+msgstr "Lägg till en passkey"
+
+#: mailu/ui/templates/user/passkey_create.html:7
+msgid "Back to passkeys"
+msgstr "Tillbaka till passkeys"
+
+#: mailu/ui/templates/user/passkey_create.html:17
+msgid "Choose a name to identify this device in your passkey list."
+msgstr "Välj ett namn för att identifiera den här enheten i din passkey-lista."
+
+#: mailu/ui/templates/user/passkey_create.html:20
+msgid "New passkey name (required)"
+msgstr "Namn på ny passkey (obligatoriskt)"
+
+#: mailu/ui/templates/user/passkey_create.html:25
+msgid "For example, your phone or laptop."
+msgstr "Till exempel din telefon eller bärbara dator."
+
+#: mailu/ui/templates/user/passkey_create.html:27
+msgid "Add passkey"
+msgstr "Lägg till passkey"
+
+#: mailu/ui/templates/user/passkeys.html:14
+msgid ""
+"Your administrator requires a passkey before you can continue. Add one "
+"now to finish signing in."
+msgstr ""
+"Din administratör kräver en passkey innan du kan fortsätta. Lägg till en "
+"nu för att slutföra inloggningen."
+
+#: mailu/ui/templates/user/passkeys.html:17
+msgid ""
+"Details reflect the latest WebAuthn registration or sign-in. Older "
+"passkeys may not have all details recorded."
+msgstr ""
+"Uppgifterna återspeglar den senaste WebAuthn-registreringen eller "
+"inloggningen. Äldre passkeys har kanske inte alla uppgifter registrerade."
+
+#: mailu/ui/templates/user/passkeys.html:22
+#: mailu/ui/templates/user/passkeys.html:42
+#: mailu/ui/templates/user/signup.html:29
+msgid "Passkey"
+msgstr "Passkey"
+
+#: mailu/ui/templates/user/passkeys.html:24
+msgid "Last used"
+msgstr "Senast använd"
+
+#: mailu/ui/templates/user/passkeys.html:25
+msgid "User present"
+msgstr "Användare närvarande"
+
+#: mailu/ui/templates/user/passkeys.html:26
+msgid "User verified"
+msgstr "Användare verifierad"
+
+#: mailu/ui/templates/user/passkeys.html:27
+msgid "Device type"
+msgstr "Enhetstyp"
+
+#: mailu/ui/templates/user/passkeys.html:28
+msgid "Backup eligible"
+msgstr "Kan säkerhetskopieras"
+
+#: mailu/ui/templates/user/passkeys.html:29
+msgid "Backed up"
+msgstr "Säkerhetskopierad"
+
+#: mailu/ui/templates/user/passkeys.html:30
+msgid "Device-bound"
+msgstr "Enhetsbunden"
+
+#: mailu/ui/templates/user/passkeys.html:31
+msgid "Attestation"
+msgstr "Attestering"
+
+#: mailu/ui/templates/user/passkeys.html:32
+msgid "Signature counter"
+msgstr "Signaturräknare"
+
+#: mailu/ui/templates/user/passkeys.html:33
+msgid "Authenticator ID (AAGUID)"
+msgstr "Autentiserar-ID (AAGUID)"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:47
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+#: mailu/ui/templates/user/passkeys.html:51
+msgid "Unknown"
+msgstr "Okänd"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "Yes"
+msgstr "Ja"
+
+#: mailu/ui/templates/user/passkeys.html:45
+#: mailu/ui/templates/user/passkeys.html:46
+#: mailu/ui/templates/user/passkeys.html:48
+#: mailu/ui/templates/user/passkeys.html:49
+#: mailu/ui/templates/user/passkeys.html:50
+msgid "No"
+msgstr "Nej"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Single-device"
+msgstr "Enskild enhet"
+
+#: mailu/ui/templates/user/passkeys.html:47
+msgid "Multi-device"
+msgstr "Flera enheter"
+
+#: mailu/ui/templates/user/passkeys.html:56
+msgid "No passkeys registered"
+msgstr "Inga passkeys registrerade"
+
+#: mailu/ui/templates/user/password.html:5
 msgid "Password update"
 msgstr "Uppdatera lösenord"
 
-#: mailu/ui/templates/user/reply.html:4
+#: mailu/ui/templates/user/reply.html:2 mailu/ui/templates/user/reply.html:37
 msgid "Automatic reply"
 msgstr "Automatiskt svar"
 
-#: mailu/ui/templates/user/settings.html:27
+#: mailu/ui/templates/user/reply.html:3
+msgid "Saved status:"
+msgstr "Sparad status:"
+
+#: mailu/ui/templates/user/reply.html:10
+msgid ""
+"Turn on automatic reply to edit your message and choose when it is sent. "
+"Turning it off keeps your saved settings."
+msgstr ""
+"Aktivera automatiskt svar för att redigera ditt meddelande och välja när "
+"det skickas. Om du stänger av det behålls dina sparade inställningar."
+
+#: mailu/ui/templates/user/reply.html:19
+msgid ""
+"Drag across the calendar to select your time away, or enter the dates "
+"below. On touch screens, press and hold to select."
+msgstr ""
+"Dra över kalendern för att markera din frånvaroperiod, eller ange datumen"
+" nedan. På pekskärmar håller du nedtryckt för att markera."
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Away"
+msgstr "Frånvarande"
+
+#: mailu/ui/templates/user/reply.html:20
+msgid "Today"
+msgstr "I dag"
+
+#: mailu/ui/templates/user/reply.html:22
+msgid "Replies are sent on every selected day, including the last day."
+msgstr "Svar skickas under varje vald dag, inklusive den sista dagen."
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Dates follow the mail server timezone:"
+msgstr "Datum följer e-postserverns tidszon:"
+
+#: mailu/ui/templates/user/reply.html:23
+msgid "Replies stop at the end of the last day away."
+msgstr "Svar upphör vid slutet av den sista frånvarodagen."
+
+#: mailu/ui/templates/user/reply.html:29
+msgid "Your automatic reply"
+msgstr "Ditt automatiska svar"
+
+#: mailu/ui/templates/user/reply.html:32
+msgid "Leave the subject empty to reply using the original message subject."
+msgstr "Lämna ämnesraden tom för att svara med det ursprungliga meddelandets ämne."
+
+#: mailu/ui/templates/user/reply.html:41
+msgid "Could not load the preview. Try again."
+msgstr "Kunde inte läsa in förhandsgranskningen. Försök igen."
+
+#: mailu/ui/templates/user/settings.html:14
+msgid ""
+"No authentication tokens are configured for this account. Create a token "
+"to connect your email app, and save it in the app's password fields for "
+"incoming and outgoing mail."
+msgstr ""
+"Inga autentiseringstokens är konfigurerade för det här kontot. Skapa en "
+"token för att ansluta din e-postapp och spara den i appens lösenordsfält "
+"för inkommande och utgående e-post."
+
+#: mailu/ui/templates/user/settings.html:49
 msgid "Auto-forward"
-msgstr "Auto-forward"
+msgstr "Automatisk vidarebefordran"
+
+#: mailu/ui/templates/user/settings.html:59
+msgid "Advanced: OpenPGP"
+msgstr "Avancerat: OpenPGP"
+
+#: mailu/ui/templates/user/settings.html:60
+msgid ""
+"Upload your ASCII-armored public key to publish it through Web Key "
+"Directory (WKD). The key must include a user ID matching this email "
+"address. Active aliases currently routed to your mailbox are also "
+"published when the key includes a matching user ID for the alias."
+msgstr ""
+"Ladda upp din publika nyckel i ASCII-format för att publicera den via Web"
+" Key Directory (WKD). Nyckeln måste innehålla ett användar-ID som matchar"
+" den här e-postadressen. Aktiva alias som dirigeras till din e-postlåda "
+"publiceras också när nyckeln innehåller ett matchande användar-ID för "
+"aliaset."
+
+#: mailu/ui/templates/user/signup.html:25
+msgid "This server requires passkeys. Create your account with a passkey."
+msgstr "Den här servern kräver passkeys. Skapa ditt konto med en passkey."
+
+#: mailu/ui/templates/user/signup.html:26
+#: mailu/ui/templates/user/signup.html:34
+msgid "Sign up with a passkey"
+msgstr "Registrera dig med passkey"
+
+#: mailu/ui/templates/user/signup.html:28
+msgid "Signup method"
+msgstr "Registreringsmetod"
+
+#: mailu/ui/templates/user/signup.html:33
+msgid ""
+"Create your account with a passkey. You can use it to sign in without a "
+"password."
+msgstr ""
+"Skapa ditt konto med en passkey. Du kan använda den för att logga in utan"
+" lösenord."
+
+#: mailu/ui/templates/user/signup.html:37
+msgid "Create your account with a password."
+msgstr "Skapa ditt konto med ett lösenord."
+
+#: mailu/ui/templates/user/signup.html:39
+msgid "Sign up with a password"
+msgstr "Registrera dig med lösenord"
 
 #: mailu/ui/templates/user/signup_domain.html:8
 msgid "pick a domain for the new account"
-msgstr ""
+msgstr "Välj en domän för det nya kontot"
 
-#: mailu/ui/templates/user/signup_domain.html:14
-msgid "Domain"
-msgstr ""
-
-#: mailu/ui/templates/user/signup_domain.html:15
+#: mailu/ui/templates/user/signup_domain.html:16
 msgid "Available slots"
+msgstr "Tillgängliga platser"
+
+#: mailu/ui/views/admins.py:27
+#, python-format
+msgid "Added %(count)s global administrators."
+msgstr "Antal tillagda globala administratörer: %(count)s."
+
+#: mailu/ui/views/base.py:41
+msgid "This preview expired or was already sent. Preview your message again."
 msgstr ""
+"Den här förhandsgranskningen har löpt ut eller redan skickats. "
+"Förhandsgranska meddelandet igen."
 
-#~ msgid "Spam filter threshold"
-#~ msgstr "Spamfilter gräns"
+#: mailu/ui/views/base.py:48
+#, python-format
+msgid "%(sent)s delivered; %(failed)s failed."
+msgstr "Levererat: %(sent)s; misslyckades: %(failed)s."
 
-#~ msgid "Your account"
-#~ msgstr "Ditt konto"
+#: mailu/ui/views/base.py:63
+#, python-format
+msgid "Test email sent to %(email)s."
+msgstr "Testmejl skickat till %(email)s."
 
-#~ msgid "to access the administration tools"
-#~ msgstr "att komma åt administrationsverktygen"
+#: mailu/ui/views/base.py:65
+msgid "The test email could not be delivered. Your draft is unchanged."
+msgstr "Testmejlet kunde inte levereras. Ditt utkast har inte ändrats."
 
-#~ msgid "Services status"
-#~ msgstr ""
+#: mailu/ui/views/base.py:69
+msgid ""
+"This retry expired. Start a new announcement to choose all recipients "
+"again."
+msgstr ""
+"Tiden för det nya försöket har löpt ut. Skapa ett nytt tillkännagivande "
+"för att välja alla mottagare igen."
 
-#~ msgid "Service"
-#~ msgstr ""
+#: mailu/ui/views/domains.py:156
+#, python-format
+msgid "generate a DKIM key for %(domain)s"
+msgstr "generera en DKIM-nyckel för %(domain)s"
 
-#~ msgid "PID"
-#~ msgstr ""
+#: mailu/ui/views/domains.py:190
+#, python-format
+msgid "delete DKIM key hash %(selector)s"
+msgstr "ta bort DKIM-nyckelhash %(selector)s"
 
-#~ msgid "Image"
-#~ msgstr ""
+#: mailu/ui/views/domains.py:193
+#, python-format
+msgid "enable DKIM signing for DKIM key hash %(selector)s"
+msgstr "aktivera DKIM-signering för DKIM-nyckelhash %(selector)s"
 
-#~ msgid "Started"
-#~ msgstr ""
+#: mailu/ui/views/domains.py:194
+#, python-format
+msgid "retire DKIM key hash %(selector)s"
+msgstr "avveckla DKIM-nyckelhash %(selector)s"
 
-#~ msgid "Last update"
-#~ msgstr ""
+#: mailu/ui/views/managers.py:29
+#, python-format
+msgid "Added %(count)s domain managers."
+msgstr "Antal tillagda domänansvariga: %(count)s."
 
-#~ msgid "from"
-#~ msgstr "från"
+#: mailu/ui/views/managers.py:92
+msgid ""
+"Access changed while you were editing. Review the selected accounts and "
+"try again."
+msgstr ""
+"Åtkomsten ändrades medan du redigerade. Granska de valda kontona och "
+"försök igen."
 
-#~ msgid "Forward emails"
-#~ msgstr "Vidarebefordra e-post"
+#: mailu/ui/views/managers.py:94
+#, python-format
+msgid "Granted access to %(count)s accounts."
+msgstr "Antal konton som beviljades åtkomst: %(count)s."
 
-#~ msgid "General settings"
-#~ msgstr "Allmäna inställningar"
+#: mailu/ui/views/passkeys.py:212
+msgid "Passkey deleted"
+msgstr "Passkey borttagen"
 
-#: mailu/ui/templates/macros.html:105
-msgid "Search"
-msgstr "Sök:"
+#: mailu/ui/views/spam_settings.py:47
+msgid ""
+"No quarantined messages are available in your mailboxes for this period; "
+"no test email was sent."
+msgstr ""
+"Det finns inga meddelanden i karantän i dina e-postlådor för den här "
+"perioden; inget testmejl skickades."
 
-#: mailu/ui/templates/macros.html:106
-msgid "Show _MENU_ entries"
-msgstr "Visa _MENU_ rader"
+#: mailu/ui/views/spam_settings.py:55
+#, python-format
+msgid "A test summary was sent to %(email)s."
+msgstr "En testsammanfattning skickades till %(email)s."
 
-#: mailu/ui/templates/macros.html:107
-msgid "No matching records found"
-msgstr "Hittade inga matchande resultat"
+#: mailu/ui/views/spam_settings.py:58
+msgid "The test summary could not be delivered."
+msgstr "Testsammanfattningen kunde inte levereras."
 
-#: mailu/ui/templates/macros.html:108
-msgid "Previous"
-msgstr "Föregående"
+#: mailu/ui/views/spam_settings.py:64
+msgid "Spam settings saved."
+msgstr "Skräppostinställningar sparade."
 
-#: mailu/ui/templates/macros.html:109
-msgid "Next"
-msgstr "Nästa"
+#: mailu/ui/views/tokens.py:127
+#, python-format
+msgid "revoke OAuth access for %(client)s (grant #%(grant_id)s)"
+msgstr "återkalla OAuth-åtkomst för %(client)s (behörighet #%(grant_id)s)"
+
+#: mailu/ui/views/tokens.py:136
+#, python-format
+msgid ""
+"force %(client)s (grant #%(grant_id)s) to authenticate again by expiring "
+"its OAuth tokens"
+msgstr ""
+"tvinga %(client)s (behörighet #%(grant_id)s) att autentisera sig igen "
+"genom att låta dess OAuth-tokens löpa ut"
+
+#: mailu/ui/views/users.py:150
+msgid "Enter a valid OpenPGP public key for this email address."
+msgstr "Ange en giltig publik OpenPGP-nyckel för den här e-postadressen."
+
+#: mailu/ui/views/users.py:156
+msgid "Destination email address is missing"
+msgstr "Måladress saknas"
+
+#: mailu/ui/views/users.py:262
+msgid "Automatic reply is off. Your saved message and dates have been kept."
+msgstr ""
+"Automatiskt svar är avstängt. Ditt sparade meddelande och dina datum har "
+"behållits."
+
+#: mailu/ui/views/users.py:287
+#, python-format
+msgid "Auto-reply message updated for %(user)s"
+msgstr "Autosvar uppdaterat för %(user)s"
+
+#: mailu/ui/views/users.py:292
+msgid "Off"
+msgstr "Av"
+
+#: mailu/ui/views/users.py:296
+msgid "Scheduled"
+msgstr "Schemalagd"
+
+#: mailu/ui/views/users.py:298
+msgid "Ended"
+msgstr "Avslutad"
+
+#: mailu/ui/views/users.py:310
+msgid "Your session expired. Reload the page and try again."
+msgstr "Din session har löpt ut. Ladda om sidan och försök igen."
+
+#: mailu/ui/views/users.py:313
+msgid "The message is too long."
+msgstr "Meddelandet är för långt."
+

@@ -1,0 +1,3 @@
+Use Apache Tika's canonical ``/tika`` endpoint for attachment full-text indexing.
+If attachment indexing previously failed, rebuild the affected mailboxes'
+full-text indexes to make skipped attachments searchable.

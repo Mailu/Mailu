@@ -1,0 +1,14 @@
+services:
+  imap:
+    environment:
+      FULL_TEXT_SEARCH_ATTACHMENTS: "true"
+      FTS_ATTACHMENTS_ADDRESS: tika
+
+  tika:
+    image: ${MAILU_TEST_TIKA_IMAGE:?Set the Tika image for the attachment search test}
+    healthcheck:
+      test: ["CMD", "wget", "-nv", "-t1", "-O", "/dev/null", "http://127.0.0.1:9998/tika"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s

@@ -3,7 +3,7 @@ import validators
 
 from . import api, response_fields
 from .. import common
-from ... import models
+from ... import models, utils
 
 db = models.db
 
@@ -41,7 +41,11 @@ class Relays(Resource):
     @common.api_token_authorization
     def post(self):
         """ Create a new relay """
-        data = api.payload
+        data = dict(api.payload)
+        try:
+            data['name'] = utils.normalize_domain_name(data['name'])
+        except ValueError:
+            return { 'code': 400, 'message': 'Invalid domain name'}, 400
 
         if not validators.domain(data['name']):
             return { 'code': 400, 'message': f'Relayed domain {data["name"]} is not a valid domain'}, 400

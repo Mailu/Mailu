@@ -189,7 +189,16 @@ class Domains(Resource):
     @common.api_token_authorization
     def post(self):
         """ Create a new domain """
-        data = api.payload
+        data = dict(api.payload)
+        try:
+            data['name'] = utils.normalize_domain_name(data['name'])
+            if 'alternatives' in data:
+                data['alternatives'] = [
+                    utils.normalize_domain_name(name)
+                    for name in data['alternatives']
+                ]
+        except ValueError:
+            return { 'code': 400, 'message': 'Invalid domain name'}, 400
         if not validators.domain(data['name']):
             return { 'code': 400, 'message': f'Domain {data["name"]} is not a valid domain'}, 400
 
@@ -262,9 +271,16 @@ class Domain(Resource):
         domain_found = models.db.session.get(models.Domain, domain)
         if not domain_found:
             return { 'code': 404, 'message': f'Domain {domain} does not exist'}, 404
-        data = api.payload
+        data = dict(api.payload)
 
         if 'alternatives' in data:
+            try:
+                data['alternatives'] = [
+                    utils.normalize_domain_name(name)
+                    for name in data['alternatives']
+                ]
+            except ValueError:
+                return { 'code': 400, 'message': 'Invalid alternative domain name'}, 400
             #check if duplicate alternatives are supplied
             if [x for x in data['alternatives'] if data['alternatives'].count(x) >= 2]:
                 return { 'code': 409, 'message': f'Duplicate alternative domain names in request' }, 409
@@ -545,7 +561,12 @@ class Alternatives(Resource):
     @common.api_token_authorization
     def post(self):
         """ Create a new alternative (for domain) """
-        data = api.payload
+        data = dict(api.payload)
+        try:
+            data['name'] = utils.normalize_domain_name(data['name'])
+            data['domain'] = utils.normalize_domain_name(data['domain'])
+        except ValueError:
+            return { 'code': 400, 'message': 'Invalid domain name'}, 400
         if not validators.domain(data['name']):
             return { 'code': 400, 'message': f'Alternative domain {data["name"]} is not a valid domain'}, 400
         if not validators.domain(data['domain']):

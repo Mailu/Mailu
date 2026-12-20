@@ -1,0 +1,1 @@
+Canonicalize domain names before signup, duplicate checks, and domain creation through the API or admin form so trailing dots and IDNA variants cannot create duplicate domains.

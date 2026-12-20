@@ -546,6 +546,15 @@ class Relay(Base):
     smtp = db.Column(db.String(80), nullable=True)
 
 
+def domain_name_in_use(name):
+    candidates = utils.domain_name_variants(name)
+    return any(
+        db.session.get(model, candidate)
+        for model in (Domain, Alternative, Relay)
+        for candidate in candidates
+    )
+
+
 class Email(object):
     """ Abstraction for an email address (localpart and domain).
     """

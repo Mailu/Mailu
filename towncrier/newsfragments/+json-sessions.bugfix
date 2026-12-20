@@ -1,0 +1,1 @@
+Store session data as tagged JSON instead of pickle, preventing code execution from malformed session data. Existing sessions are invalidated on upgrade and users need to sign in again.

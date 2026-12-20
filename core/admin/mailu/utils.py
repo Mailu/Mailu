@@ -1,11 +1,6 @@
 """ Mailu admin app utilities
 """
 
-try:
-    import cPickle as pickle
-except ImportError:
-    import pickle
-
 import dns.resolver
 import dns.exception
 import dns.flags
@@ -41,6 +36,7 @@ import redis
 from wonderwords import RandomWord
 
 from datetime import datetime, timedelta
+from flask.json.tag import TaggedJSONSerializer
 from flask.sessions import SessionMixin, SessionInterface
 from itsdangerous.encoding import want_bytes
 from werkzeug.datastructures import Accept, CallbackDict, LanguageAccept
@@ -348,15 +344,19 @@ class MailuSession(CallbackDict, SessionMixin):
         key = want_bytes(key)
         if parsed := self.app.session_config.parse_key(key, self.app):
             try:
-                initial = pickle.loads(app.session_store.get(key))
-            except (KeyError, EOFError, pickle.UnpicklingError):
-                # either the cookie was manipulated or we did not find the
-                # session in the backend or the pickled data is invalid.
+                initial = self.app.session_config.session_serializer.loads(
+                    self.app.session_store.get(key)
+                )
+            except (KeyError, ValueError, TypeError, RecursionError):
+                # The session was not found or its JSON data is invalid.
                 # => start new session
                 pass
             else:
-                (self._uid, self._sid, self._created) = parsed
-                self._key = key
+                if isinstance(initial, dict):
+                    (self._uid, self._sid, self._created) = parsed
+                    self._key = key
+                else:
+                    initial = None
 
         if initial is None:
             # start new session
@@ -442,7 +442,7 @@ class MailuSession(CallbackDict, SessionMixin):
 
         # A concurrent revocation may have deleted this key since it was
         # loaded. Do not recreate it when this response finishes.
-        value = pickle.dumps(dict(self))
+        value = self.app.session_config.session_serializer.dumps(dict(self))
         if key == self._key:
             if not self.app.session_store.put_if_exists(
                 key, value, app.config['SESSION_TIMEOUT']
@@ -479,6 +479,8 @@ class MailuSessionConfig:
         sid_bytes = self.sid_bits//8
 
         key = want_bytes(app.secret_key)
+
+        self.session_serializer = TaggedJSONSerializer()
 
         self._hmac    = hmac.new(hmac.digest(key, b'SESSION_UID_HASH', digest='sha256'), digestmod='sha256')
         self._uid_len = uid_bytes

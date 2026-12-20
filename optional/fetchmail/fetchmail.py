@@ -179,6 +179,9 @@ def run(debug):
                 # No mail is not an error
                 if not error_message.startswith("fetchmail: No mail"):
                     print(error_message)
+            except Exception as error:
+                error_message = f"{type(error).__name__}: {error}"
+                traceback.print_exc()
             finally:
                 requests.post("http://{}:8080/internal/fetch/{}".format(os.environ['ADMIN_ADDRESS'],fetch['id']),
                     json=error_message.split('\n')[0]

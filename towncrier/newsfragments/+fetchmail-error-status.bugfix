@@ -1,0 +1,1 @@
+Record the error of each failed fetch and keep fetching the remaining accounts when one fetch raises an unexpected error

@@ -96,6 +96,9 @@ class Domains(Resource):
     def post(self):
         """ Create a new domain """
         data = api.payload
+        data['name'] = data['name'].rstrip('.')
+        if 'alternatives' in data:
+            data['alternatives'] = [name.rstrip('.') for name in data['alternatives']]
         if not validators.domain(data['name']):
             return { 'code': 400, 'message': f'Domain {data["name"]} is not a valid domain'}, 400
 

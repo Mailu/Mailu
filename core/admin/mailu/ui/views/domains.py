@@ -116,10 +116,14 @@ def domain_signup(domain_name=None):
         if msg := utils.isBadOrPwned(form):
             flask.flash(msg, "error")
             return flask.render_template('domain/signup.html', form=form)
-        conflicting_domain = models.Domain.query.get(form.name.data)
-        conflicting_alternative = models.Alternative.query.get(form.name.data)
-        conflicting_relay = models.Relay.query.get(form.name.data)
-        if conflicting_domain or conflicting_alternative or conflicting_relay:
+        form.name.data = form.name.data.rstrip('.')
+        names = (form.name.data, f'{form.name.data}.')
+        conflicting_name = any(
+            model.query.get(name)
+            for model in (models.Domain, models.Alternative, models.Relay)
+            for name in names
+        )
+        if conflicting_name:
             flask.flash('Domain %s is already used' % form.name.data, 'error')
         else:
             domain = models.Domain()

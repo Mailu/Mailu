@@ -1,0 +1,1 @@
+Fetchmail checks the IMAP/POP greeting and resolved address before polling, and pins the approved address to prevent connections back to this Mailu server.

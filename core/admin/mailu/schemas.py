@@ -1297,7 +1297,7 @@ class UserSchema(BaseSchema):
         # OAuth relationships contain runtime state and aren't part of config
         # import/export. Passkeys are included below with binary-safe fields.
         exclude = [
-            '_email', 'domain', 'localpart', 'domain_name', 'quota_bytes_used',
+            '_email', 'address_type', 'domain', 'localpart', 'domain_name', 'quota_bytes_used',
             'oauth2_authorization_codes',
         ]
         include_by_context = {('secrets',): {'oauth2_grants'}}
@@ -1329,7 +1329,7 @@ class AliasSchema(BaseSchema):
         """ Schema config """
         model = models.Alias
         load_instance = True
-        exclude = ['_email', 'domain', 'localpart', 'domain_name']
+        exclude = ['_email', 'address_type', 'domain', 'localpart', 'domain_name']
 
         primary_keys = ['email']
         exclude_by_value = {

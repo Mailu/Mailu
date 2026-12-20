@@ -66,9 +66,8 @@ class Aliases(Resource):
             elif models.User.query.filter_by(email=dest).first() is None:
                 return { 'code': 404, 'message': f'Provided destination email address {dest} does not exist'}, 404
 
-        alias_found = models.Alias.query.filter_by(email = data['email']).first()
-        if alias_found:
-          return { 'code': 409, 'message': f'Duplicate alias {data["email"]}'}, 409
+        if models.db.session.get(models.MailAddress, data['email'].lower()):
+          return { 'code': 409, 'message': f'Email address {data["email"]} is already used'}, 409
 
         alias_model = models.Alias(email=data["email"],destination=data['destination'])
         if 'comment' in data:

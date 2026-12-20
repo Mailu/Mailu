@@ -3,6 +3,9 @@
 import binascii
 import time
 import os
+import ipaddress
+import socket
+import ssl
 from pathlib import Path
 from pwd import getpwnam
 import tempfile
@@ -24,7 +27,7 @@ fetchmail -N \
 
 
 RC_LINE = """
-poll "{host}" proto {protocol}  port {port}
+poll "{host}" via "{via}" proto {protocol} port {port}
     user "{username}" password "{password}"
     is "{user_email}"
     smtphost "{smtphost}"
@@ -51,6 +54,51 @@ def escape_rc_string(arg):
     return "".join("\\x%2x" % ord(char) for char in arg)
 
 
+def reject_local_server(host, port, protocol, tls):
+    networks = [
+        ipaddress.ip_network(subnet, strict=False)
+        for subnet in (os.environ.get("SUBNET"), os.environ.get("SUBNET6"))
+        if subnet
+    ]
+    hostname = os.environ.get("HOSTNAMES", "").split(",")[0].strip().rstrip(".")
+    if not hostname:
+        raise ValueError("Unable to verify the local Mailu hostname")
+    try:
+        results = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
+    except socket.gaierror as error:
+        raise ValueError(f"Unable to verify fetch host {host}: {error}") from error
+
+    greetings = ("* OK", "* PREAUTH") if protocol == "imap" else ("+OK",)
+    errors = []
+    for result in results:
+        address = ipaddress.ip_address(result[4][0].split("%", 1)[0])
+        if address.version == 6 and address.ipv4_mapped:
+            address = address.ipv4_mapped
+        if any(
+            address.version == network.version and address in network
+            for network in networks
+        ):
+            raise ValueError(f"Refusing to fetch from the Mailu subnet: {host}")
+        try:
+            connection = socket.create_connection((str(address), port), timeout=5)
+            if tls:
+                connection = ssl.create_default_context().wrap_socket(
+                    connection, server_hostname=host)
+            with connection:
+                banner = connection.makefile("rb").readline(4096).decode(
+                    "utf8", errors="replace")
+        except (OSError, ssl.SSLError) as error:
+            errors.append(str(error))
+            continue
+        if f"Mailu {hostname}.".casefold() in banner.casefold():
+            raise ValueError(f"Refusing to fetch from this Mailu server: {host}")
+        if banner.startswith(greetings):
+            return str(address)
+        errors.append("unrecognized mail server greeting")
+    detail = errors[-1] if errors else "no address responded"
+    raise ValueError(f"Unable to verify fetch host {host}: {detail}")
+
+
 def fetchmail(fetchmailrc):
     with tempfile.NamedTemporaryFile() as handler:
         handler.write(fetchmailrc.encode("utf8"))
@@ -64,28 +112,36 @@ def run(debug):
     try:
         fetches = requests.get(f"http://{os.environ['ADMIN_ADDRESS']}:8080/internal/fetch").json()
         for fetch in fetches:
-            fetchmailrc = ""
-            options = "options antispam 501, 504, 550, 553, 554"
-            options += " ssl" if fetch["tls"] else ""
-            options += " keep" if fetch["keep"] else " fetchall"
-            folders = f"folders {",".join(f'"{imaputf7encode(item).replace('"',r"\34")}"' for item in fetch["folders"]) or '"INBOX"'}"
-            fetchmailrc += RC_LINE.format(
-                user_email=escape_rc_string(fetch["user_email"]),
-                protocol=fetch["protocol"],
-                host=escape_rc_string(fetch["host"]),
-                port=fetch["port"],
-                smtphost=f'{os.environ["HOSTNAMES"].split(",")[0]}' if fetch['scan'] and os.environ.get('PROXY_PROTOCOL_25', False) else f'{os.environ["FRONT_ADDRESS"]}' if fetch['scan'] else f'{os.environ["FRONT_ADDRESS"]}/2525',
-                username=escape_rc_string(fetch["username"]),
-                password=escape_rc_string(fetch["password"]),
-                options=options,
-                folders='' if fetch['protocol'] == 'pop3' else folders,
-                lmtp='' if fetch['scan'] else 'lmtp',
-            )
-            if debug:
-                print(fetchmailrc)
+            error_message = ""
             try:
+                via = reject_local_server(
+                    fetch["host"], fetch["port"], fetch["protocol"], fetch["tls"])
+                options = "options antispam 501, 504, 550, 553, 554"
+                options += " ssl" if fetch["tls"] else ""
+                if fetch["tls"]:
+                    options += f' sslcommonname "{escape_rc_string(fetch["host"])}"'
+                options += " keep" if fetch["keep"] else " fetchall"
+                folders = f"folders {",".join(f'"{imaputf7encode(item).replace('"',r"\34")}"' for item in fetch["folders"]) or '"INBOX"'}"
+                fetchmailrc = RC_LINE.format(
+                    user_email=escape_rc_string(fetch["user_email"]),
+                    protocol=fetch["protocol"],
+                    host=escape_rc_string(fetch["host"]),
+                    via=via,
+                    port=fetch["port"],
+                    smtphost=f'{os.environ["HOSTNAMES"].split(",")[0]}' if fetch['scan'] and os.environ.get('PROXY_PROTOCOL_25', False) else f'{os.environ["FRONT_ADDRESS"]}' if fetch['scan'] else f'{os.environ["FRONT_ADDRESS"]}/2525',
+                    username=escape_rc_string(fetch["username"]),
+                    password=escape_rc_string(fetch["password"]),
+                    options=options,
+                    folders='' if fetch['protocol'] == 'pop3' else folders,
+                    lmtp='' if fetch['scan'] else 'lmtp',
+                )
+                if debug:
+                    print(fetchmailrc)
                 print(fetchmail(fetchmailrc))
                 error_message = ""
+            except ValueError as error:
+                error_message = str(error)
+                print(error_message)
             except subprocess.CalledProcessError as error:
                 error_message = error.output.decode("utf8")
                 # No mail is not an error

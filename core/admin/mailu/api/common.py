@@ -8,13 +8,17 @@ from flask_restx import abort
 from sqlalchemy.sql.expression import label
 
 def fqdn_in_use(name):
+    if not isinstance(name, str):
+        return False
+    name = name.rstrip('.')
     d = models.db.session.query(label('name', models.Domain.name))
     a = models.db.session.query(label('name', models.Alternative.name))
     r = models.db.session.query(label('name', models.Relay.name))
-    u = d.union_all(a).union_all(r).filter_by(name=name)
-    if models.db.session.query(u.exists()).scalar():
-        return True
-    return False
+    names = d.union_all(a).union_all(r)
+    return any(
+        models.db.session.query(names.filter_by(name=candidate).exists()).scalar()
+        for candidate in (name, f'{name}.')
+    )
 
 """ Decorator for validating api token for authentication """
 def api_token_authorization(func):

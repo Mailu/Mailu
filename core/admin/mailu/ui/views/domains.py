@@ -39,11 +39,17 @@ def domain_list():
 def domain_create():
     form = forms.DomainForm()
     if form.validate_on_submit():
+        try:
+            form.name.data = utils.normalize_domain_name(form.name.data)
+        except ValueError:
+            flask.flash('Domain %s is invalid' % form.name.data, 'error')
+            return flask.render_template('domain/create.html', form=form,
+                max_quota_bytes=forms.MAX_QUOTA_BYTES,
+                max_domain_quota_bytes=forms.MAX_QUOTA_BYTES,
+                domain_storage_used=0,
+                can_edit_domain_settings=True)
         if validators.domain(form.name.data):
-            conflicting_domain = models.db.session.get(models.Domain, form.name.data)
-            conflicting_alternative = models.db.session.get(models.Alternative, form.name.data)
-            conflicting_relay = models.db.session.get(models.Relay, form.name.data)
-            if conflicting_domain or conflicting_alternative or conflicting_relay:
+            if models.domain_name_in_use(form.name.data):
                 flask.flash('Domain %s is already used' % form.name.data, 'error')
             else:
                 domain = models.Domain()
@@ -207,10 +213,12 @@ def domain_signup(domain_name=None):
         if msg := utils.isBadOrPwned(form):
             flask.flash(msg, "error")
             return flask.render_template('domain/signup.html', form=form)
-        conflicting_domain = models.db.session.get(models.Domain, form.name.data)
-        conflicting_alternative = models.db.session.get(models.Alternative, form.name.data)
-        conflicting_relay = models.db.session.get(models.Relay, form.name.data)
-        if conflicting_domain or conflicting_alternative or conflicting_relay:
+        try:
+            form.name.data = utils.normalize_domain_name(form.name.data)
+        except ValueError:
+            flask.flash('Invalid domain name', 'error')
+            return flask.render_template('domain/signup.html', form=form)
+        if models.domain_name_in_use(form.name.data):
             flask.flash('Domain %s is already used' % form.name.data, 'error')
         else:
             domain = models.Domain()

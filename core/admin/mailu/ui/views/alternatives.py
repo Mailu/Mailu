@@ -1,4 +1,4 @@
-from mailu import models
+from mailu import models, utils
 from mailu.ui import ui, forms, access
 
 import flask
@@ -18,10 +18,13 @@ def alternative_create(domain_name):
     domain = models.db.session.get(models.Domain, domain_name) or flask.abort(404)
     form = forms.AlternativeForm()
     if form.validate_on_submit():
-        conflicting_domain = models.db.session.get(models.Domain, form.name.data)
-        conflicting_alternative = models.db.session.get(models.Alternative, form.name.data)
-        conflicting_relay = models.db.session.get(models.Relay, form.name.data)
-        if conflicting_domain or conflicting_alternative or conflicting_relay:
+        try:
+            form.name.data = utils.normalize_domain_name(form.name.data)
+        except ValueError:
+            flask.flash('Alternative domain %s is invalid' % form.name.data, 'error')
+            return flask.render_template('alternative/create.html',
+                domain=domain, form=form)
+        if models.domain_name_in_use(form.name.data):
             flask.flash('Domain %s is already used' % form.name.data, 'error')
         else:
             alternative = models.Alternative(domain=domain)

@@ -10,14 +10,7 @@ from flask_restx import abort
 import sqlalchemy
 
 def fqdn_in_use(name):
-    names = sqlalchemy.union_all(
-        sqlalchemy.select(models.Domain.name.label('name')),
-        sqlalchemy.select(models.Alternative.name.label('name')),
-        sqlalchemy.select(models.Relay.name.label('name')),
-    ).subquery()
-    return models.db.session.scalar(
-        sqlalchemy.select(sqlalchemy.exists().where(names.c.name == name))
-    )
+    return models.domain_name_in_use(name)
 
 """ Decorator for validating api token for authentication """
 def api_token_authorization(func):

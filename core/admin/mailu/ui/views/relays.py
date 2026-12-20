@@ -1,4 +1,4 @@
-from mailu import models
+from mailu import models, utils
 from mailu.ui import ui, forms, access
 
 import flask
@@ -17,10 +17,12 @@ def relay_list():
 def relay_create():
     form = forms.RelayForm()
     if form.validate_on_submit():
-        conflicting_domain = models.db.session.get(models.Domain, form.name.data)
-        conflicting_alternative = models.db.session.get(models.Alternative, form.name.data)
-        conflicting_relay = models.db.session.get(models.Relay, form.name.data)
-        if conflicting_domain or conflicting_alternative or conflicting_relay:
+        try:
+            form.name.data = utils.normalize_domain_name(form.name.data)
+        except ValueError:
+            flask.flash('Relayed domain %s is invalid' % form.name.data, 'error')
+            return flask.render_template('relay/create.html', form=form)
+        if models.domain_name_in_use(form.name.data):
             flask.flash('Domain %s is already used' % form.name.data, 'error')
         else:
             relay = models.Relay()

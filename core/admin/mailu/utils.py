@@ -110,6 +110,25 @@ def is_valid_email(email):
         return False
     return is_valid_localpart(localpart) and bool(validators.domain(domain))
 
+
+def normalize_domain_name(domain_name):
+    """Return the canonical Unicode spelling of a DNS domain name."""
+    if not isinstance(domain_name, str):
+        raise ValueError('invalid domain name')
+    domain_name = domain_name.lower().rstrip('.')
+    if not domain_name:
+        raise ValueError('invalid domain name')
+    try:
+        return idna.decode(idna.encode(domain_name))
+    except idna.IDNAError as error:
+        raise ValueError('invalid domain name') from error
+
+
+def domain_name_variants(domain_name):
+    """Include a trailing-dot spelling for records created before normalization."""
+    canonical_name = normalize_domain_name(domain_name)
+    return canonical_name, f'{canonical_name}.'
+
 def has_dane_record(domain, timeout=10):
     try:
         result = resolver.resolve(f'_25._tcp.{domain}', dns.rdatatype.TLSA,dns.rdataclass.IN, lifetime=timeout)

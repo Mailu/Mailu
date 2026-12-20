@@ -92,7 +92,7 @@ def domain_download_zonefile(domain_name):
 
 
 @ui.route('/domain/genkeys/<domain_name>', methods=['GET', 'POST'])
-@access.domain_admin(models.Domain, 'domain_name')
+@access.global_admin
 @access.confirmation_required("regenerate keys for {domain_name}")
 def domain_genkeys(domain_name):
     domain = models.Domain.query.get(domain_name) or flask.abort(404)

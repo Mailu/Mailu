@@ -1,0 +1,1 @@
+Update py_webauthn to 3.1.0, which supports P-384 signatures and offers ES384 first during passkey registration.

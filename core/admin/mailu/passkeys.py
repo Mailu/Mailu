@@ -19,29 +19,7 @@ from webauthn.helpers.structs import (
     AttestationConveyancePreference, AuthenticatorSelectionCriteria,
     PublicKeyCredentialDescriptor, ResidentKeyRequirement, UserVerificationRequirement,
 )
-from mailu.webauthn_compat import ES384_COSE_ALGORITHM, enable_es384_support
-
-
-enable_es384_support()
-
-
 PASSWORD_NUDGE_MARKER = 'data-flash-id="password-passkey-nudge"'
-PQC_ALGORITHMS = [
-    COSEAlgorithmIdentifier.ML_DSA_87,
-    COSEAlgorithmIdentifier.ML_DSA_65,
-    COSEAlgorithmIdentifier.ML_DSA_44,
-]
-CLASSICAL_ALGORITHMS = [
-    COSEAlgorithmIdentifier.EDDSA,
-    COSEAlgorithmIdentifier.ECDSA_SHA_256,
-]
-RSA_ALGORITHM = COSEAlgorithmIdentifier.RSASSA_PKCS1_v1_5_SHA_256
-PQC_SAFE_ALGORITHMS = [
-    *PQC_ALGORITHMS,
-    COSEAlgorithmIdentifier.ECDSA_SHA_512,  # P-521
-    ES384_COSE_ALGORITHM,
-    RSA_ALGORITHM,
-]
 
 
 @dataclass
@@ -83,15 +61,22 @@ def registration_options(user):
             if domain.passkey_attestation_policy == 'require'
             else AttestationConveyancePreference.NONE
         ),
-        supported_pub_key_algs=registration_algorithms(),
+        **registration_algorithm_options(),
     )
 
 
-def registration_algorithms():
-    """Return the ordered public-key algorithms allowed for new passkeys."""
-    if current_app.config.get('PQC_SAFE', False):
-        return PQC_SAFE_ALGORITHMS
-    return [*PQC_SAFE_ALGORITHMS[:-1], *CLASSICAL_ALGORITHMS, RSA_ALGORITHM]
+def registration_algorithm_options():
+    """Use py_webauthn defaults unless PQC_SAFE restricts passkey algorithms."""
+    if not current_app.config.get('PQC_SAFE', False):
+        return {}
+    return {'supported_pub_key_algs': [
+        COSEAlgorithmIdentifier.ECDSA_SHA_384,
+        COSEAlgorithmIdentifier.ML_DSA_87,
+        COSEAlgorithmIdentifier.ML_DSA_65,
+        COSEAlgorithmIdentifier.ML_DSA_44,
+        COSEAlgorithmIdentifier.ECDSA_SHA_512,
+        COSEAlgorithmIdentifier.RSASSA_PKCS1_v1_5_SHA_256,
+    ]}
 
 
 def rsa_key_size(public_key):
@@ -134,6 +119,15 @@ def credential_algorithm(public_key):
     return names.get(algorithm, f'Unknown ({algorithm})')
 
 
+def pqc_safe_credential_allowed(public_key):
+    """Check whether an encoded COSE key meets the PQC_SAFE algorithm policy."""
+    algorithm = credential_algorithm(public_key)
+    return algorithm in {
+        'ECDSA P-384 (ES384)', 'ECDSA P-521 (ES512)',
+        'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87',
+    } or (algorithm == 'RSA (RS256)' and (rsa_key_size(public_key) or 0) >= 3072)
+
+
 def register_credential(user, payload, challenge):
     """Verify and stage a credential using the domain's passkey policy.
 
@@ -148,16 +142,15 @@ def register_credential(user, payload, challenge):
             expected_rp_id=rp_id(),
             expected_origin=origin(),
             require_user_verification=domain.passkey_require_uv,
-            supported_pub_key_algs=registration_algorithms(),
+            **registration_algorithm_options(),
         )
     except Exception as exc:
         raise PasskeyRegistrationError('Passkey registration could not be verified.') from exc
 
     if (current_app.config.get('PQC_SAFE', False)
-            and credential_algorithm(verification.credential_public_key) == 'RSA (RS256)'
-            and (rsa_key_size(verification.credential_public_key) or 0) < 3072):
+            and not pqc_safe_credential_allowed(verification.credential_public_key)):
         raise PasskeyRegistrationError(
-            str(_('PQC_SAFE requires RSA passkeys to use at least 3072-bit keys.')),
+            str(_('The passkey algorithm is not allowed by the PQC_SAFE policy.')),
             reason='algorithm_policy',
         )
 

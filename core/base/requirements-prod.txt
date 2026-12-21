@@ -95,5 +95,5 @@ WTForms==3.3.2
 WTForms-Components==0.12.0
 yarl==1.25.1
 tld==0.13.2
-webauthn==3.0.1
+webauthn==3.1.0
 nh3==0.3.8

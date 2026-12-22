@@ -1,0 +1,1 @@
+Fix a NameError when checking the key size of an RSA passkey under PQC_SAFE.

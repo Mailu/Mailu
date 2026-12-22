@@ -85,7 +85,7 @@ def rsa_key_size(public_key):
         cose_key = cbor2.loads(public_key)
         if (not isinstance(cose_key, dict)
                 or cose_key.get(COSEKey.KTY) != COSEKTY.RSA
-                or cose_key.get(COSEKey.ALG) != RSA_ALGORITHM):
+                or cose_key.get(COSEKey.ALG) != COSEAlgorithmIdentifier.RSASSA_PKCS1_v1_5_SHA_256):
             return None
         modulus = cose_key.get(COSEKey.N)
         return int.from_bytes(modulus, 'big').bit_length() if isinstance(modulus, bytes) else 0

@@ -1,100 +1,84 @@
-#!/bin/bash
+#!/bin/sh
+# Keep the helper self-contained for installations that download just this file.
+exec python3 - <<'PY'
+import base64
+import hashlib
+import json
+from pathlib import Path
+from shlex import quote
+import subprocess
+import sys
 
-# get id of running admin container
-admin="$(docker compose ps admin --format=json | jq -r '.ID')"
-if [[ -z "${admin}" ]]; then
-	echo "Sorry, can't find running mailu admin container."
-	echo "You need to start this in the path containing your docker-compose.yml."
-	exit 1
-fi
 
-# get storage path
-storage="$(
-	docker inspect "${admin}" \
-	| jq -r '.[].Mounts[] | select(.Destination == "/data") | .Source'
-)/.."
-storage="$(realpath "${storage}")"
-if [[ ! -d "${storage}" ]]; then
-	echo "Sorry, can't find mailu storage path."
-	exit 2
-fi
+def docker(*args):
+    return subprocess.check_output(['docker', *args], text=True).strip()
 
-# fetch list of users from admin
-declare -A users=()
-while read line; do
-	users[${line#* }]="${line/ *}"
-done < <(
-	docker compose exec -T admin \
-		flask mailu config-export -j user.email user.enabled \
-	2>/dev/null | jq -r '.user[] | "\(.enabled) \(.email)"'
-)
-if [[ ${#users[@]} -eq 0 ]]; then
-	echo "mailu config-export returned no users. Aborted."
-	exit 3
-fi
 
-# diff list of users <> storage
-unknown=false
-disabled=false
-mail_root="${storage}/mail"
-for domain_dir in "${mail_root}"/*; do
-	[[ -d "${domain_dir}" ]] || continue
-	domain="${domain_dir##*/}"
-	for shard_dir in "${domain_dir}"/*; do
-		[[ -d "${shard_dir}" ]] || continue
-		for maildir in "${shard_dir}"/*; do
-			[[ -d "${maildir}" ]] || continue
-			localpart="${maildir##*/}"
-			email="${localpart}@${domain}"
-			enabled="${users[${email}]:-}"
-			if [[ -z "${enabled}" ]]; then
-				unknown=true
-				users[${email}]="unknown"
-			elif ${enabled}; then
-				unset users[${email}]
-			else
-				disabled=true
-				users[${email}]="disabled"
-			fi
-		done
-	done
-done
+def mailbox_shard(email):
+    # Match socrate.system.mailbox_shard in the Dovecot userdb.
+    digest = hashlib.blake2s(email.encode(), digest_size=2).digest()
+    return base64.b32encode(digest).decode()[:2].lower()
 
-mailbox_path() {
-	local email="$1" domain="${1#*@}" localpart="${1%@*}" shard
-	shard="$(python3 -c 'import base64, hashlib, sys; print(base64.b32encode(hashlib.blake2s(sys.argv[1].encode(), digest_size=2).digest()).decode()[:2].lower())' "${email}")"
-	echo "${mail_root}/${domain}/${shard}/${localpart}"
-}
 
-if [[ ${#users[@]} -eq 0 ]]; then
-	echo "Nothing to clean up."
-	exit 0
-fi
+def directories(parent):
+    for path in parent.iterdir():
+        if not path.is_symlink() and path.is_dir():
+            yield path
 
-# is roundcube webmail in use?
-webmail=false
-docker compose exec webmail test -e /data/roundcube.db 2>/dev/null && webmail=true
 
-# output actions
-if ${unknown}; then
-	echo "# To delete maildirs unknown to mailu, run:"
-	for email in "${!users[@]}"; do
-		[[ "${users[${email}]}" == "unknown" ]] || continue
-		echo -n "rm -rf '$(mailbox_path "${email}")'"
-		${webmail} && \
-			echo -n " && docker compose exec -T webmail su mailu -c \"/var/www/roundcube/bin/deluser.sh --host=front '${email}'\""
-		echo
-	done
-	echo
-fi
-if ${disabled}; then
-	echo "# To purge disabled users, run:"
-	for email in "${!users[@]}"; do
-		[[ "${users[${email}]}" == "disabled" ]] || continue
-		echo -n "docker compose exec -T admin flask mailu user-delete -r '${email}' && rm -rf '$(mailbox_path "${email}")'"
-		${webmail} && \
-			echo -n " && docker compose exec -T webmail su mailu -c \"/var/www/roundcube/bin/deluser.sh --host=front '${email}'\""
-		echo
-	done
-	echo
-fi
+imap = docker('compose', 'ps', '-q', 'imap')
+if not imap:
+    sys.exit('Run this helper in the Compose directory with Mailu running.')
+mounts = json.loads(docker('inspect', imap))[0]['Mounts']
+roots = [Path(m['Source']) for m in mounts if m['Destination'] == '/mail']
+if len(roots) != 1 or not roots[0].is_absolute() or roots[0] == Path('/') or roots[0].is_symlink():
+    sys.exit('Cannot identify the IMAP mail directory.')
+
+# Without --full the export omits enabled=True.
+export = docker('compose', 'exec', '-T', 'admin', 'flask', 'mailu', 'config-export',
+                '--full', '-j', 'user.email', 'user.enabled')
+users = {}
+for user in json.loads(export)['user']:
+    email = user.get('email')
+    if (not isinstance(email, str) or email.count('@') != 1 or not all(email.split('@'))
+            or email in users or not isinstance(user.get('enabled'), bool)):
+        sys.exit('Invalid user in Mailu export. Aborted.')
+    users[email] = user['enabled']
+if not users:
+    sys.exit('Mailu returned no users. Aborted.')
+
+unknown, disabled = {}, {}
+for domain in directories(roots[0]):
+    if domain.name in {'etc', 'run', 'usr'} or '@' in domain.name:
+        continue
+    for shard in directories(domain):
+        if len(shard.name) != 2:
+            continue
+        for home in directories(shard):
+            email = f'{home.name}@{domain.name}'
+            if '@' in home.name or shard.name != mailbox_shard(email):
+                continue
+            if email not in users:
+                unknown[email] = home
+            elif users[email] is False:
+                disabled[email] = home
+
+if not unknown and not disabled:
+    print('Nothing to clean up.')
+    sys.exit(0)
+
+webmail = subprocess.run(['docker', 'compose', 'exec', '-T', 'webmail', 'test', '-e',
+                          '/data/roundcube.db'], stderr=subprocess.DEVNULL).returncode == 0
+for homes, title in [(unknown, 'delete maildirs unknown to mailu'), (disabled, 'purge disabled users')]:
+    if homes:
+        print(f'# To {title}, run:')
+    for email, home in homes.items():
+        commands = []
+        if homes is disabled:
+            commands.append(f'docker compose exec -T admin flask mailu user-delete -r {quote(email)}')
+        commands.append(f'rm -rf {quote(str(home))}')
+        if webmail:
+            delete = f'/var/www/roundcube/bin/deluser.sh --host=front {quote(email)}'
+            commands.append(f'docker compose exec -T webmail su mailu -c {quote(delete)}')
+        print(' && '.join(commands))
+PY

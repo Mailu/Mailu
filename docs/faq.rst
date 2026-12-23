@@ -550,14 +550,14 @@ Proceed as following for deleting an user:
 1. Disable the to-be-deleted user. This can be done via the Web Administration interface (/admin), the Mailu CLI command user-delete, or the RESTful API. Do **not** delete the user.
 2. Download .\\scripts\\purge_user.sh from the `github project`_. Or clone the Mailu github project.
 3. Copy the script purge_user.sh to the Mailu folder that contains the `docker-compose.yml` file.
-4. Run as root: purge_user.sh
+4. With the admin and IMAP containers running, run ``./purge_user.sh`` as root on the Docker host. The script requires Python 3.
 5. The script will output the commands that can be used for fully purging each disabled user. It will show the instruction for deleting the user from the
 
    * Dovecot maildir from filesystem (all email data)
    * Roundcube database (all data saved in roundcube)
    * Mailu database.
 
-6. Run the commands for deleting all user data for each disabled user.
+6. Review the addresses and mailbox paths. Run only the commands for the users you intend to purge.
 
 .. _`github project`: https://github.com/Mailu/Mailu/
 

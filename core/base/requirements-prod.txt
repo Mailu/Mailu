@@ -38,7 +38,7 @@ hpack==4.2.0
 hyperframe==6.1.0
 idna==3.22
 importlib-resources==7.1.0
-infinity==1.5
+infinity==2.0
 intervals==0.9.2
 itsdangerous==2.2.0
 Jinja2==3.1.6
@@ -49,8 +49,8 @@ Mako==1.4.3
 MarkupSafe==3.0.4
 marshmallow==4.4.0
 marshmallow-sqlalchemy==1.6.0
-msoffcrypto-tool==6.1.1
-multidict==7.2.1
+msoffcrypto-tool==6.1.2
+multidict==7.3.0
 olefile==0.47
 oletools==0.60.2
 packaging==26.4
@@ -68,9 +68,9 @@ python-dateutil==4.0.0
 python-magic==0.4.27
 python-gnupg==0.5.7
 pytz==2026.6
-PyYAML==6.0.4
+PyYAML==6.0.5
 Radicale==3.9.3
-redis==8.2.0
+redis==8.2.1
 referencing==0.37.0
 requests==2.34.2
 rpds-py==2026.9.1
@@ -82,7 +82,7 @@ srslib==0.1.5
 tabulate==0.10.0
 tenacity==9.2.1
 typing_extensions==4.16.0
-urllib3==2.8.0
+urllib3==2.8.1
 uvloop==0.24.0
 validators==0.36.0
 visitor==0.1.3

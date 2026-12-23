@@ -1,0 +1,1 @@
+Fix ``purge_user.sh`` suggesting deletion of active users and Dovecot system directories. Download the updated script before purging mailboxes.

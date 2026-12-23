@@ -36,20 +36,35 @@ fi
 # diff list of users <> storage
 unknown=false
 disabled=false
-for maildir in "${storage}"/mail/*; do
-	[[ -d "${maildir}" ]] || continue
-	email="${maildir/*\/}"
-	enabled="${users[${email}]:-}"
-	if [[ -z "${enabled}" ]]; then
-		unknown=true
-		users[${email}]="unknown"
-	elif ${enabled}; then
-		unset users[${email}]
-	else
-		disabled=true
-		users[${email}]="disabled"
-	fi
+mail_root="${storage}/mail"
+for domain_dir in "${mail_root}"/*; do
+	[[ -d "${domain_dir}" ]] || continue
+	domain="${domain_dir##*/}"
+	for shard_dir in "${domain_dir}"/*; do
+		[[ -d "${shard_dir}" ]] || continue
+		for maildir in "${shard_dir}"/*; do
+			[[ -d "${maildir}" ]] || continue
+			localpart="${maildir##*/}"
+			email="${localpart}@${domain}"
+			enabled="${users[${email}]:-}"
+			if [[ -z "${enabled}" ]]; then
+				unknown=true
+				users[${email}]="unknown"
+			elif ${enabled}; then
+				unset users[${email}]
+			else
+				disabled=true
+				users[${email}]="disabled"
+			fi
+		done
+	done
 done
+
+mailbox_path() {
+	local email="$1" domain="${1#*@}" localpart="${1%@*}" shard
+	shard="$(python3 -c 'import base64, hashlib, sys; print(base64.b32encode(hashlib.blake2s(sys.argv[1].encode(), digest_size=2).digest()).decode()[:2].lower())' "${email}")"
+	echo "${mail_root}/${domain}/${shard}/${localpart}"
+}
 
 if [[ ${#users[@]} -eq 0 ]]; then
 	echo "Nothing to clean up."
@@ -65,7 +80,7 @@ if ${unknown}; then
 	echo "# To delete maildirs unknown to mailu, run:"
 	for email in "${!users[@]}"; do
 		[[ "${users[${email}]}" == "unknown" ]] || continue
-		echo -n "rm -rf '${storage}/mail/${email}'"
+		echo -n "rm -rf '$(mailbox_path "${email}")'"
 		${webmail} && \
 			echo -n " && docker compose exec -T webmail su mailu -c \"/var/www/roundcube/bin/deluser.sh --host=front '${email}'\""
 		echo
@@ -76,7 +91,7 @@ if ${disabled}; then
 	echo "# To purge disabled users, run:"
 	for email in "${!users[@]}"; do
 		[[ "${users[${email}]}" == "disabled" ]] || continue
-		echo -n "docker compose exec -T admin flask mailu user-delete -r '${email}' && rm -rf '${storage}/mail/${email}'"
+		echo -n "docker compose exec -T admin flask mailu user-delete -r '${email}' && rm -rf '$(mailbox_path "${email}")'"
 		${webmail} && \
 			echo -n " && docker compose exec -T webmail su mailu -c \"/var/www/roundcube/bin/deluser.sh --host=front '${email}'\""
 		echo

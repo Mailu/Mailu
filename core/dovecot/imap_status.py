@@ -43,7 +43,13 @@ def rebuild_status():
         progress = json.loads(PROGRESS_FILE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         progress = {}
-    return (progress if isinstance(progress, dict) else {}) | {"state": state}
+    if not isinstance(progress, dict):
+        progress = {}
+    if state == "failed":
+        # The worker has stopped, so its last queue counters are out of date.
+        progress.pop("active", None)
+        progress.pop("queued", None)
+    return progress | {"state": state}
 
 
 if __name__ == "__main__":

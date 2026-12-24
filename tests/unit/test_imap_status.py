@@ -71,6 +71,26 @@ class ImapStatusTests(unittest.TestCase):
             ):
                 self.assertEqual(imap_status.rebuild_status(), {"state": "complete"})
 
+    def test_failed_rebuild_has_no_live_counters(self):
+        with TemporaryDirectory() as directory:
+            marker = Path(directory) / "pending"
+            marker.touch()
+            progress = Path(directory) / "status.json"
+            progress.write_text(
+                json.dumps({"phase": "INBOX indexing", "sampled_at": 1000, "active": 1, "queued": 60}),
+                encoding="utf-8",
+            )
+            with (
+                patch.object(imap_status, "REBUILD_MARKERS", (marker,)),
+                patch.object(imap_status, "PROGRESS_FILE", progress),
+                patch.object(imap_status.subprocess, "run") as run,
+            ):
+                run.return_value = subprocess.CompletedProcess([], 3, "mail-index-rebuild EXITED\n")
+                self.assertEqual(
+                    imap_status.rebuild_status(),
+                    {"state": "failed", "phase": "INBOX indexing", "sampled_at": 1000},
+                )
+
     def test_progress_with_a_constant_queue(self):
         request = {"username": "user@example.test", "mailbox": "INBOX", "status": "working"}
         with (

@@ -155,7 +155,8 @@ backup of the source until the import is verified.
    counts, elapsed seconds in the phase, and Unix timestamps for the last
    sample and last observed progress. The latter is ``null`` until progress
    is observed. A queue shrinking or a sampled mailbox's full-text index
-   advancing counts as progress. Usernames and mailbox names are omitted.
+   advancing counts as progress. A failed rebuild has no request counts.
+   Usernames and mailbox names are omitted.
 
 4. Verify the effective paths and ownership after the rebuild completes:
 

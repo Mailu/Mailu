@@ -33,8 +33,8 @@ class ImapStatusTests(unittest.TestCase):
                 patch.object(imap_status, "PROGRESS_FILE", progress),
                 patch.object(imap_status.subprocess, "run") as run,
             ):
+                run.return_value = subprocess.CompletedProcess([], 3, "mail-index-rebuild EXITED\n")
                 self.assertEqual(imap_status.rebuild_status(), {"state": "complete"})
-                run.assert_not_called()
                 marker.touch()
                 for worker, expected in (("STARTING", "pending"), ("RUNNING", "running"), ("EXITED", "failed")):
                     with self.subTest(worker=worker):
@@ -45,6 +45,31 @@ class ImapStatusTests(unittest.TestCase):
                         self.assertEqual(status["state"], expected)
                         if worker == "RUNNING":
                             self.assertEqual((status["active"], status["queued"]), (1, 60))
+
+    def test_rebuild_is_pending_until_the_services_start(self):
+        # The migration queues the rebuild only after it has moved all mailboxes.
+        with (
+            TemporaryDirectory() as directory,
+            patch.object(imap_status, "REBUILD_MARKERS", (Path(directory) / "pending",)),
+            patch.object(imap_status.subprocess, "run") as run,
+        ):
+            run.return_value = subprocess.CompletedProcess([], 4, "unix:///run/supervisor.sock no such file\n")
+            self.assertEqual(imap_status.rebuild_status(), {"state": "pending"})
+
+    def test_rebuild_finishing_during_the_query_is_complete(self):
+        with TemporaryDirectory() as directory:
+            marker = Path(directory) / "pending"
+            marker.touch()
+
+            def finish(*_args, **_kwargs):
+                marker.unlink()
+                return subprocess.CompletedProcess([], 3, "mail-index-rebuild EXITED\n")
+
+            with (
+                patch.object(imap_status, "REBUILD_MARKERS", (marker,)),
+                patch.object(imap_status.subprocess, "run", side_effect=finish),
+            ):
+                self.assertEqual(imap_status.rebuild_status(), {"state": "complete"})
 
     def test_progress_with_a_constant_queue(self):
         request = {"username": "user@example.test", "mailbox": "INBOX", "status": "working"}

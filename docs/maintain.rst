@@ -149,6 +149,8 @@ backup of the source until the import is verified.
    This prints JSON with an ``imap_ready`` flag and an ``index_rebuild`` object.
    The exit code reflects the local IMAP protocol probe. Index rebuild states
    are ``pending``, ``running``, ``failed`` and ``complete`` (no pending rebuild).
+   The state is also ``pending`` while mailboxes are migrated, before the
+   services start.
    During indexing, the report includes the phase, active and queued request
    counts, elapsed seconds in the phase, and Unix timestamps for the last
    sample and last observed progress. The latter is ``null`` until progress

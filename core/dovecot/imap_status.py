@@ -19,8 +19,7 @@ def imap_ready(host="127.0.0.1", port=143):
 
 
 def rebuild_status():
-    if not any(marker.exists() for marker in REBUILD_MARKERS):
-        return {"state": "complete"}
+    # Until supervisord answers, a migration may still queue a rebuild.
     try:
         result = subprocess.run(
             ["supervisorctl", "status", "mail-index-rebuild"],
@@ -31,6 +30,9 @@ def rebuild_status():
     fields = result.stdout.split(maxsplit=2)
     if len(fields) < 2 or fields[0] != "mail-index-rebuild":
         return {"state": "pending"}
+    # Check the markers after the worker: it removes the last one before it exits.
+    if not any(marker.exists() for marker in REBUILD_MARKERS):
+        return {"state": "complete"}
     if fields[1] == "RUNNING":
         state = "running"
     elif fields[1] in {"EXITED", "FATAL", "STOPPED"}:

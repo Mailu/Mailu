@@ -17,7 +17,7 @@ def parse_reply_date(value):
     try:
         year, month, day = value.split('-')
         return datetime.datetime(int(year), int(month), int(day))
-    except (ValueError, TypeError, AttributeError):
+    except (ValueError, TypeError, AttributeError, OverflowError):
         return None
 
 user_fields_get = api.model('UserGet', {

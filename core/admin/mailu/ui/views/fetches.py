@@ -1,10 +1,18 @@
-from mailu import models, utils
+from mailu import models
 from mailu.ui import ui, forms, access
 from flask import current_app as app
 
 import flask
 import flask_login
 import wtforms
+
+
+def _prepare_folders(field):
+    folders = field.data or []
+    if isinstance(folders, str):
+        folders = [name.strip() for name in folders.split(',')] if folders.strip() else []
+    field.data = ', '.join(folders)
+    return folders
 
 
 @ui.route('/fetch/list', methods=['GET', 'POST'], defaults={'user_email': None})
@@ -28,11 +36,11 @@ def fetch_create(user_email):
     user = models.db.session.get(models.User, user_email) or flask.abort(404)
     form = forms.FetchForm()
     form.password.validators = [wtforms.validators.DataRequired()]
-    utils.formatCSVField(form.folders)
+    folders = _prepare_folders(form.folders)
     if form.validate_on_submit():
         fetch = models.Fetch(user=user)
         form.populate_obj(fetch)
-        fetch.folders = form.folders.data.replace(' ','').split(',') if form.folders.data else []
+        fetch.folders = folders
         models.db.session.add(fetch)
         models.db.session.commit()
         flask.flash('Fetch configuration created')
@@ -48,12 +56,12 @@ def fetch_edit(fetch_id):
         flask.abort(404)
     fetch = models.db.session.get(models.Fetch, fetch_id) or flask.abort(404)
     form = forms.FetchForm(obj=fetch)
-    utils.formatCSVField(form.folders)
+    folders = _prepare_folders(form.folders)
     if form.validate_on_submit():
         if not form.password.data:
             form.password.data = fetch.password
         form.populate_obj(fetch)
-        fetch.folders = form.folders.data.replace(' ','').split(',') if form.folders.data else []
+        fetch.folders = folders
         models.db.session.commit()
         flask.flash('Fetch configuration updated')
         return flask.redirect(

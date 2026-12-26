@@ -177,7 +177,7 @@ def basic_authentication():
                 app.logger.warning(f'Invalid user {user_email!r}: {exc}')
             else:
                 valid = user is not None and (
-                    (webmail and user.enabled and utils.verify_temp_token(user.get_id(), password))
+                    (webmail and user.enabled and utils.verify_temp_token(user, password))
                     or nginx.check_credentials(user, password, client_ip, "web", flask.request.headers.get('X-Real-Port', None), user_email)
                 )
                 if valid:

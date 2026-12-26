@@ -1,4 +1,4 @@
-from mailu import models, utils
+from mailu import models, passwordless, utils
 from flask import current_app as app
 from socrate import system
 
@@ -52,12 +52,15 @@ def check_credentials(user, password, ip, protocol=None, auth_port=None, source_
         return False
     # webmails
     if auth_port in WEBMAIL_PORTS and password.startswith('token-'):
-        if utils.verify_temp_token(user.get_id(), password):
+        if utils.verify_temp_token(user, password):
             app.logger.debug(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: success: webmail-token')
             return True
     if utils.is_app_token(password):
         for token in user.tokens:
             if token.check_password(password):
+                if not passwordless.allowed(user, token.auth_method):
+                    app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: token-{token.id} was created by a password session: {token.comment or ""!r}')
+                    return False
                 if not token.ip or utils.is_ip_in_subnet(ip, token.ip):
                     app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: success: token-{token.id}: {token.comment or ""!r}')
                     return True
@@ -66,6 +69,9 @@ def check_credentials(user, password, ip, protocol=None, auth_port=None, source_
                     return False # we can return directly here since the token is valid
         # an app-token-shaped secret that matched no token is a failure; do not fall
         # through to the (expensive, rate-limit-exempt) password check
+        return False
+    if passwordless.required(user):
+        app.logger.info(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: password sign-in is disabled')
         return False
     if user.check_password(password):
         if app.config['AUTH_REQUIRE_TOKENS'] and not protocol in ['web', 'sso']:

@@ -33,7 +33,7 @@ from sqlalchemy.orm.attributes import flag_modified
 from sqlalchemy.orm import validates
 from werkzeug.utils import cached_property
 
-from mailu import dkim, utils
+from mailu import dkim, passwordless, utils
 
 
 def snappymail_storage_localpart(localpart):
@@ -973,12 +973,16 @@ set() containing the sessions to keep
     def login(cls, email, password):
         """ login user when enabled and password is valid """
         user = db.session.get(cls, email)
-        return user if (
+        if not (
             user and user.enabled
             and not app.config.get('PASSKEY_REQUIRED', False)
             and not user.passkeys
+            and passwordless.password_sign_in(user)
             and user.check_password(password)
-        ) else None
+        ):
+            return None
+        passwordless.password_used(user)
+        return user
 
 
 @sqlalchemy.event.listens_for(User.enabled, 'set', active_history=True)
@@ -1188,6 +1192,8 @@ class Token(Base):
         backref=db.backref('tokens', cascade='all, delete-orphan'))
     password = db.Column(db.String(255), nullable=False)
     ip = db.Column(CommaSeparatedList, nullable=True, default=list)
+    # how the session that created it signed in; see passwordless
+    auth_method = db.Column(db.String(32), nullable=True)
 
     def check_password(self, password):
         """ verifies password against stored hash
@@ -1224,6 +1230,7 @@ class OAuth2AuthorizationCode(Base):
     scope = db.Column(db.String(255), nullable=False)
     code_challenge = db.Column(db.String(128), nullable=False)
     expires_at = db.Column(db.Integer, nullable=False, index=True)
+    auth_method = db.Column(db.String(32), nullable=True)
 
 
 class OAuth2Grant(Base):
@@ -1245,6 +1252,7 @@ class OAuth2Grant(Base):
     refresh_expires_at = db.Column(db.Integer, nullable=True, index=True)
     client_name = db.Column(db.String(120), nullable=False, default='Mail app')
     last_refresh_at = db.Column(db.Integer, nullable=True)
+    auth_method = db.Column(db.String(32), nullable=True)
 
     @property
     def access_expiration(self):

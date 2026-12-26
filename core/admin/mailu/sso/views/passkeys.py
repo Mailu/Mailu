@@ -17,7 +17,7 @@ from webauthn.helpers import bytes_to_base64url, base64url_to_bytes
 from webauthn.helpers.structs import PublicKeyCredentialDescriptor, UserVerificationRequirement
 from flask_wtf import FlaskForm
 
-from mailu import models, utils, signin, passkeys as webauthn_config, auth_flow, setup_tokens
+from mailu import models, utils, signin, passwordless, passkeys as webauthn_config, auth_flow, setup_tokens
 from mailu.sso import sso, forms
 
 
@@ -209,6 +209,8 @@ def account_setup_options(token):
     user = grant.user
     if utils.is_demo_account(user):
         return flask.jsonify(error=utils.DEMO_ACCOUNT_NOTICE), 403
+    if not passwordless.may_add_passkey(user):
+        return flask.jsonify(error=passwordless.NO_PASSKEY), 403
     options = webauthn_config.registration_options(user)
     flask.session['account_setup_hash'] = grant.token_hash
     flask.session['account_setup_challenge'] = bytes_to_base64url(options.challenge)
@@ -229,6 +231,8 @@ def account_setup_register(token):
     user = grant.user
     if utils.is_demo_account(user):
         return flask.jsonify(error=utils.DEMO_ACCOUNT_NOTICE), 403
+    if not passwordless.may_add_passkey(user):
+        return flask.jsonify(error=passwordless.NO_PASSKEY), 403
     try:
         registration = webauthn_config.register_credential(user, payload, challenge)
     except webauthn_config.PasskeyRegistrationError as exc:
@@ -498,8 +502,7 @@ def passkey_authenticate():
     webauthn_config.clear_password_passkey_nudge(flask.session)
     destination = flask.session.pop('passkey_login_destination', None)
     signin.clear()
-    flask.session.regenerate()
-    flask_login.login_user(credential.user)
+    passwordless.login(credential.user, passwordless.PASSKEY if verification.user_verified else passwordless.PASSKEY_UNVERIFIED)
     response = signin.remember_preference(
         flask.jsonify(redirect=destination or flask.current_app.config['WEB_ADMIN']),
         destination or flask.current_app.config['WEB_ADMIN'],

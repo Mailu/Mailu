@@ -264,7 +264,7 @@ It is possible to delete a single element or prune all elements from lists and a
 +-----------------------------+------------------+--------------------------+
 
 The ``-key: null`` notation can also be used to reset an attribute to its default.
-To reset *spam_threshold* to it's default *80* use ``-spam_threshold: null``.
+Use ``-spam_threshold: null`` to reset a user's spam threshold to ``DEFAULT_SPAM_THRESHOLD`` (80 by default).
 
 A new dkim key can be generated when adding or modifying a domain, by using the special value
 ``dkim_key: -generate-``.

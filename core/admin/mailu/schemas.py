@@ -940,6 +940,9 @@ class BaseSchema(ma.SQLAlchemyAutoSchema, Storage):
                         'Field has no default value.',
                         f'{count}.{key}'
                     )
+                # Resolve the configured threshold without invoking unrelated defaults such as UID generators.
+                if self.opts.model is models.User and key == 'spam_threshold':
+                    return (key, value.arg(None))
                 return (key, value.arg)
 
             return dict(set_default(key, value) for key, value in data.items())

@@ -63,7 +63,7 @@ pycares==5.2.1
 pycparser==3.12
 Pygments==2.21.0
 PyMySQL==1.2.4
-pyparsing==3.3.3
+pyparsing==3.3.4
 python-dateutil==4.0.0
 python-magic==0.4.27
 python-gnupg==0.5.7

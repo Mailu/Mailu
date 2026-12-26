@@ -423,6 +423,11 @@ class MailuSession(CallbackDict, SessionMixin):
                 self._sid = None
             self._uid = uid
 
+        # destroy() clears the creation time; a destroyed session that is
+        # written to again (for example by a flash message) is a new session.
+        if self._created is None:
+            self._created = self.app.session_config.gen_created()
+
         # create new session id for new or regenerated sessions and force setting the cookie
         if self._sid is None:
             self._sid = self.app.session_config.gen_sid()

@@ -7,6 +7,8 @@
       is not a valid YYYY-MM-DD raised ValueError -> 500.
 """
 
+import pytest
+
 from mailu import models
 
 
@@ -31,11 +33,12 @@ def _make_user(email='replytest@example.com'):
     return user
 
 
-def test_patch_user_malformed_reply_startdate_returns_400(app, client):
+@pytest.mark.parametrize('startdate', ['2022-02-30', '9999999999-01-01'])
+def test_patch_user_malformed_reply_startdate_returns_400(app, client, startdate):
     with app.app_context():
         user = _make_user()
         rv = client.patch(f'/api/v1/user/{user.email}',
-                          json={'reply_startdate': '2022-02-30'}, headers=_bearer(app))
+                          json={'reply_startdate': startdate}, headers=_bearer(app))
         assert rv.status_code == 400
 
 
@@ -47,11 +50,12 @@ def test_patch_user_nondate_reply_enddate_returns_400(app, client):
         assert rv.status_code == 400
 
 
-def test_post_user_malformed_reply_startdate_returns_400(app, client):
+@pytest.mark.parametrize('startdate', ['2022-13-40', '2022-01-9999999999'])
+def test_post_user_malformed_reply_startdate_returns_400(app, client, startdate):
     with app.app_context():
         models.db.session.add(models.Domain(name='example.com'))
         models.db.session.commit()
         rv = client.post('/api/v1/user',
                          json={'email': 'new@example.com', 'raw_password': 'Secret12!',
-                               'reply_startdate': '2022-13-40'}, headers=_bearer(app))
+                               'reply_startdate': startdate}, headers=_bearer(app))
         assert rv.status_code == 400

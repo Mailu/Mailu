@@ -681,10 +681,9 @@ class Email(object):
             if not user.forward_enabled or not include_forwarding:
                 return [email]
 
-            destination = user.forward_destination
             if user.forward_keep or ignore_forward_keep:
-                destination.append(email)
-            return destination
+                return [*user.forward_destination, email]
+            return user.forward_destination
 
         # is localpart, domain_name or localpart_stripped@domain_name an alias?
         if pure_alias := Alias.resolve(localpart, domain_name):

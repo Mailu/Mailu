@@ -11,7 +11,7 @@ An empty folder list is valid (POP3 ignores it; fetchmail defaults to INBOX).
 from mailu import models
 
 
-class TestFetchEmptyFolders:
+class TestFetchFolders:
 
     @staticmethod
     def _login(client, user):
@@ -67,3 +67,24 @@ class TestFetchEmptyFolders:
             assert rv.status_code == 302, f'expected redirect, got {rv.status_code}'
             fetch = models.Fetch.query.filter_by(username='remote').first()
             assert fetch is not None and fetch.folders == []
+
+    def test_spaces_in_folder_names_survive_create_and_edit(self, app, client):
+        app.config['FETCHMAIL_ENABLED'] = True
+        app.config['WTF_CSRF_ENABLED'] = False
+        with app.app_context():
+            user = self._make_user()
+            self._login(client, user)
+            prefix = app.config['WEB_ADMIN']
+            data = {'protocol': 'imap', 'host': 'mail.example.com', 'port': '993',
+                    'username': 'remote', 'password': 'secret',
+                    'folders': 'INBOX, Sent Items', 'submit': 'Submit'}
+            rv = client.post(f'{prefix}/fetch/create/{user.email}', data=data)
+            assert rv.status_code == 302
+            fetch = models.Fetch.query.filter_by(username='remote').one()
+            assert fetch.folders == ['INBOX', 'Sent Items']
+
+            data.update(password='', folders=' Sent Items ,  Team  Archive ')
+            rv = client.post(f'{prefix}/fetch/edit/{fetch.id}', data=data)
+            assert rv.status_code == 302
+            models.db.session.refresh(fetch)
+            assert fetch.folders == ['Sent Items', 'Team  Archive']

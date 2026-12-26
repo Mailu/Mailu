@@ -22,7 +22,8 @@
 <tr>
   <td><a href="{{ url_for('.user_signup', domain_name=domain_name) }}">{{ domain_name }}</a></td>
   <td data-sort="{{ -1 if domain.max_users == -1 else domain.max_users - (domain.users | count)}}">{{ '∞' if domain.max_users == -1 else domain.max_users - (domain.users | count)}}</td>
-  <td data-sort="{{ domain.max_quota_bytes or config['DEFAULT_QUOTA'] }}">{{ domain.max_quota_bytes or config['DEFAULT_QUOTA'] | filesizeformat }}</td>
+  {% set quota_bytes = (domain.max_quota_bytes or config['DEFAULT_QUOTA']) | int %}
+  <td data-sort="{{ quota_bytes }}">{{ (quota_bytes | filesizeformat) if quota_bytes else '∞' }}</td>
 </tr>
 {%- endfor %}
 </tbody>

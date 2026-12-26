@@ -1,0 +1,1 @@
+The antispam container's health check now also checks the mail filter that Postfix uses (port 11332), so the container reports unhealthy when the filter stops answering while the web interface still does.

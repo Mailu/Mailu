@@ -140,6 +140,24 @@ backup of the source until the import is verified.
    time. When attachment indexing is enabled, Tika must be available before
    the rebuild proceeds.
 
+   To check IMAP and the rebuild separately, run:
+
+   .. code-block:: bash
+
+      docker compose exec -T imap python3 /imap_status.py
+
+   This prints JSON with an ``imap_ready`` flag and an ``index_rebuild`` object.
+   The exit code reflects the local IMAP protocol probe. Index rebuild states
+   are ``pending``, ``running``, ``failed`` and ``complete`` (no pending rebuild).
+   The state is also ``pending`` while mailboxes are migrated, before the
+   services start.
+   During indexing, the report includes the phase, active and queued request
+   counts, elapsed seconds in the phase, and Unix timestamps for the last
+   sample and last observed progress. The latter is ``null`` until progress
+   is observed. A queue shrinking or a sampled mailbox's full-text index
+   advancing counts as progress. A failed rebuild has no request counts.
+   Usernames and mailbox names are omitted.
+
 4. Verify the effective paths and ownership after the rebuild completes:
 
    .. code-block:: bash

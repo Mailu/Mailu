@@ -16,6 +16,7 @@ COPY start.py /
 COPY migrate_mail.py /
 COPY provision_mailbox.py /
 COPY rebuild_fts.py /
+COPY imap_status.py /
 COPY fts_settings.py /
 COPY supervisor-healthcheck /usr/local/bin/supervisor-healthcheck
 

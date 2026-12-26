@@ -1,7 +1,26 @@
+import pytest
+
 from mailu import models
 
 
 class TestMailboxQuota:
+    @pytest.mark.parametrize('limit,default,expected', [
+        (2000000000, '500000000', '2.0 GB'),
+        (0, '500000000', '500.0 MB'),
+        (0, '0', '∞'),
+    ])
+    def test_signup_domain_quota(self, app, client, limit, default, expected):
+        app.config['DEFAULT_QUOTA'] = default
+        models.db.session.add(models.Domain(
+            name='example.com', signup_enabled=True, max_quota_bytes=limit,
+        ))
+        models.db.session.commit()
+
+        response = client.get(app.config['WEB_ADMIN'] + '/user/signup')
+
+        assert response.status_code == 200
+        assert f'<td data-sort="{limit or default}">{expected}</td>' in response.get_data(as_text=True)
+
     def test_dovecot_userdb_returns_the_per_user_limit(self, app, client):
         with app.app_context():
             models.db.session.add(models.Domain(name='example.com'))

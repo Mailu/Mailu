@@ -1,0 +1,1 @@
+Restore the configured default when resetting a user’s spam threshold with config-import --update

@@ -20,6 +20,16 @@ def parse_reply_date(value):
     except (ValueError, TypeError, AttributeError, OverflowError):
         return None
 
+def quota_error(domain, quota_bytes, current=None):
+    """ Enforce the domain's per-mailbox maximum, as the admin UI does.
+        A mailbox already above the maximum may keep or lower its quota.
+    """
+    limit = domain.max_quota_bytes
+    if not limit or quota_bytes == current or 0 < quota_bytes <= max(limit, current or 0):
+        return None
+    message = f'quota_bytes must be between 1 and {limit} for domain {domain.name}'
+    return { 'code': 400, 'message': message }, 400
+
 user_fields_get = api.model('UserGet', {
     'email': fields.String(description='The email address of the user', example='John.Doe@example.com', attribute='_email'),
     'password': fields.String(description="Hash of the user's password; Example='$bcrypt-sha256$v=2,t=2b,r=12$fmsAdJbYAD1gGQIE5nfJq.$zLkQUEs2XZfTpAEpcix/1k5UTNPm0jO'"),
@@ -141,6 +151,8 @@ class Users(Resource):
         if 'forward_enabled' in data and data['forward_enabled'] is True:
             if ('forward_destination' in data and len(data['forward_destination']) == 0) or 'forward_destination' not in data:
                 return { 'code': 400, 'message': f'forward_destination is mandatory when forward_enabled is true'}, 400
+        if 'quota_bytes' in data and (error := quota_error(domain_found, data['quota_bytes'])):
+            return error
 
         user_new = models.User(email=data['email'])
         if 'raw_password' in data:
@@ -153,6 +165,8 @@ class Users(Resource):
             user_new.comment = data['comment']
         if 'quota_bytes' in data:
             user_new.quota_bytes = data['quota_bytes']
+        elif domain_found.max_quota_bytes:
+            user_new.quota_bytes = min(models.User.quota_bytes.default.arg, domain_found.max_quota_bytes)
         if 'global_admin' in data:
             user_new.global_admin = data['global_admin']
         if 'enabled' in data:
@@ -244,6 +258,8 @@ class User(Resource):
         if ('forward_enabled' in data and data['forward_enabled'] is True) or ('forward_enabled' not in data and user_found.forward_enabled):
             if ('forward_destination' in data and len(data['forward_destination']) == 0):
                 return { 'code': 400, 'message': f'forward_destination is mandatory when forward_enabled is true'}, 400
+        if 'quota_bytes' in data and (error := quota_error(user_found.domain, data['quota_bytes'], user_found.quota_bytes)):
+            return error
 
         if 'raw_password' in data:
             user_found.set_password(data['raw_password'])

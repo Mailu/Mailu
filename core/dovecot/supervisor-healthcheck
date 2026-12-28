@@ -1,10 +1,10 @@
 #!/bin/sh
 set -eu
 
-# The index rebuild is deliberately a one-shot supervisor program. It exits
-# after a successful rebuild, so check the long-running services separately
-# and use the pending markers to detect an interrupted/failed rebuild.
-supervisorctl status all | awk '
+# The one-shot indexer can run for hours. Let IMAP stay healthy while it runs,
+# but keep a failed or interrupted rebuild visible through its pending marker.
+status=$(supervisorctl status all || true)
+printf '%s\n' "$status" | awk '
     $1 == "mail-index-rebuild" { next }
     NF {
         found = 1
@@ -13,5 +13,9 @@ supervisorctl status all | awk '
     END { exit (!found || failed) }
 '
 
-test ! -e /mail/.fts-rebuild-pending
-test ! -e /mail/.index-rebuild-pending
+if test -e /mail/.fts-rebuild-pending || test -e /mail/.index-rebuild-pending; then
+    printf '%s\n' "$status" | awk '
+        $1 == "mail-index-rebuild" && ($2 == "STARTING" || $2 == "RUNNING") { active = 1 }
+        END { exit !active }
+    '
+fi

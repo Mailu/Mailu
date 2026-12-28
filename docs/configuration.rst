@@ -278,6 +278,9 @@ Advanced settings
 -----------------
 
 
+The internal webmail ports accept only temporary Mailu session tokens,
+regardless of the setting for external email clients.
+
 The ``AUTH_REQUIRE_TOKENS`` (default: True) setting requires email clients to authenticate using authentication tokens (application-specific passwords). Create one token per app or device and save it in the client's incoming and outgoing password fields. Web sign-in continues to support account passwords and passkeys. Installations that need legacy password authentication for email clients can explicitly set ``AUTH_REQUIRE_TOKENS=False``.
 
 The ``API_TOKEN`` (default: None) setting configures the authentication token.

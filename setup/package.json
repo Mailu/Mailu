@@ -1,0 +1,8 @@
+{
+  "name": "mailu-setup-assets",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "bootstrap": "5.3.9"
+  }
+}

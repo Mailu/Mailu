@@ -1,7 +1,7 @@
 {% call macros.panel("info", "Step 1 - Initial configuration") %}
 <p>Before starting, some variables must be set.</p>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Mailu storage path: </label>
 <!--   Validates path -->
   <input class="form-control" type="text" name="root" value="/mailu" required pattern="^\/[\-_A-Za-z0-9\.]+(\/[\-_A-Za-z0-9\.]*)*">
@@ -12,7 +12,7 @@ The <i>main mail domain</i> is also used as </i>"server display name"</i>. This 
 The Postmaster will get an e-mail address &lt;postmaster&gt;@&lt;main_domain&gt;. This address will receive the DMARC "rua" and "ruf" reports.
 Or in plain English: if receivers start to classify your mail as spam, this postmaster will be informed.</p>
 
-<div class="form-group">
+<div class="mb-3">
   <label>
     Main mail domain and server display name.
   </label>
@@ -21,15 +21,15 @@ Or in plain English: if receivers start to classify your mail as spam, this post
          required pattern="^([a-z0-9]+(-[a-z0-9]+)*\.)+[a-z]{2,}$">
 </div>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Postmaster local part</label>
   <input class="form-control" type="text" name="postmaster" value="admin" required>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Choose how you wish to handle security <a href="https://mailu.io/{{ version }}/compose/setup.html#tls-certificates">TLS certificates</a></label>
   <br/>
-  <select class="btn btn-primary dropdown-toggle" name="tls_flavor">
+  <select class="form-select w-auto" name="tls_flavor">
   {% for tlsflavor in ["letsencrypt", "cert", "notls"] %}
     <option value="{{ tlsflavor }}" >{{ tlsflavor }}</option>
   {% endfor %}
@@ -41,21 +41,21 @@ Or in plain English: if receivers start to classify your mail as spam, this post
   Opening port 443 alone is not enough.</p>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Authentication rate limit per IP for failed login attempts on unique non-existing accounts (password spraying counter-measure)</label>
   <!--   Validates number input only -->
   <p><input class="form-control" style="width: 9%; display: inline;" type="number" name="auth_ratelimit_ip" value="5" required > / hour
   </p>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Authentication rate limit per user</label>
   <!--   Validates number input only -->
   <p><input class="form-control" style="width: 9%; display: inline;" type="number" name="auth_ratelimit_user" value="50" required > / day
   </p>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Outgoing message rate limit (per user)</label>
   <!--   Validates number input only -->
   <p><input class="form-control" style="width: 7%; display: inline;" type="number" name="message_ratelimit_pd" value="200" required > / day
@@ -69,12 +69,12 @@ Or in plain English: if receivers start to classify your mail as spam, this post
   </label>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Website name</label>
   <input class="form-control" type="text" name="site_name" value="Mailu" required>
 </div>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Linked Website URL</label>
 <!--   Validates url with or without https:// -->
   <input class="form-control" type="url" name="website" value="https://mailu.io" required
@@ -84,7 +84,7 @@ Or in plain English: if receivers start to classify your mail as spam, this post
 <p>The admin interface is the main Mailu-specific bit, it provides tools to
 manage your email domains, users, etc.</p>
 
-<div class="form-group">
+<div class="mb-3">
   <input type="checkbox" name="admin_enabled" value="true" id="admin" checked>
   <label>Enable the admin UI</label>
 </div>
@@ -94,7 +94,7 @@ manage your email domains, users, etc.</p>
   can also be configured via the RESTful API. For enabling the API, an API token must be configured.
   It is not possible to use the API without an API token.</p>
 
-  <div class="form-group">
+  <div class="mb-3">
     <input type="checkbox" name="api_enabled" value="true" id="api_enabled" >
     <label>Enable the API</label>
     <br>

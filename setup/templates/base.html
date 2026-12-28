@@ -1,21 +1,29 @@
-{% extends "bootstrap/base.html" %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Mailu setup{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='bootstrap.min.css') }}">
+</head>
+<body>
 {% import "macros.html" as macros %}
-{% from 'bootstrap/utils.html' import flashed_messages %}
-
-{% block title %}Mailu setup{% endblock %}
 
 {% block content %}
-
 <div id=no_java_script class="noscriptmsg">
   JavaScript is not enabled or JavaScript files were blocked. The Mailu setup site does not function when JavaScript is disabled.
 </div>
 
 <div id="container" class="container" style="display:none;">
   <h1>Mailu configuration</h1>
-  {{ flashed_messages() }}
+  {% with messages = get_flashed_messages(with_categories=true) %}
+  {% for category, message in messages %}
+  <div class="alert alert-{{ 'danger' if category == 'error' else 'info' if category == 'message' else category }}" role="alert">{{ message }}</div>
+  {% endfor %}
+  {% endwith %}
   <p>
     Version
-    <select id=version_select onchange="window.location.href=this.value;" class="btn btn-primary dropdown-toggle">
+    <select id="version_select" onchange="window.location.href=this.value;" class="form-select w-auto d-inline-block">
       {% for module in versions %}
       <option value="/{{ module }}" {% if module == version %}selected {% endif %}>{{ module }}</option>
       {% endfor %}
@@ -34,11 +42,9 @@ For production scenarios we recommend to use the stable version.
 
 </div>
 <p></p>
-
 {% endblock %}
 
-{% block scripts %}
 <script type="text/javascript" src="{{ url_for('static', filename='jquery.min.js') }}"></script>
 <script type="text/javascript" src="{{ url_for('static', filename='render.js') }}"></script>
-{{super()}}
-{% endblock %}
+</body>
+</html>

@@ -1,18 +1,16 @@
 {% macro panel(style, title) %}
-  <div class="panel panel-{{ style }}">
-    <div class="panel-heading">
-      <h3 class="panel-title">{{ title }}</h3>
+  <div class="card border-{{ style }} mb-3">
+    <div class="card-header bg-{{ style }}{% if style == 'warning' or style == 'info' %} text-dark{% else %} text-white{% endif %}">
+      <h3 class="h5 mb-0">{{ title }}</h3>
     </div>
-    <div class="panel-body">
-      {{ caller() }}
-    </div>
+    <div class="card-body">{{ caller() }}</div>
   </div>
 {% endmacro %}
 
 {% macro radio(name, value, emph, text, current) %}
-  <div class="radio">
-    <label>
-      <input type="radio" name="{{ name }}" value="{{ value }}"{% if current == value %} checked="checked"{% endif %} required="required">
+  <div class="form-check">
+    <label class="form-check-label">
+      <input class="form-check-input" type="radio" name="{{ name }}" value="{{ value }}"{% if current == value %} checked="checked"{% endif %} required="required">
       {% if emph %}
       <strong>{{ emph }}</strong>,
       {% endif %}

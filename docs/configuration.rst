@@ -160,6 +160,9 @@ to reject emails containing documents with malicious macros. Under the hood, it 
 
 .. _`RFC 3207`: https://tools.ietf.org/html/rfc3207
 
+Sieve email notifications use the mailbox owner's address as the SMTP envelope
+sender. The ``:from`` option still controls the visible ``From`` header.
+
 .. _fetchmail:
 
 When ``FETCHMAIL_ENABLED`` is set to ``True``, the fetchmail functionality is enabled and

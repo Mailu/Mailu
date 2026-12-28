@@ -5,3 +5,4 @@ Use the same path for nginx access checks and forwarding to the admin service.
 Require Mailu session tokens for internal webmail connections.
 Reject mail to SRS return addresses when the envelope sender is nonempty.
 Rescan fetched mail without local DKIM or ARC signing, Postfix forwarding or alias expansion.
+Keep Sieve notifications enabled and use the mailbox owner’s address as their envelope sender.

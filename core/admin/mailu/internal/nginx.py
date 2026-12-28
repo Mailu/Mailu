@@ -43,10 +43,11 @@ def check_credentials(user, password, ip, protocol=None, auth_port=None, source_
         app.logger.info(f'Login attempt for: {user or raw_user!r}/{protocol}/{auth_port} from: {ip}/{source_port}: failed: account disabled')
         return False
     # webmails
-    if auth_port in WEBMAIL_PORTS and password.startswith('token-'):
+    if auth_port in WEBMAIL_PORTS:
         if utils.verify_temp_token(user.get_id(), password):
             app.logger.debug(f'Login attempt for: {user}/{protocol}/{auth_port} from: {ip}/{source_port}: success: webmail-token')
             return True
+        return False
     if utils.is_app_token(password):
         for token in user.tokens:
             if token.check_password(password):

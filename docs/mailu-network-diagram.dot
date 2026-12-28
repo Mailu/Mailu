@@ -128,7 +128,7 @@ digraph mailu {
     antispam -> antivirus [label = "3310/tcp"; color="magenta"; fontcolor="magenta";];
     
     fetchmail -> admin [label = "8080/tcp"; color="chocolate"; fontcolor="chocolate";];
-    fetchmail -> proxy [label = "25/tcp"; color="chocolate"; fontcolor="chocolate";];
+    fetchmail -> smtp [label = "10027/tcp"; color="chocolate"; fontcolor="chocolate";];
     fetchmail -> front [label = "2525/tcp"; color="chocolate"; fontcolor="chocolate";];
     #
     # those don't need internet:

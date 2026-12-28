@@ -1,0 +1,1 @@
+Cap the webmail container's open-file limit so GnuPG agent cleanup does not stall Roundcube identity edits when the host sets an unlimited container file limit.

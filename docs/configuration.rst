@@ -115,6 +115,11 @@ When ``FETCHMAIL_ENABLED`` is set to ``True``, the fetchmail functionality is en
 shown in the admin interface. The container itself still needs to be deployed manually.
 ``FETCHMAIL_ENABLED`` defaults to ``True``.
 
+With **Rescan emails locally** enabled, Fetchmail submits mail to the internal
+Postfix listener on port 10027 for scanning without local DKIM or ARC signing.
+Fetched messages go to the account owner's mailbox without Postfix forwarding
+or alias expansion. Mailbox Sieve rules still apply.
+
 The ``FETCHMAIL_DELAY`` is a delay (in seconds) for the fetchmail service to
 go and fetch new email if available. Do not use too short delays if you do not
 want to be blacklisted by external services, but not too long delays if you

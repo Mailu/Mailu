@@ -4,6 +4,15 @@
 # Exposed SMTP service
 smtp      inet  n       -       n       -       -       smtpd
 
+# Scan fetched mail without expanding aliases or forwarding addresses.
+10027     inet  n       -       n       -       -       smtpd
+  -o milter_macro_daemon_name=mailu-fetchmail
+  -o smtpd_authorized_xclient_hosts=
+  -o smtpd_client_restrictions=permit_mynetworks,reject
+  -o smtpd_relay_restrictions=reject_unauth_destination
+  -o smtpd_recipient_limit=1
+  -o receive_override_options=no_address_mappings
+
 # Internal SMTP service
 10025     inet  n       -       n       -       -       smtpd
   -o smtpd_sasl_auth_enable=yes

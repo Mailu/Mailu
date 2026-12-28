@@ -16,6 +16,16 @@ smtp      inet  n       -       y       -       -       smtpd
   -o smtpd_reject_unlisted_recipient={% if REJECT_UNLISTED_RECIPIENT %}{{ REJECT_UNLISTED_RECIPIENT }}{% else %}no{% endif %}
   -o cleanup_service_name=outclean
 
+# Scan fetched mail without expanding aliases or forwarding addresses.
+10027     inet  n       -       y       -       -       smtpd
+  -o podop=socketmap:unix:/private/podop.socket:
+  -o milter_macro_daemon_name=mailu-fetchmail
+  -o smtpd_authorized_xclient_hosts=
+  -o smtpd_client_restrictions=permit_mynetworks,reject
+  -o smtpd_relay_restrictions=reject_unauth_destination
+  -o smtpd_recipient_limit=1
+  -o receive_override_options=no_address_mappings
+
 # Internal quarantine reinjection. Keep Postfix routing, but do not rescan a
 # message after an administrator has learned it as ham and explicitly released it.
 10026     inet  n       -       y       -       -       smtpd

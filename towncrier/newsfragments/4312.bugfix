@@ -1,0 +1,1 @@
+Return 403 for Roundcube background requests after the SSO session expires, so Roundcube can reload to the login page instead of displaying a server error.

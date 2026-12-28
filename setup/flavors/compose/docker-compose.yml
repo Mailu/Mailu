@@ -271,6 +271,10 @@ services:
     image: ${DOCKER_ORG:-ghcr.io/mailu}/${DOCKER_PREFIX:-}webmail:${MAILU_VERSION:-{{ version }}}
     restart: always
     env_file: {{ env }}
+    ulimits:
+      nofile:
+        soft: 65536
+        hard: 524288
     logging:
       driver: journald
       options:

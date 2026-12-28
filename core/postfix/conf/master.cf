@@ -5,7 +5,7 @@
 smtp      inet  n       -       y       -       -       smtpd
   -o podop=socketmap:unix:/private/podop.socket:
   -o smtpd_policy_service_default_action=DUNNO
-  -o { smtpd_recipient_restrictions = check_policy_service inet:127.0.0.1:10040 }
+  -o { smtpd_recipient_restrictions = check_recipient_access pcre:/etc/postfix/srs_recipient.cf, check_policy_service inet:127.0.0.1:10040 }
 
 # Internal SMTP service
 10025     inet  n       -       y       -       -       smtpd

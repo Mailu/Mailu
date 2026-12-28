@@ -3,3 +3,4 @@ Revoke setup links when the password, enabled status or global administrator rol
 Keep Postfix and Dovecot lookup keys within their configured routes.
 Use the same path for nginx access checks and forwarding to the admin service.
 Require Mailu session tokens for internal webmail connections.
+Reject mail to SRS return addresses when the envelope sender is nonempty.

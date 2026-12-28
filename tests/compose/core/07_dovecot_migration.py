@@ -1,7 +1,9 @@
 import importlib.util
+import os
 from pathlib import Path
 import re
 import sys
+import subprocess
 import tempfile
 import types
 from unittest import TestCase, main
@@ -117,7 +119,45 @@ class DovecotMigrationTests(TestCase):
 
             self.assertTrue(index.is_dir())
             self.assertEqual(pending.read_text(), "pending\n")
-            self.assertEqual(config_file.read_text(), "fr\n")
+            self.assertEqual(config_file.read_text(), "fr;header-policy-v2\n")
+
+    def test_fts_header_policy_change_queues_rebuild(self):
+        with tempfile.TemporaryDirectory() as directory:
+            config_file = Path(directory) / ".fts-config"
+            config_file.write_text("en\n")
+            pending = Path(directory) / ".fts-rebuild-pending"
+
+            with patch.object(migration, "FTS_CONFIG", str(config_file)):
+                with patch.object(migration, "FTS_MARKER", str(pending)):
+                    with patch.dict("os.environ", {"FULL_TEXT_SEARCH": "en"}):
+                        migration.update_fts_indexes()
+
+            self.assertEqual(pending.read_text(), "pending\n")
+            self.assertEqual(config_file.read_text(), "en;header-policy-v2\n")
+
+    def test_healthcheck_ignores_supervisor_status_for_exited_rebuild(self):
+        with tempfile.TemporaryDirectory() as directory:
+            supervisorctl = Path(directory) / "supervisorctl"
+            supervisorctl.write_text(
+                "#!/bin/sh\n"
+                "cat <<'EOF'\n"
+                "podop RUNNING pid 10\n"
+                "dovecot RUNNING pid 11\n"
+                "mail-index-rebuild EXITED Jun 1 00:00 AM\n"
+                "EOF\n"
+                "exit 3\n"
+            )
+            supervisorctl.chmod(0o755)
+            env = {**os.environ, "PATH": f"{directory}:{os.environ['PATH']}"}
+
+            result = subprocess.run(
+                ["sh", str(ROOT / "core/dovecot/supervisor-healthcheck")],
+                env=env,
+                capture_output=True,
+                text=True,
+            )
+
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_index_rebuild_queue_persists_remaining_mailboxes(self):
         with tempfile.TemporaryDirectory() as directory:

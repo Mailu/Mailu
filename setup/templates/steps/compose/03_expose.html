@@ -9,11 +9,11 @@ complex configuration that you might want to set up. It needs to listen on some
 IP addresses in order to expose its public services. You must at least set up
 an IPv4 or an IPv6 address if you wish to access Mailu.</p>
 
-<p><span class="label label-warning">Warning</span> You must use specific addresses, please
+<p><span class="badge text-bg-warning">Warning</span> You must use specific addresses, please
 avoid generic all-interfaces addresses like <code>0.0.0.0</code> or <code>::</code>. If you still want to use generic addresses you <b>MUST</b> disable <code>userland-proxy</code>; failing to do so will turn your Mailu installation into an open-relay.
 <a href="https://mailu.io/{{ version }}/compose/setup.html#bind-address">How to find these addresses.</a> <a href="https://mailu.io/{{ version }}/faq.html#how-to-make-ipv6-work">How to disable userland-proxy.</a></p>
 
-<div class="form-group">
+<div class="mb-3">
   <label>IPv4 listen address</label>
 <!--   Validates IPv4 address -->
   <input class="form-control" type="text" name="bind4" value="127.0.0.1" aria-describedby="letsencrypt-loopback-warning">
@@ -29,8 +29,8 @@ avoid generic all-interfaces addresses like <code>0.0.0.0</code> or <code>::</co
   </label>
 </div>
 
-<div class="form-group" id="ipv6" style="display: none">
-  <p><span class="label label-info">Read this:</span> IPv6 needs the Docker daemon to be configured for IPv6 and the host to have a working IPv6 address. Docker publishes IPv6 ports through <code>ip6tables</code>, which is enabled by default once IPv6 is turned on. Read the <a href="https://mailu.io/{{ version }}/faq.html#how-to-make-ipv6-work">FAQ section</a> before enabling this.</p>
+<div class="mb-3" id="ipv6" style="display: none">
+  <p><span class="badge text-bg-info">Read this:</span> IPv6 needs the Docker daemon to be configured for IPv6 and the host to have a working IPv6 address. Docker publishes IPv6 ports through <code>ip6tables</code>, which is enabled by default once IPv6 is turned on. Read the <a href="https://mailu.io/{{ version }}/faq.html#how-to-make-ipv6-work">FAQ section</a> before enabling this.</p>
   <label>IPv6 listen address</label>
 <!--   Validates IPv6 address -->
   <input class="form-control" type="text" name="bind6" value="::1" aria-describedby="letsencrypt-loopback-warning">
@@ -58,8 +58,8 @@ avoid generic all-interfaces addresses like <code>0.0.0.0</code> or <code>::</co
     Enable an internal DNS resolver (unbound)
   </label>
 </div>
-<div class="form-group" id="unbound" style="display: none">
-	<p><span class="label label-danger">Read this:</span> Mailu requires a <b>validating, DNSSEC-enabled</b> DNS resolver</b> to function. Be sure to read our <a href="https://mailu.io/{{ version }}/faq.html#the-admin-container-won-t-start-and-its-log-says-critical-your-dns-resolver-isn-t-doing-dnssec-validation">FAQ entry</a> on the topic.</p>
+<div class="mb-3" id="unbound" style="display: none">
+	<p><span class="badge text-bg-danger">Read this:</span> Mailu requires a <b>validating, DNSSEC-enabled</b> DNS resolver</b> to function. Be sure to read our <a href="https://mailu.io/{{ version }}/faq.html#the-admin-container-won-t-start-and-its-log-says-critical-your-dns-resolver-isn-t-doing-dnssec-validation">FAQ entry</a> on the topic.</p>
 </div>
 
 <p>Your server will be available under a main hostname but may expose multiple public
@@ -70,7 +70,7 @@ same as your <code>DOMAIN</code> entry from earlier). Also make sure that the fi
 this list resolves to the IP address of your server, and that the reverse DNS entry for
 the IP address of your server resolves to this first entry in this list.</p>
 
-<div class="form-group">
+<div class="mb-3">
   <label>Public hostnames</label>
 <!--   Validates hostname or list of hostnames -->
   <input class="form-control" type="text" name="hostnames" placeholder="my.host.name,other.host.name" multiple required

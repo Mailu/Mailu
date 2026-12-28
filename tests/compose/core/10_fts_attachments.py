@@ -8,16 +8,22 @@ from pathlib import Path
 
 
 HERE = Path(__file__).parent
-COMPOSE = [
-    "docker", "compose", "-f", str(HERE / "docker-compose.yml"),
-    "-f", str(HERE / "docker-compose.fts-attachments.yml"),
-]
+BASE = ["docker", "compose", "-f", str(HERE / "docker-compose.yml")]
+COMPOSE = [*BASE, "-f", str(HERE / "docker-compose.fts-attachments.yml")]
+RECREATE_IMAP = ["up", "--wait", "--wait-timeout", "120", "--no-deps", "--force-recreate", "imap"]
 USER = "user@mailu.io"
 KEYWORD = "mailupdfkeyword"
 TIKA_IMAGES = ("apache/tika:3.3.3.1-full", "apache/tika:4.3.0-1-full")
 
 
 def check_attachment_search(env, mailbox):
+    # Some Tika versions accept both paths from Dovecot, so search alone cannot detect a regression.
+    url = subprocess.check_output(
+        [*COMPOSE, "exec", "-T", "imap", "doveconf", "-h", "fts_decoder_tika_url"],
+        env=env, text=True, timeout=30,
+    ).strip()
+    assert url == "http://tika:9998/tika", url
+
     message = EmailMessage()
     message["From"] = USER
     message["To"] = USER
@@ -58,13 +64,11 @@ def main():
                 [*COMPOSE, "up", "--wait", "--wait-timeout", "120", "tika"],
                 env=env, check=True,
             )
-            # Recreate IMAP with attachment indexing enabled, leaving other test services up.
-            subprocess.run(
-                [*COMPOSE, "up", "--wait", "--wait-timeout", "120", "--no-deps",
-                 "--force-recreate", "imap"],
-                env=env, check=True,
-            )
-            check_attachment_search(env, f"attachment-search-{version}")
+            try:
+                subprocess.run([*COMPOSE, *RECREATE_IMAP], env=env, check=True)
+                check_attachment_search(env, f"attachment-search-{version}")
+            finally:
+                subprocess.run([*BASE, *RECREATE_IMAP], check=True)
         except Exception:
             subprocess.run([*COMPOSE, "logs", "--tail", "30", "tika"], env=env)
             raise

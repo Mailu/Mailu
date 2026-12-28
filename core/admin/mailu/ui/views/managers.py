@@ -59,22 +59,8 @@ def domain_access_list(domain_name):
 @access.domain_admin(models.Domain, 'domain_name')
 def domain_access_create(domain_name):
     domain = models.db.session.get(models.Domain, domain_name) or flask.abort(404)
-    # JSON API path for AJAX
     if flask.request.is_json:
-        data = flask.request.get_json() or {}
-        user_email = data.get('user')
-        if not user_email:
-            return flask.jsonify({'code':400, 'message':'Missing user email'}), 400
-        user = models.db.session.get(models.User, user_email)
-        if user is None:
-            return flask.jsonify({'code':404, 'message':'User not found'}), 404
-        existing = models.DomainAccess.query.filter_by(domain_name=domain.name, user_email=user.email).first()
-        if existing:
-            return flask.jsonify({'code':409, 'message':f'User {user.email} already has access to {domain.name}'}), 409
-        da = models.DomainAccess(domain_name=domain.name, user_email=user.email)
-        models.db.session.add(da)
-        models.db.session.commit()
-        return flask.jsonify({'id': da.id, 'user_email': da.user_email}), 201
+        flask.abort(415)
 
     form = forms.DomainAccessForm()
     user_picker.configure(form, 'user', 'anonmail', domain.name)

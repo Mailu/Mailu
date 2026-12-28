@@ -214,6 +214,9 @@ Advanced settings
 -----------------
 
 
+The internal webmail ports accept only temporary Mailu session tokens,
+regardless of the setting for external email clients.
+
 The ``AUTH_REQUIRE_TOKENS`` (default: False) setting controls whether thick clients can authenticate using passwords or whether they are forced to use tokens/application specific passwords.
 
 The ``API_TOKEN`` (default: None) setting configures the authentication token.

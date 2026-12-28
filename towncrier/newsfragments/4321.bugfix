@@ -1,1 +1,2 @@
 Clarify the scope of security reports for mailing-list traffic and address availability.
+Revoke setup links when the password, enabled status or global administrator role changes.

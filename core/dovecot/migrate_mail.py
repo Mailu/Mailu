@@ -23,6 +23,7 @@ FTS_MARKER = "/mail/.fts-rebuild-pending"
 FTS_PREPARED_MARKER = "/mail/.fts-rebuild-prepared"
 INDEX_MARKER = "/mail/.index-rebuild-pending"
 FTS_CONFIG = "/mail/.fts-config"
+FTS_HEADER_POLICY = "header-policy-v2"
 INDEX_FILES = {
     "dovecot.index", "dovecot.index.log", "dovecot.index.log.2",
     "dovecot.index.cache", "dovecot.index.thread", "dovecot.index.backup",
@@ -365,6 +366,8 @@ def clear_fts_prepared():
 
 def update_fts_indexes(force_rebuild=False, mailbox_emails=None):
     config = normalize_languages(os.environ.get("FULL_TEXT_SEARCH", "en"))
+    if config != "off":
+        config = f"{config};{FTS_HEADER_POLICY}"
     try:
         with open(FTS_CONFIG, encoding="utf-8") as state_file:
             previous = state_file.read().strip()

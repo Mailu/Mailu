@@ -1,0 +1,1 @@
+Index ``Message-ID``, ``References``, ``In-Reply-To`` and ``Delivered-To`` headers for Dovecot full-text searches. Mailu automatically rebuilds existing FTS indexes after upgrading; progress is reported in the IMAP logs. Rebuilding can take a long time for large mailboxes.

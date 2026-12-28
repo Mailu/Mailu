@@ -1,2 +1,3 @@
 GHSA-x6gm-3h56-m8c6, GHSA-6jhj-6x44-frgv, GHSA-2p6j-8xhw-7wx8: Clarify the scope of security reports for mailing-list traffic and address availability.
 GHSA-g2jm-w9h3-6pq2, GHSA-8vmm-pmc3-rpr3: Keep Postfix and Dovecot lookup keys within their configured routes.
+GHSA-jqc7-h5gc-p468, GHSA-p7w9-8qh7-rcp5: Use the same path for nginx access checks and forwarding to the admin service.

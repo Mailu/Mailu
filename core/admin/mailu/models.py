@@ -1040,6 +1040,13 @@ class AccountSetupToken(Base):
     user = db.relationship('User')
 
 
+@sqlalchemy.event.listens_for(User, 'after_update')
+def _revoke_setup_links(_mapper, connection, user):
+    attrs = sqlalchemy.inspect(user).attrs
+    if any(attrs[field].history.has_changes() for field in ('password', 'enabled', 'global_admin')):
+        connection.execute(sqlalchemy.delete(AccountSetupToken).where(AccountSetupToken.user_email == user.email))
+
+
 # Keep the old Python name for integrations while the existing database table
 # is still named passkey_enrollment.
 PasskeyEnrollment = AccountSetupToken

@@ -377,6 +377,15 @@ def test_bulk_roles_and_existing_grants_are_idempotent(client,users):
     assert models.User.get(email).global_admin
 
 
+@pytest.mark.parametrize('method', ['GET', 'POST'])
+def test_domain_access_requires_html_form(client, users, method):
+    authenticate(client, users[0])
+    response = client.open('/admin/domain/access/create/ux.example', method=method,
+                           json={'user': users[1].email})
+    assert response.status_code == 415
+    assert models.DomainAccess.query.count() == 0
+
+
 def test_picker_permissions_and_atomic_scope_validation(client,users):
     domain=users[0].domain
     manager=models.User(localpart='manager',domain=domain,password='!')

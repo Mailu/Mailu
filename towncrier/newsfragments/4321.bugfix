@@ -1,0 +1,9 @@
+GHSA-x6gm-3h56-m8c6, GHSA-6jhj-6x44-frgv, GHSA-2p6j-8xhw-7wx8: Clarify the scope of security reports for mailing-list traffic and address availability.
+GHSA-7vcr-hxw9-52q8: Revoke setup links when the password, enabled status or global administrator role changes.
+GHSA-g2jm-w9h3-6pq2, GHSA-8vmm-pmc3-rpr3: Keep Postfix and Dovecot lookup keys within their configured routes.
+GHSA-jqc7-h5gc-p468, GHSA-p7w9-8qh7-rcp5: Use the same path for nginx access checks and forwarding to the admin service.
+GHSA-59gx-9jgx-wp8x: Require Mailu session tokens for internal webmail connections.
+GHSA-gwxc-ww6r-q9f5: Reject mail to SRS return addresses when the envelope sender is nonempty.
+GHSA-mwf9-v4mm-4cqw: Rescan fetched mail without local DKIM or ARC signing, Postfix forwarding or alias expansion.
+GHSA-hpmq-wp84-3ffx: Keep Sieve notifications enabled and use the mailbox owner’s address as their envelope sender.
+GHSA-q4r9-f5xh-4c79: Require the domain-scoped admin form to grant anonymous email access.

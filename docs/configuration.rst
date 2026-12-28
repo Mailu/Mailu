@@ -160,11 +160,19 @@ to reject emails containing documents with malicious macros. Under the hood, it 
 
 .. _`RFC 3207`: https://tools.ietf.org/html/rfc3207
 
+Sieve email notifications use the mailbox owner's address as the SMTP envelope
+sender. The ``:from`` option still controls the visible ``From`` header.
+
 .. _fetchmail:
 
 When ``FETCHMAIL_ENABLED`` is set to ``True``, the fetchmail functionality is enabled and
 shown in the admin interface. The container itself still needs to be deployed manually.
 ``FETCHMAIL_ENABLED`` defaults to ``True``.
+
+With **Rescan emails locally** enabled, Fetchmail submits mail to the internal
+Postfix listener on port 10027 for scanning without local DKIM or ARC signing.
+Fetched messages go to the account owner's mailbox without Postfix forwarding
+or alias expansion. Mailbox Sieve rules still apply.
 
 The ``FETCHMAIL_DELAY`` is a delay (in seconds) for the fetchmail service to
 go and fetch new email if available. Do not use too short delays if you do not
@@ -277,6 +285,9 @@ can take control of the account.
 Advanced settings
 -----------------
 
+
+The internal webmail ports accept only temporary Mailu session tokens,
+regardless of the setting for external email clients.
 
 The ``AUTH_REQUIRE_TOKENS`` (default: True) setting requires email clients to authenticate using authentication tokens (application-specific passwords). Create one token per app or device and save it in the client's incoming and outgoing password fields. Web sign-in continues to support account passwords and passkeys. Installations that need legacy password authentication for email clients can explicitly set ``AUTH_REQUIRE_TOKENS=False``.
 

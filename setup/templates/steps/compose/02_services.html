@@ -17,15 +17,11 @@ In this section you can enable the services to you liking.</p>
 <fieldset id="webmail-options"{% if not webmail_enabled %} disabled hidden{% endif %}>
   <legend>Webmail clients</legend>
   <p>Select one or both clients. Both are enabled by default.</p>
-  <div class="btn-group" data-toggle="buttons" role="group" aria-label="Webmail clients">
-    <label class="btn btn-default{% if 'roundcube' in webmail_available %} active{% endif %}">
-      <input type="checkbox" name="webmail_available" value="roundcube" autocomplete="off"{% if 'roundcube' in webmail_available %} checked{% endif %}>
-      Roundcube
-    </label>
-    <label class="btn btn-default{% if 'snappymail' in webmail_available %} active{% endif %}">
-      <input type="checkbox" name="webmail_available" value="snappymail" autocomplete="off"{% if 'snappymail' in webmail_available %} checked{% endif %}>
-      SnappyMail
-    </label>
+  <div class="d-flex gap-2" role="group" aria-label="Webmail clients">
+    <input class="btn-check" type="checkbox" id="webmail-roundcube" name="webmail_available" value="roundcube" autocomplete="off"{% if 'roundcube' in webmail_available %} checked{% endif %}>
+    <label class="btn btn-outline-primary" for="webmail-roundcube">Roundcube</label>
+    <input class="btn-check" type="checkbox" id="webmail-snappymail" name="webmail_available" value="snappymail" autocomplete="off"{% if 'snappymail' in webmail_available %} checked{% endif %}>
+    <label class="btn btn-outline-primary" for="webmail-snappymail">SnappyMail</label>
   </div>
 </fieldset>
 

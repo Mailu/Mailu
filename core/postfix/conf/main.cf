@@ -108,6 +108,11 @@ smtpd_sender_login_maps = ${podop}senderlogin
 # Restrictions for incoming SMTP, other restrictions are applied in master.cf
 smtpd_helo_required = yes
 
+# SRS recipients are return paths for delivery failures only.
+smtpd_restriction_classes = srs_bounce
+srs_bounce = check_sender_access pcre:/etc/postfix/srs_sender.cf
+smtpd_recipient_restrictions = check_recipient_access pcre:/etc/postfix/srs_recipient.cf
+
 check_ratelimit = check_sasl_access ${podop}senderrate
 
 smtpd_client_restrictions =

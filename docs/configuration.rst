@@ -163,6 +163,10 @@ to reject emails containing documents with malicious macros. Under the hood, it 
 Sieve email notifications use the mailbox owner's address as the SMTP envelope
 sender. The ``:from`` option still controls the visible ``From`` header.
 
+For local delivery, Postfix reverses Mailu's Sender Rewriting Scheme (SRS)
+before Sieve runs. Rules that match the envelope sender and vacation replies
+therefore use the original SMTP sender. Copies forwarded by Postfix keep SRS.
+
 .. _fetchmail:
 
 When ``FETCHMAIL_ENABLED`` is set to ``True``, the fetchmail functionality is enabled and

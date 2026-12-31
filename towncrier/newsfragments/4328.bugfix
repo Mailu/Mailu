@@ -1,0 +1,1 @@
+Restore DKIM-signed Sieve vacation replies to external senders by reversing SRS on local delivery.

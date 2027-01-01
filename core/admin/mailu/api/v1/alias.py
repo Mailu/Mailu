@@ -20,7 +20,7 @@ alias_fields_update = alias.model('AliasUpdate', {
 
 alias_fields = alias.inherit('Alias',alias_fields_update, {
   'email': fields.String(description='the alias email address', example='user@example.com', required=True),
-  'destination': fields.List(fields.String(description='destination email address', example='user@example.com', required=True)),
+  'destination': fields.List(fields.String(description='destination email address', example='user@example.com'), required=True),
   'hostname': fields.String(description='optional website hostname'),
   'owner_email': fields.String(description='user email that owns this anonymous alias'),
   'disabled': fields.Boolean(description='whether the alias is disabled'),

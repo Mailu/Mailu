@@ -332,6 +332,7 @@ setup_link_response = api.model('AccountSetupLinkResponse', {
 @user.route('/<string:email>/setup-link')
 class UserSetupLink(Resource):
     @user.doc('generate_user_setup_link')
+    @user.marshal_with(setup_link_response)
     @user.response(200, 'Single-use setup link generated', setup_link_response)
     @user.response(400, 'Invalid email address', response_fields)
     @user.response(401, 'Authorization header missing')

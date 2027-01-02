@@ -1,0 +1,1 @@
+Fix the admin API account setup link endpoint returning HTTP 500 because the expiry timestamp was not serialized to JSON.

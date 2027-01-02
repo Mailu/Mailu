@@ -1,0 +1,1 @@
+Return HTTP 400 instead of an internal error when creating an alias through the admin API without a destination field.

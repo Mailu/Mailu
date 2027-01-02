@@ -2,8 +2,12 @@ from flask import redirect, url_for, Blueprint
 from flask_restx import apidoc
 from . import v1 as APIv1
 from . import simplelogin
+from . import scim
 
 def register(app, web_api_root):
+
+    if app.config['SCIM_TOKEN']:
+        app.register_blueprint(scim.blueprint, url_prefix=f'{web_api_root}/scim/v2')
 
     APIv1.app = app
     # register api bluprint(s)

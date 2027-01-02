@@ -21,8 +21,7 @@ from flask import current_app as app
 from flask_babel import lazy_gettext as _
 from sqlalchemy import and_, or_
 from sqlalchemy.exc import IntegrityError
-from wtforms import HiddenField, SelectMultipleField, SubmitField
-from wtforms.widgets import CheckboxInput
+from wtforms import HiddenField, SubmitField
 
 from mailu import models, signin
 
@@ -56,7 +55,6 @@ oauth2 = flask.Blueprint('oauth2', __name__)
 
 class AuthorizationForm(flask_wtf.FlaskForm):
     request_id = HiddenField()
-    selected_scopes = SelectMultipleField(option_widget=CheckboxInput())
     approve = SubmitField(_('Allow access'))
     deny = SubmitField(_('Cancel'))
 
@@ -183,10 +181,9 @@ def _scope_string(scopes):
 
 
 def _consent_scopes(scopes, user):
+    """Return the scopes in display order, and those the mailbox cannot use."""
     ordered = [scope for scope in SCOPE_ORDER if scope in scopes]
-    if not user.enable_pop:
-        ordered = [scope for scope in ordered if scope != 'pop3']
-    return ordered
+    return ordered, set() if user.enable_pop else {'pop3'}
 
 
 def _valid_redirect_uri(value):
@@ -304,19 +301,13 @@ def authorize():
             pending.pop(next(iter(pending)))
         flask.session['oauth2_authorization_requests'] = pending
         form.request_id.data = request_id
-        requested_scopes = _consent_scopes(request_data['scope'].split(), flask_login.current_user)
-        if not set(requested_scopes).intersection(RESOURCE_SCOPES):
+        scopes, unavailable = _consent_scopes(request_data['scope'].split(), flask_login.current_user)
+        if not (set(scopes) - unavailable).intersection(RESOURCE_SCOPES):
             pending.pop(request_id, None)
             flask.session['oauth2_authorization_requests'] = pending
             return _redirect_with_params(request_data['redirect_uri'], {
                 'error': 'invalid_scope', **({'state': request_data['state']} if request_data['state'] else {}),
             })
-        request_data['scope'] = _scope_string(requested_scopes)
-        form.selected_scopes.choices = [
-            (scope, SCOPE_LABELS[scope])
-            for scope in requested_scopes
-        ]
-        form.selected_scopes.data = requested_scopes
     else:
         request_id = flask.request.form.get('request_id', '')
         # Older form clients (including clients with an already-open consent
@@ -328,11 +319,6 @@ def authorize():
         if not request_data or request_data['user_email'] != flask_login.current_user.email:
             flask.abort(400)
         form.request_id.data = request_id
-        requested_scopes = _consent_scopes(request_data['scope'].split(), flask_login.current_user)
-        form.selected_scopes.choices = [
-            (scope, SCOPE_LABELS[scope])
-            for scope in requested_scopes
-        ]
 
     if flask.request.method == 'POST' and form.validate_on_submit():
         if form.deny.data:
@@ -347,14 +333,6 @@ def authorize():
             return _redirect_with_params(request_data['redirect_uri'], {
                 'error': 'access_denied', **({'state': request_data['state']} if request_data['state'] else {}),
             })
-
-        selected_scopes = set(form.selected_scopes.data or [])
-        if not selected_scopes.intersection(RESOURCE_SCOPES):
-            form.selected_scopes.errors.append(_('Choose at least one mail access scope.'))
-            return flask.render_template(
-                'oauth2/authorize.html', form=form, scope_tooltips=SCOPE_TOOLTIPS,
-            )
-        request_data['scope'] = _scope_string(selected_scopes)
 
         user = models.db.session.get(models.User, flask_login.current_user.email)
         if not user or not user.enabled:
@@ -389,8 +367,12 @@ def authorize():
             **({'state': request_data['state']} if request_data['state'] else {}),
         })
 
+    # Consent is all or nothing: Thunderbird reuses a saved token only if it
+    # covers every requested scope. Login refuses protocols the mailbox lacks.
+    scopes, unavailable = _consent_scopes(request_data['scope'].split(), flask_login.current_user)
     return flask.render_template(
-        'oauth2/authorize.html', form=form, scope_tooltips=SCOPE_TOOLTIPS,
+        'oauth2/authorize.html', form=form, scopes=scopes, unavailable=unavailable,
+        scope_labels=SCOPE_LABELS, scope_tooltips=SCOPE_TOOLTIPS,
     )
 
 

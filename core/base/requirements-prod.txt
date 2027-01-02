@@ -35,7 +35,7 @@ greenlet==3.5.6
 gunicorn[http2]==27.0.1
 h2==4.4.1
 hpack==4.2.0
-hyperframe==6.1.0
+hyperframe==6.2.1
 idna==3.22
 importlib-resources==7.1.0
 infinity==2.0
@@ -61,19 +61,19 @@ podop @ file:///app/libs/podop
 postfix-mta-sts-resolver==1.5.1
 pycares==5.2.1
 pycparser==3.12
-Pygments==2.21.0
+Pygments==2.21.1
 PyMySQL==1.2.4
-pyparsing==3.3.3
+pyparsing==3.3.4
 python-dateutil==4.0.0
 python-magic==0.4.27
 python-gnupg==0.5.7
 pytz==2026.6
 PyYAML==6.0.5
-Radicale==3.9.3
+Radicale==3.9.4
 redis==8.2.1
 referencing==0.37.0
 requests==2.34.2
-rpds-py==2026.9.1
+rpds-py==2026.12.2
 scramp==1.5.0
 six==1.17.0
 socrate @ file:///app/libs/socrate
@@ -86,7 +86,7 @@ urllib3==2.8.1
 uvloop==0.24.0
 validators==0.36.0
 visitor==0.1.3
-vobject==0.9.12
+vobject==0.9.13
 watchdog==7.1.1
 Werkzeug==3.1.9
 wonderwords==3.0.1

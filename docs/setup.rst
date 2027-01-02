@@ -72,3 +72,4 @@ Make sure that you test properly before going live!
   email is getting through and forgeries are being properly blocked.
 
   .. _mxtoolbox: https://mxtoolbox.com/diagnostic.aspx
+- Check your published DMARC policy and alignment tags with a lookup tool such as `QuorumProof DMARC Checker <https://quorumproof.com/tools/dmarc-checker/>`_

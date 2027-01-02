@@ -1,0 +1,1 @@
+Mail app authorization no longer approves access for the signed-in mailbox when the app asked for a different one. Mailu offers to sign out and continues the app's request after you sign in as the requested account.

@@ -17,6 +17,7 @@ from urllib.parse import urlencode, urlsplit
 import flask
 import flask_login
 import flask_wtf
+import idna
 from flask import current_app as app
 from flask_babel import lazy_gettext as _
 from sqlalchemy import and_, or_
@@ -24,7 +25,8 @@ from sqlalchemy.exc import IntegrityError
 from wtforms import HiddenField, SelectMultipleField, SubmitField
 from wtforms.widgets import CheckboxInput
 
-from mailu import models, signin
+from mailu import models, signin, utils
+from mailu.sso.views.base import sign_out
 
 
 CLIENT_ID = 'mailu'
@@ -59,6 +61,11 @@ class AuthorizationForm(flask_wtf.FlaskForm):
     selected_scopes = SelectMultipleField(option_widget=CheckboxInput())
     approve = SubmitField(_('Allow access'))
     deny = SubmitField(_('Cancel'))
+
+
+class SwitchAccountForm(flask_wtf.FlaskForm):
+    next = HiddenField()
+    submit = SubmitField(_('Sign out and continue'))
 
 
 def issuer():
@@ -293,6 +300,12 @@ def authorize():
         request_data, error = _validate_authorization_request(flask.request.args)
         if error:
             return error
+        # A token for another mailbox would fail the mail login's username check.
+        login_hint = _mailbox(flask.request.args.get('login_hint', ''))
+        if login_hint and login_hint != flask_login.current_user.email:
+            # Header authentication would sign the same account in again.
+            form = None if _proxy_authenticated() else SwitchAccountForm(next=flask.request.full_path)
+            return flask.render_template('oauth2/account_mismatch.html', form=form, login_hint=login_hint)
         request_id = secrets.token_urlsafe(16)
         pending[request_id] = {
             **request_data,
@@ -392,6 +405,32 @@ def authorize():
     return flask.render_template(
         'oauth2/authorize.html', form=form, scope_tooltips=SCOPE_TOOLTIPS,
     )
+
+
+@oauth2.route('/switch', methods=['POST'])
+def switch_account():
+    """Sign out, then resume the mail app's authorization request at sign-in."""
+    form = SwitchAccountForm()
+    target = signin.local_destination(form.next.data)
+    if (not form.validate_on_submit() or not target or _proxy_authenticated()
+            or urlsplit(target).path != urlsplit(auth_url()).path):
+        flask.abort(400)
+    response = sign_out(flask.url_for('sso.login'))
+    signin.remember(target)
+    return response
+
+
+def _proxy_authenticated():
+    return bool(flask.request.headers.get(app.config['PROXY_AUTH_HEADER']))
+
+
+def _mailbox(address):
+    """Return the address as Mailu spells mailboxes (Unicode domain), or None."""
+    address = address.strip().lower()
+    if not utils.is_valid_email(address):
+        return None
+    localpart, domain = address.rsplit('@', 1)
+    return f'{localpart}@{idna.decode(idna.encode(domain))}'
 
 
 def _issue_tokens(user_email, client_id, scope, grant=None):
